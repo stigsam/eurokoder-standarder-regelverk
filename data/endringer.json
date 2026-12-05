@@ -232,5 +232,14 @@
 "endring": "Dimensjoneringsmetodene DA1–DA3 er erstattet av faktorer på materialer (MFA) eller på motstand (RFA). Lastfaktorene står i kontrolltilfellene VC1–VC4 i EN 1990, og konsekvensfaktorene k_F og k_M er en del av tabellene.",
 "type": "Ny metode",
 "grunnlag": "Bekreftet i kilde"
+},
+{
+"id": "e27",
+"eurokode": "EN 1993",
+"del": "EN 1993-1-1",
+"tema": "Vipping",
+"endring": "Ny formel for vipping av dobbeltsymmetriske I- og H-profiler, der imperfeksjonen avhenger av profilets form og slankheten om svak akse. Tilfellet for valsede profiler med β og λ_LT,0 er fjernet.",
+"type": "Ny metode",
+"grunnlag": "Bekreftet i kilde"
 }
 ]

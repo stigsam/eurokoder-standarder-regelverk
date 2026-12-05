@@ -74,7 +74,7 @@ Statusverdiene må være nøyaktig de samme som filtrene og fargene på siden br
 | Felt | Innhold |
 |---|---|
 | `id` | Unik id, brukes også som anker (`#id`) |
-| `eurokode`, `tema` | Overskrift og filter |
+| `eurokode`, `tema` | Overskrift, gruppe og knapp i eurokodevelgeren. `eurokode` må skrives som i «Alle deler» (for eksempel `EN 1995`), så knappen får riktig navn |
 | `endring_id` | Id-en til hovedendringen i `endringer.json` (for eksempel `"e08"`), eller `null`. Gir lenken «Se formel» i tabellen «Hva endres» og en lenke tilbake fra kortet. |
 | `gammel`, `ny` | `ref`, `mathml` og `merknad` for 1. og 2. generasjon |
 | `hva_er_nytt`, `konsekvens` | Tekst. Første setning i `hva_er_nytt` vises når kortet er lukket. |

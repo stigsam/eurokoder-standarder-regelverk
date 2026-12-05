@@ -9,7 +9,7 @@
     },
     "endringer": {
       "tittel": "Hovedendringer i 2. generasjon",
-      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026. Punktene om forankring, rissvidde og partialfaktorer i geoteknikk er lagt til og kontrollert mot JRC og fagartikler 05.12.2026.",
+      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026. Punktene om forankring, rissvidde, partialfaktorer i geoteknikk og vipping er lagt til og kontrollert mot JRC og fagartikler 05.12.2026.",
       "oppdatert": "2026-12-05"
     },
     "endringsblad": {
@@ -62,6 +62,10 @@
     {
       "dato": "2026-12-05",
       "endring": "Formelendringer, bølge 2 (grunnlag og laster): nye formler for lastkombinasjon og konsekvensfaktor (EN 1990), partialfaktorer for fundamenter (EN 1997) og elastisk responsspekter (EN 1998-1-1), alle med sammenligning og kontrollverdier. Nytt punkt under «Hva endres»: partialfaktorer i geoteknikk (e26). Grenene i det nye responsspekteret er satt sammen fra åpne kilder og bør kontrolleres særskilt."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Formelendringer, bølge 3 (laster, stål og tre): nye formler for vindkasthastighetstrykk (EN 1991-1-4), knekking av høyfast stål og vipping (EN 1993-1-1), trykk vinkelrett på fibrene og svingninger i tregolv (EN 1995-1-1), alle unntatt svingninger med sammenligning og kontrollverdier. Nytt punkt under «Hva endres»: vipping (e27). Formlene kan nå velges per eurokode med knapper, og de er gruppert etter eurokode."
     }
   ]
 }

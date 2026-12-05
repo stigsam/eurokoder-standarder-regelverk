@@ -739,5 +739,380 @@
         }
       ]
     }
+  },
+  {
+    "id": "en1991-vindtrykk",
+    "eurokode": "EN 1991",
+    "tema": "Vindkasthastighetstrykk",
+    "endring_id": "e06",
+    "gammel": {
+      "ref": "EN 1991-1-4:2005, 4.3–4.5, formel (4.3)–(4.8) og tabell 4.1",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>q</mi><mrow><mi>p</mi></mrow></msub><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mo>[</mo><mn>1</mn><mo>+</mo><mn>7</mn><msub><mi>I</mi><mrow><mi>v</mi></mrow></msub><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>]</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msup><msub><mi>v</mi><mrow><mi>m</mi></mrow></msub><mn>2</mn></msup></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>r</mi></mrow></msub><msub><mi>c</mi><mrow><mi>o</mi></mrow></msub><msub><mi>v</mi><mrow><mi>b</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>c</mi><mrow><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>r</mi></mrow></msub><mrow><mi>ln</mi><mrow><mo>(</mo><mfrac><mi>z</mi><msub><mi>z</mi><mrow><mi>0</mi></mrow></msub></mfrac><mo>)</mo></mrow></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>I</mi><mrow><mi>v</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>k</mi><mrow><mi>I</mi></mrow></msub><mrow><msub><mi>c</mi><mrow><mi>o</mi></mrow></msub><mrow><mi>ln</mi><mrow><mo>(</mo><mfrac><mi>z</mi><msub><mi>z</mi><mrow><mi>0</mi></mrow></msub></mfrac><mo>)</mo></mrow></mrow></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>r</mi></mrow></msub><mo>=</mo><mn>0,19</mn><msup><mrow><mo>(</mo><mfrac><msub><mi>z</mi><mrow><mi>0</mi></mrow></msub><msub><mi>z</mi><mrow><mi>0</mi><mo>,</mo><mi>II</mi></mrow></msub></mfrac><mo>)</mo></mrow><mn>0,07</mn></msup></mrow></math>",
+      "merknad": "Faktoren 7 er to ganger en toppfaktor på 3,5, og uttrykket er linearisert. Anbefalte verdier: k_I = 1,0 og ρ = 1,25 kg/m³. Terrengkategori 0–IV gir z_0 = 0,003 / 0,01 / 0,05 / 0,3 / 1,0 m og z_min = 1 / 1 / 2 / 5 / 10 m, med z_0,II = 0,05 m og z_max = 200 m. Nasjonale tillegg kan endre k_r, z_min og flere av verdiene."
+    },
+    "ny": {
+      "ref": "EN 1991-1-4:2026, 6.2–6.5, formel (6.4), (6.6) og (6.10)–(6.12), tabell 6.1 (nummerering etter FprEN 1991-1-4:2024)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>q</mi><mrow><mi>p</mi></mrow></msub><mrow><mo>(</mo><mi>z</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msup><msub><mi>v</mi><mrow><mi>p</mi></mrow></msub><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msup><msub><mi>v</mi><mrow><mi>m</mi></mrow></msub><mn>2</mn></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mrow><mi>u</mi></mrow></msub><msub><mi>I</mi><mrow><mi>u</mi></mrow></msub><mo>)</mo></mrow><mn>2</mn></msup></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>m</mi></mrow></msub><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mrow><mi>u</mi></mrow></msub><msub><mi>I</mi><mrow><mi>u</mi></mrow></msub><mo>)</mo></mrow><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>I</mi><mrow><mi>u</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>k</mi><mrow><mi>I</mi></mrow></msub><mrow><msub><mi>c</mi><mrow><mi>o</mi></mrow></msub><mrow><mi>ln</mi><mrow><mo>(</mo><mfrac><mi>z</mi><msub><mi>z</mi><mrow><mi>0</mi></mrow></msub></mfrac><mo>)</mo></mrow></mrow></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>r</mi></mrow></msub><msub><mi>c</mi><mrow><mi>o</mi></mrow></msub><msub><mi>v</mi><mrow><mi>b</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>c</mi><mrow><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>r</mi></mrow></msub><mrow><mi>ln</mi><mrow><mo>(</mo><mfrac><mi>z</mi><msub><mi>z</mi><mrow><mi>0</mi></mrow></msub></mfrac><mo>)</mo></mrow></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>b0</mi></mrow></msub><mtext>&#160;ganges med&#160;</mtext><msub><mi>f</mi><mrow><mi>w</mi><mo>,</mo><mi>cc</mi></mrow></msub><mo>≥</mo><mn>1</mn><mtext>&#160;for klimaendringer</mtext></mrow></math>",
+      "merknad": "Toppfaktoren g_u = 2,9 brukes i JRCs regneeksempler, men verdien er ikke funnet i noen åpen kilde for selve teksten. Terrengkategoriene har samme z_0 og z_min som før, men k_r står som avrundede tall i tabell 6.1 (0,16 / 0,17 / 0,19 / 0,22 / 0,23) og er et nasjonalt valg. Klimaendringer skal tas med, som standard med en faktor f_w,cc ≥ 1 på v_b0, som nasjonalt tillegg kan fastsette. Formelnumrene varierer mellom kildene."
+    },
+    "hva_er_nytt": "Vindprofilen og turbulensmodellen er de samme, men toppverdien regnes med et fullt kvadrat: q_p = ½ρ·v_m²(1 + g_u·I_u)² i stedet for den lineariserte (1 + 7I_v)·½ρv_m². k_r står i en tabell i stedet for å regnes med en formel, og det er et nytt krav om å ta hensyn til klimaendringer. Store deler av vindstandarden er flyttet til tillegg.",
+    "konsekvens": "Med samme k_r gir den nye formelen høyere trykk når turbulensen er stor, altså lavt over terrenget og i ru terreng, og litt lavere trykk høyt oppe over åpent terreng. Skillet går ved z ≈ 1 100·z_0, det vil si 55 m i kategori II, mens kategori III og IV gir høyere verdier i hele høyden opp til 200 m. Økningen er størst i kategori IV ved z_min, om lag 20 %. De avrundede k_r-verdiene i tabellen gir i tillegg om lag 5 % høyere trykk i kategori 0 og III og om lag 4 % lavere i kategori IV. For JRCs regneeksempel (kategori II, v_b0 = 30 m/s, z = 33 m) blir q_p = 1,79 kN/m² mot 1,78 kN/m² etter 2005-utgaven (egen beregning; JRC oppgir 1,75 kN/m² med avrundede mellomverdier).",
+    "kilder": [
+      {
+        "tittel": "Stacy: EN 1991 (JRC 2G-workshop, juni 2025), utdrag av FprEN 1991-1-4, punkt 6.2–6.5",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_EN%201991_MStacy_website_0.pdf"
+      },
+      {
+        "tittel": "Ricciardelli: EN 1991-1-4 (JRC 2G-workshop, juni 2025), sammenligning av 2005 og 2. generasjon",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_EN%201991_FRicciardelli_website.pdf"
+      },
+      {
+        "tittel": "JRC144386: The second generation of Eurocodes (2025), regneeksempel 3.3.5",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144386"
+      },
+      {
+        "tittel": "iTeh: EN 1991-1-4:2026 (utgivelse og forhåndsvisning av utkastet)",
+        "url": "https://standards.iteh.ai/catalog/standards/cen/ba31a01d-2e1e-4f24-9d60-a2b1acb68f86/en-1991-1-4-2026"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "vindtrykk-z",
+    "testverdier": {
+      "kilde": "Ricciardelli (JRC 2025), stålbygning 100 m høy, kategori III og v_b = 27 m/s, med k_r etter formelen: 2005-utgaven q_p = 1 230 / 1 377 / 1 573 Pa og 2. generasjon 1 284 / 1 421 / 1 603 Pa ved z = 40 / 60 / 100 m. JRC144386, eksempel 3.3.5 (kategori II, v_b = 30 m/s, z = 33 m): 1,75 kN/m² med avrundede mellomverdier, 1,79 kN/m² uten avrunding (egen beregning).",
+      "toleranse": 0.005,
+      "verdier": [
+        {
+          "inn": {
+            "z": 40,
+            "kat": 3,
+            "vb": 27,
+            "krtab": 0
+          },
+          "gammel": 1.23,
+          "ny": 1.284
+        },
+        {
+          "inn": {
+            "z": 60,
+            "kat": 3,
+            "vb": 27,
+            "krtab": 0
+          },
+          "gammel": 1.377,
+          "ny": 1.421
+        },
+        {
+          "inn": {
+            "z": 100,
+            "kat": 3,
+            "vb": 27,
+            "krtab": 0
+          },
+          "gammel": 1.573,
+          "ny": 1.603
+        },
+        {
+          "inn": {
+            "z": 33,
+            "kat": 2,
+            "vb": 30,
+            "krtab": 1
+          },
+          "ny": 1.791
+        }
+      ]
+    }
+  },
+  {
+    "id": "en1993-knekking",
+    "eurokode": "EN 1993",
+    "tema": "Knekking av høyfast stål",
+    "endring_id": "e11",
+    "gammel": {
+      "ref": "EN 1993-1-1:2005, 6.3.1, formel (6.47), (6.49) og (6.50), tabell 6.1 og 6.2, og EN 1993-1-12:2007 for S500–S700",
+      "mathml": "<math display=\"block\"><mrow><mrow><msub><mi>N</mi><mrow><mi>b</mi><mo>,</mo><mi>Rd</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>χ</mi><mi>A</mi><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>γ</mi><mrow><mi>M1</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><mi>λ̄</mi><mo>=</mo><msqrt><mfrac><mrow><mi>A</mi><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>N</mi><mrow><mi>cr</mi></mrow></msub></mfrac></msqrt></mrow></mrow></math><math display=\"block\"><mrow><mrow><mi>χ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>Φ</mi><mo>+</mo><msqrt><mrow><msup><mi>Φ</mi><mn>2</mn></msup><mo>−</mo><msup><mi>λ̄</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>≤</mo><mn>1</mn></mrow></mrow></math><math display=\"block\"><mrow><mrow><mi>Φ</mi><mo>=</mo><mn>0,5</mn><mo>[</mo><mn>1</mn><mo>+</mo><mi>α</mi><mrow><mo>(</mo><mi>λ̄</mi><mo>−</mo><mn>0,2</mn><mo>)</mo></mrow><mo>+</mo><msup><mi>λ̄</mi><mn>2</mn></msup><mo>]</mo></mrow></mrow></math><math display=\"block\"><mrow><mtext>Valset I/H, h/b ≤ 1,2, svak akse:&#160;</mtext><mtext>kurve c (S235–S420), a (S460)</mtext></mrow></math>",
+      "merknad": "Imperfeksjonsfaktoren α er 0,13 / 0,21 / 0,34 / 0,49 / 0,76 for kurve a0 / a / b / c / d. Tabell 6.2 har én kolonne for S235–S420 og én for S460. Valsede I- og H-profiler i S460 får gunstigere kurver: med h/b > 1,2 og t_f ≤ 40 mm kurve a0 om begge akser, og med h/b ≤ 1,2 kurve a om begge akser. Stål over S460 ble dekket av EN 1993-1-12."
+    },
+    "ny": {
+      "ref": "EN 1993-1-1:2022, 8.3.1 og tabell 8.3 (formelnumre ikke funnet i åpne kilder)",
+      "mathml": "<math display=\"block\"><mrow><mrow><msub><mi>N</mi><mrow><mi>b</mi><mo>,</mo><mi>Rd</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>χ</mi><mi>A</mi><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>γ</mi><mrow><mi>M1</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><mi>λ̄</mi><mo>=</mo><msqrt><mfrac><mrow><mi>A</mi><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>N</mi><mrow><mi>cr</mi></mrow></msub></mfrac></msqrt></mrow></mrow></math><math display=\"block\"><mrow><mrow><mi>χ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>Φ</mi><mo>+</mo><msqrt><mrow><msup><mi>Φ</mi><mn>2</mn></msup><mo>−</mo><msup><mi>λ̄</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>≤</mo><mn>1</mn></mrow></mrow></math><math display=\"block\"><mrow><mrow><mi>Φ</mi><mo>=</mo><mn>0,5</mn><mo>[</mo><mn>1</mn><mo>+</mo><mi>α</mi><mrow><mo>(</mo><mi>λ̄</mi><mo>−</mo><mn>0,2</mn><mo>)</mo></mrow><mo>+</mo><msup><mi>λ̄</mi><mn>2</mn></msup><mo>]</mo></mrow></mrow></math><math display=\"block\"><mrow><mtext>Valset I/H, h/b ≤ 1,2, svak akse:&#160;</mtext><mtext>kurve c (S235–S420), b (S460–S700)</mtext></mrow></math>",
+      "merknad": "Formelen for χ og α-verdiene er de samme. Tabell 8.3 har én kolonne for S235–S420 og én for S460 til og med S700. For valsede I- og H-profiler i høyfast stål er kurven om svak akse én klasse ugunstigere enn før: a i stedet for a0 når h/b > 1,2 og t_f ≤ 40 mm, og b i stedet for a ellers. Sveiste I-profiler får ingen fordel av høyfast stål i 2022-teksten, men endringsblad A1 innfører det for noen profiltyper."
+    },
+    "hva_er_nytt": "Høyfast stål opp til S700 er tatt inn i EN 1993-1-1, og EN 1993-1-12 faller bort. Formelen for knekking er den samme, men valget av knekkurve for valsede I- og H-profiler i S460–S700 er strammet inn for knekking om svak akse, fordi en sikkerhetsvurdering viste at de gamle kurvene for S460 var for gunstige.",
+    "konsekvens": "For vanlig stål (S235–S420) er det ingen endring. For valsede I- og H-profiler i høyfast stål går knekkapasiteten om svak akse ned. For en HEA 300 i S690 med knekklengde 4 m faller χ fra 0,683 til 0,613, altså om lag 10 % lavere kapasitet (4 760 kN mot 5 305 kN). Knekking om sterk akse er uendret. Sammenligningen under viser kapasiteten som funksjon av knekklengden.",
+    "kilder": [
+      {
+        "tittel": "JRC 2G-workshop for Eurocode 3, juni 2025 (Universität Stuttgart), lysbilde 21–25 om tabell 8.3 og vipping",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/20250603_2G_Eurocode3_JRC%2BWorkshop_final_website_0.pdf"
+      },
+      {
+        "tittel": "Pasternak og Ciupack: bakgrunn for endringene i EN 1993-1-1 (ICCE 2019)",
+        "url": "https://www-docs.b-tu.de/fg-stahlbau/public/Fachgebiet_Stahlbau/publikationen/2019_ICCE_Granada.pdf"
+      },
+      {
+        "tittel": "SCI AD 560: knekking og vipping i EN 1993-1-1:2022 (NSC, oktober 2026)",
+        "url": "https://steelconstruction.info/upload/AD560%2009%20NSCOct%202026.pdf"
+      },
+      {
+        "tittel": "SOFiSTiK: kontrolleksempel DCE-EN24 (ECCS nr. 119, eksempel 5)",
+        "url": "https://docs.sofistik.com/2026/en/verification/_static/verification/pdf/dce-en24.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "knekking-l",
+    "testverdier": {
+      "kilde": "Egen beregning med formlene over og tabellverdier for HEA 300 (A = 112,5 cm², I_z = 6 310 cm⁴), gjort uavhengig av koden på siden: knekklengde 4 m om svak akse, S355 kurve c i begge utgavene (χ = 0,7253, N_b,Rd = 2 896,7 kN), S690 kurve a i 2005 (χ = 0,6834, 5 304,6 kN) og kurve b i 2022 (χ = 0,6133, 4 760,5 kN). Formelen for χ er kontrollert mot ECCS nr. 119, eksempel 5 (χ_z = 0,644 for λ = 0,927 og kurve b).",
+      "toleranse": 2,
+      "verdier": [
+        {
+          "inn": {
+            "L": 4,
+            "prof": 1,
+            "akse": 2,
+            "fy": 355
+          },
+          "gammel": 2896.7,
+          "ny": 2896.7
+        },
+        {
+          "inn": {
+            "L": 4,
+            "prof": 1,
+            "akse": 2,
+            "fy": 690
+          },
+          "gammel": 5304.6,
+          "ny": 4760.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "en1993-vipping",
+    "eurokode": "EN 1993",
+    "tema": "Vipping av valsede I-bjelker",
+    "endring_id": "e27",
+    "gammel": {
+      "ref": "EN 1993-1-1:2005, 6.3.2.2 og 6.3.2.3, formel (6.55)–(6.58), tabell 6.3–6.6",
+      "mathml": "<math display=\"block\"><mrow><mrow><msub><mi>M</mi><mrow><mi>b</mi><mo>,</mo><mi>Rd</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><msub><mi>W</mi><mrow><mi>y</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>γ</mi><mrow><mi>M1</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><msub><mi>W</mi><mrow><mi>y</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>M</mi><mrow><mi>cr</mi></mrow></msub></mfrac></msqrt></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mo>+</mo><msqrt><mrow><msup><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup><mo>−</mo><mi>β</mi><msup><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>≤</mo><mn>1</mn><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><mo>≤</mo><mfrac><mn>1</mn><msup><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><mn>0,5</mn><mo>[</mo><mn>1</mn><mo>+</mo><msub><mi>α</mi><mrow><mi>LT</mi></mrow></msub><mrow><mo>(</mo><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mo>−</mo><msub><mi>λ̄</mi><mrow><mi>LT</mi><mo>,</mo><mi>0</mi></mrow></msub><mo>)</mo></mrow><mo>+</mo><mi>β</mi><msup><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup><mo>]</mo></mrow></math><math display=\"block\"><mrow><msub><mi>χ</mi><mrow><mi>LT</mi><mo>,</mo><mi>mod</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><mi>f</mi></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><mi>f</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>0,5</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>k</mi><mrow><mi>c</mi></mrow></msub><mo>)</mo></mrow><mo>[</mo><mn>1</mn><mo>−</mo><mn>2</mn><msup><mrow><mo>(</mo><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mo>−</mo><mn>0,8</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo></mrow></math>",
+      "merknad": "Tilfellet for valsede og tilsvarende sveiste profiler (6.57). Anbefalte verdier: λ_LT,0 = 0,4 og β = 0,75. α_LT etter knekkurve b (0,34) for valsede I-profiler med h/b ≤ 2 og c (0,49) med h/b > 2. Det generelle tilfellet (6.56) bruker formelen for χ ved knekking med kurve a eller b. k_c tar hensyn til momentforløpet, for eksempel 0,94 for jevnt fordelt last på fritt opplagt bjelke."
+    },
+    "ny": {
+      "ref": "EN 1993-1-1:2022, 8.3.2.3(3), tabell 8.5 og 8.6 (formelnumre ikke funnet i åpne kilder)",
+      "mathml": "<math display=\"block\"><mrow><mrow><msub><mi>M</mi><mrow><mi>b</mi><mo>,</mo><mi>Rd</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><msub><mi>W</mi><mrow><mi>y</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>γ</mi><mrow><mi>M1</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><msub><mi>W</mi><mrow><mi>y</mi></mrow></msub><msub><mi>f</mi><mrow><mi>y</mi></mrow></msub></mrow><msub><mi>M</mi><mrow><mi>cr</mi></mrow></msub></mfrac></msqrt></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>χ</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>f</mi><mrow><mi>M</mi></mrow></msub><mrow><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mo>+</mo><msqrt><mrow><msup><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup><mo>−</mo><msub><mi>f</mi><mrow><mi>M</mi></mrow></msub><msup><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>≤</mo><mn>1</mn></mrow></math><math display=\"block\"><mrow><msub><mi>Φ</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><mn>0,5</mn><mo>[</mo><mn>1</mn><mo>+</mo><msub><mi>f</mi><mrow><mi>M</mi></mrow></msub><mrow><mo>(</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><msub><mi>λ̄</mi><mrow><mi>z</mi></mrow></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><msub><mi>α</mi><mrow><mi>LT</mi></mrow></msub><mrow><mo>(</mo><msub><mi>λ̄</mi><mrow><mi>z</mi></mrow></msub><mo>−</mo><mn>0,2</mn><mo>)</mo></mrow><mo>+</mo><msup><msub><mi>λ̄</mi><mrow><mi>LT</mi></mrow></msub><mn>2</mn></msup><mo>)</mo></mrow><mo>]</mo></mrow></math><math display=\"block\"><mrow><msub><mi>α</mi><mrow><mi>LT</mi></mrow></msub><mo>=</mo><mn>0,12</mn><msqrt><mfrac><msub><mi>W</mi><mrow><mi>el</mi><mo>,</mo><mi>y</mi></mrow></msub><msub><mi>W</mi><mrow><mi>el</mi><mo>,</mo><mi>z</mi></mrow></msub></mfrac></msqrt><mo>≤</mo><mn>0,34</mn><mtext>&#160;(valset, h/b > 1,2, flenstykkelse ≤ 40 mm)</mtext></mrow></math>",
+      "merknad": "Gjelder dobbeltsymmetriske I- og H-profiler med gaffellager. λ_z er slankheten for knekking om svak akse over samme lengde. α_LT avhenger av profilets form og er 0,16√(W_el,y/W_el,z) ≤ 0,49 for valsede profiler med h/b ≤ 1,2 eller t_f > 40 mm og 0,21–0,25√(W_el,y/W_el,z) for sveiste. f_M tar hensyn til momentforløpet: 1,0 for konstant moment, 1,05 for jevnt fordelt last og 1,25 − 0,1ψ − 0,15ψ² for lineært moment. Det generelle tilfellet er beholdt."
+    },
+    "hva_er_nytt": "Tilfellet for valsede profiler med β og λ_LT,0 er fjernet. I stedet kommer en ny formel for dobbeltsymmetriske I- og H-profiler der imperfeksjonen avhenger av profilets form (W_el,y/W_el,z) og av slankheten for knekking om svak akse. Momentforløpet tas med gjennom f_M i selve formelen i stedet for en etterfølgende modifikasjon med f.",
+    "konsekvens": "For valsede IPE-bjelker med middels slankhet gir den nye formelen gjerne 5–12 % lavere vippekapasitet enn tilfellet for valsede profiler i 2005-utgaven, og noe lavere enn det generelle tilfellet. For en IPE 300 i S355 med 4 m mellom sidestøttene og konstant moment blir M_b,Rd = 117 kNm etter 2022-utgaven, mot 132 kNm (valsede profiler) og 121 kNm (generelt tilfelle) etter 2005-utgaven (egen beregning). For svært slanke bjelker blir forskjellen liten. Det er ikke funnet noe publisert regneeksempel for den nye formelen.",
+    "kilder": [
+      {
+        "tittel": "JRC 2G-workshop for Eurocode 3, juni 2025 (Universität Stuttgart), lysbilde 21–25 om vipping og tabell 8.5–8.6",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/20250603_2G_Eurocode3_JRC%2BWorkshop_final_website_0.pdf"
+      },
+      {
+        "tittel": "Quan, Walport og Gardner: ny formel for vipping (Engineering Structures, 2022)",
+        "url": "https://discovery.ucl.ac.uk/10197703/1/Final_Submitted_Manuscript_ResearchGate.pdf"
+      },
+      {
+        "tittel": "Schaper, Tankova, Knobloch og da Silva: vipping i 2. generasjon av EN 1993-1-1 (Steel Construction, 2026)",
+        "url": "https://repository.tudelft.nl/file/File_6dbaba85-379c-4b7c-987e-bb8764372270"
+      },
+      {
+        "tittel": "SCI AD 560: knekking og vipping i EN 1993-1-1:2022 (NSC, oktober 2026)",
+        "url": "https://steelconstruction.info/upload/AD560%2009%20NSCOct%202026.pdf"
+      },
+      {
+        "tittel": "SOFiSTiK: kontrolleksempel DCE-EN15 (vipping etter 2005-utgaven)",
+        "url": "https://docs.sofistik.com/2026/en/verification/_static/verification/pdf/dce-en15.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "vipping-l",
+    "testverdier": {
+      "kilde": "Egen beregning, gjort uavhengig av koden på siden, for IPE 300 i S355 med gaffellager (G = 81 GPa): L = 4 m og konstant moment gir M_cr = 159,7 kNm, 2005 valsede profiler 131,6 kNm, 2005 generelt tilfelle 120,8 kNm og 2022 116,6 kNm. L = 5 m og jevnt fordelt last (C_1 = 1,127) gir 2005 valsede profiler med f (k_c = 0,94) 117,6 kNm og 2022 med f_M = 1,05 103,5 kNm. Beregningen av 2005-utgaven er kontrollert mot SOFiSTiK DCE-EN15 og ECCS nr. 119. Det er ikke funnet noe publisert eksempel for 2022-formelen.",
+      "toleranse": 0.6,
+      "verdier": [
+        {
+          "inn": {
+            "L": 4,
+            "prof": 300,
+            "fy": 355,
+            "last": 1,
+            "metode": 2
+          },
+          "gammel": 131.6,
+          "ny": 116.6
+        },
+        {
+          "inn": {
+            "L": 4,
+            "prof": 300,
+            "fy": 355,
+            "last": 1,
+            "metode": 1
+          },
+          "gammel": 120.8
+        },
+        {
+          "inn": {
+            "L": 5,
+            "prof": 300,
+            "fy": 355,
+            "last": 2,
+            "metode": 2
+          },
+          "gammel": 117.6,
+          "ny": 103.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "en1995-svingninger",
+    "eurokode": "EN 1995",
+    "tema": "Svingninger i tregolv",
+    "endring_id": "e15",
+    "gammel": {
+      "ref": "EN 1995-1-1:2004, 7.3.3, formel (7.3)–(7.7)",
+      "mathml": "<math display=\"block\"><mrow><mfrac><mi>w</mi><mi>F</mi></mfrac><mo>≤</mo><mi>a</mi><mo>,</mo><mtext>&#160;&#160;</mtext><mi>v</mi><mo>≤</mo><msup><mi>b</mi><mrow><mrow><mo>(</mo><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mi>ζ</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></msup></mrow></math><math display=\"block\"><mrow><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mo>=</mo><mfrac><mi>π</mi><mrow><mn>2</mn><msup><mi>l</mi><mn>2</mn></msup></mrow></mfrac><msqrt><mfrac><msub><mrow><mo>(</mo><mi>E</mi><mi>I</mi><mo>)</mo></mrow><mrow><mi>l</mi></mrow></msub><mi>m</mi></mfrac></msqrt></mrow></math><math display=\"block\"><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mrow><mo>(</mo><mn>0,4</mn><mo>+</mo><mn>0,6</mn><msub><mi>n</mi><mrow><mi>40</mi></mrow></msub><mo>)</mo></mrow></mrow><mrow><mi>m</mi><mi>b</mi><mi>l</mi><mo>+</mo><mn>200</mn></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>n</mi><mrow><mi>40</mi></mrow></msub><mo>=</mo><msup><mrow><mo>(</mo><mo>[</mo><msup><mrow><mo>(</mo><mfrac><mn>40</mn><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>]</mo><msup><mrow><mo>(</mo><mfrac><mi>b</mi><mi>l</mi></mfrac><mo>)</mo></mrow><mn>4</mn></msup><mfrac><msub><mrow><mo>(</mo><mi>E</mi><mi>I</mi><mo>)</mo></mrow><mrow><mi>l</mi></mrow></msub><msub><mrow><mo>(</mo><mi>E</mi><mi>I</mi><mo>)</mo></mrow><mrow><mi>b</mi></mrow></msub></mfrac><mo>)</mo></mrow><mn>0,25</mn></msup></mrow></math>",
+      "merknad": "Gjelder boliggolv med f_1 > 8 Hz. w er største nedbøyning for en punktlast F = 1 kN, med lastfordeling. Standarden gir ingen formel for w. m er massen i kg/m², l spennvidden og b golvets bredde i meter. EI_l og EI_b er bøyestivheten per meter langs og på tvers av bjelkene. Grenseverdiene a (mm/kN) og b henger sammen etter figur 7.2 og er nasjonale valg, og dempingsforholdet ζ = 0,01 er anbefalt. Sverige bruker for eksempel a = 1,5 og b = 100."
+    },
+    "ny": {
+      "ref": "EN 1995-1-1:2025, 9.3 (formlene er hentet fra utkast fra 2018–2023, formelnumrene er ikke funnet)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mo>≥</mo><mn>4,5</mn><mtext>&#160;Hz</mtext><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>w</mi><mrow><mi>1kN</mi></mrow></msub><mo>≤</mo><msub><mi>w</mi><mrow><mi>lim</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>w</mi><mrow><mi>1kN</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mn>48</mn><msub><mrow><mo>(</mo><mi>E</mi><mi>I</mi><mo>)</mo></mrow><mrow><mi>L</mi></mrow></msub><msub><mi>b</mi><mrow><mi>ef</mi></mrow></msub></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mo><</mo><mn>8</mn><mtext>&#160;Hz:</mtext><mtext>&#160;&#160;</mtext><msub><mi>a</mi><mrow><mi>rms</mi></mrow></msub><mo>≤</mo><mn>0,005</mn><mi>R</mi><mtext>&#160;m/s²</mtext></mrow></math><math display=\"block\"><mrow><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mo>≥</mo><mn>8</mn><mtext>&#160;Hz:</mtext><mtext>&#160;&#160;</mtext><msub><mi>v</mi><mrow><mi>rms</mi></mrow></msub><mo>≤</mo><mn>0,0001</mn><mi>R</mi><mtext>&#160;m/s</mtext></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>1</mi><mo>,</mo><mi>peak</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mrow><mi>red</mi></mrow></msub><msub><mi>I</mi><mrow><mi>mod</mi><mo>,</mo><mi>mean</mi></mrow></msub></mrow><mrow><msup><mi>M</mi><mo>*</mo></msup><mo>+</mo><mn>70</mn></mrow></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>I</mi><mrow><mi>mod</mi><mo>,</mo><mi>mean</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>42</mn><msup><msub><mi>f</mi><mrow><mi>w</mi></mrow></msub><mn>1,43</mn></msup></mrow><msup><msub><mi>f</mi><mrow><mi>1</mi></mrow></msub><mn>1,3</mn></msup></mfrac></mrow></math>",
+      "merknad": "Golvet klassifiseres i ytelsesnivåer fra I (best) til VI, og hvert nivå har en grense for responsfaktoren R og for nedbøyningen w_1kN. b_ef = min(0,95L·⁴√(EI_T/EI_L); B) i utkastet fra 2023. M* er den modale massen, k_red = 0,7 og f_w = 1,5 Hz (bolig) eller 2,0 Hz (andre). v_rms finnes fra v_1,peak med faktorer for flere svingemoder og demping. Grenseverdiene for nivåene er ulike i utkastene fra 2018, 2023 og 2025, og verdiene i den publiserte standarden er ikke funnet i åpne kilder. Hvilke nivåer som anbefales for ulike bygninger, avgjøres i nasjonalt tillegg."
+    },
+    "hva_er_nytt": "Kontrollen er utvidet til golv med egenfrekvens ned til 4,5 Hz, og golvet plasseres i et ytelsesnivå i stedet for å bare bestå eller ikke bestå. For golv under 8 Hz kontrolleres akselerasjonen fra gange, for golv over 8 Hz hastigheten fra fotsteg. Nedbøyningen for 1 kN regnes med en effektiv bredde, og formlene tar med svingemoder på tvers av bjelkene og den modale massen.",
+    "konsekvens": "Lette bjelkelag kan få et dårligere resultat enn før. I masteroppgaven til Schirén og Swahn (Chalmers 2019) består et bjelkelag av 45 × 220 C24 kravet etter 2004-utgaven med god margin, men havner utenfor alle ytelsesnivåene etter utkastet fra 2018 (R ≈ 66), fordi stivheten på tvers er liten. Tunge golv og golv med god stivhet på tvers, som massivtre og tre–betong, kommer bedre ut. Det er ikke laget noen sammenligning i diagram, fordi grenseverdiene i den endelige standarden ikke er bekreftet, og fordi 2004-utgaven ikke gir noen formel for nedbøyningen.",
+    "kilder": [
+      {
+        "tittel": "Kupferlé: EN 1995-1-1 – endringer for trykk vinkelrett på fibrene, skjær og svingninger (JRC-webinar, 9. november 2026)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2026-11/II_CEN-TC250-SC5_JRC%20Webinar_2026-11-09_EC5-1-1%20Changes_F.KUPFERLE.pdf"
+      },
+      {
+        "tittel": "Hamm mfl.: vibration design in the new Eurocode 5 (WCTE 2023)",
+        "url": "https://www.proceedings.com/content/069/069179-0245open.pdf"
+      },
+      {
+        "tittel": "Schirén og Swahn: Vibrations in timber floors – Eurocode 5 og det nye forslaget (Chalmers, 2019)",
+        "url": "https://www.diva-portal.org/smash/get/diva2:1354527/FULLTEXT01.pdf"
+      },
+      {
+        "tittel": "Karampour mfl.: Buildings 13:1756 (2023), regneeksempler etter begge metodene",
+        "url": "https://era.daf.qld.gov.au/id/eprint/9444/1/buildings-13-01756-v2.pdf"
+      },
+      {
+        "tittel": "Dlubal: vibrasjonskontroll av massivtregolv etter prEN 1995-1-1 (kunnskapsbase 001975)",
+        "url": "https://www.dlubal.com/en/support-and-learning/support/knowledge-base/001975"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": null,
+    "testverdier": null
+  },
+  {
+    "id": "en1995-trykk-vinkelrett",
+    "eurokode": "EN 1995",
+    "tema": "Trykk vinkelrett på fibrene",
+    "endring_id": "e16",
+    "gammel": {
+      "ref": "EN 1995-1-1:2004+A1:2008, 6.1.5, formel (6.3) og (6.4)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>σ</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>F</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub><msub><mi>A</mi><mrow><mi>ef</mi></mrow></msub></mfrac><mo>≤</mo><msub><mi>k</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi></mrow></msub><msub><mi>f</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>A</mi><mrow><mi>ef</mi></mrow></msub><mo>=</mo><mi>b</mi><msub><mi>l</mi><mrow><mi>ef</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>l</mi><mrow><mi>ef</mi></mrow></msub><mo>=</mo><mi>l</mi><mo>+</mo><mtext>inntil 30 mm på hver side</mtext></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi></mrow></msub><mo>=</mo><mn>1,0</mn><mo>/</mo><mn>1,25</mn><mo>/</mo><mn>1,5</mn><mo>/</mo><mn>1,75</mn></mrow></math>",
+      "merknad": "Kontaktlengden l forlenges med inntil 30 mm på hver side, men ikke mer enn utstikket a, l eller l_1/2, der l_1 er avstanden til neste last. k_c,90 = 1,0 generelt. Når l_1 ≥ 2h: kontinuerlig opplegg 1,25 (konstruksjonsvirke) og 1,5 (limtre), punktvis opplegg 1,5 (konstruksjonsvirke) og 1,75 (limtre, bare når l ≤ 400 mm). f_c,90,k = 2,5 MPa for C24 og limtre."
+    },
+    "ny": {
+      "ref": "EN 1995-1-1:2025, 8.1.6.1, formel (8.5)–(8.11), tabell 8.1 og 8.2",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>σ</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>F</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub><mi>A</mi></mfrac><mo>≤</mo><msub><mi>k</mi><mrow><mi>mat</mi></mrow></msub><msub><mi>k</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi></mrow></msub><msub><mi>f</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi><mo>,</mo><mi>d</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>c</mi><mo>,</mo><mi>90</mi></mrow></msub><mo>=</mo><msqrt><mfrac><msub><mi>A</mi><mrow><mi>ef</mi></mrow></msub><mi>A</mi></mfrac></msqrt><mo>≤</mo><mn>4,0</mn><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>A</mi><mrow><mi>ef</mi></mrow></msub><mo>=</mo><msub><mi>b</mi><mrow><mi>ef</mi></mrow></msub><msub><mi>l</mi><mrow><mi>ef</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>h</mi><mrow><mi>ef</mi></mrow></msub><mo>=</mo><mi>min</mi><mrow><mo>(</mo><mn>0,4</mn><mi>h</mi><mo>;</mo><mn>140</mn><mtext>&#160;mm</mtext><mo>)</mo></mrow><mtext>&#160;(punktvis opplegg)</mtext><mo>,</mo><mtext>&#160;&#160;</mtext><mi>min</mi><mrow><mo>(</mo><mi>h</mi><mo>;</mo><mn>280</mn><mtext>&#160;mm</mtext><mo>)</mo></mrow><mtext>&#160;(kontinuerlig)</mtext></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>mat</mi></mrow></msub><mo>=</mo><mn>1,4</mn><mo>/</mo><mn>2,1</mn><mo>/</mo><mn>2,7</mn><mtext>&#160;for tilfelle A / B / C</mtext></mrow></math>",
+      "merknad": "Spenningen regnes på den faktiske kontaktflaten A. Lasten spres med 45° i fiberretningen og 15° på tvers ned til dybden h_ef, og spredningen stopper ved bjelkeenden og midt mellom nabolaster. k_mat avhenger av hvor mye deformasjon som kan godtas: tilfelle A (1,4) når deformasjonen kan gi ustabilitet eller skade, B (2,1) når den ikke har betydning for stabiliteten og C (2,7) blant annet ved kontinuerlig opplegg med b ≥ h. Valget av tilfelle er nasjonalt. Bruker nasjonalt tillegg lavere γ_M enn tabell 4.3, skal k_mat skaleres. Ny formel for deformasjonen i bruksgrensetilstanden i 9.4."
+    },
+    "hva_er_nytt": "Den gamle modellen med 30 mm tillegg og faste k_c,90-verdier er erstattet av en modell der lasten spres ned i bjelken. k_c,90 = √(A_ef/A) følger av geometrien, og den nye faktoren k_mat sier hvor mye deformasjon som godtas. Kapasiteten varierer jevnt med opplagslengden, uten spranget ved l = 400 mm for limtre.",
+    "konsekvens": "Med k_mat = 1,4 (tilfelle A) blir kapasiteten omtrent som før eller litt lavere, med 2,1 (tilfelle B) om lag 50 % høyere. For en GL24h 140 × 450 på et 150 mm endeopplegg gir 2004+A1 70,6 kN og 2025-utgaven 65,4 kN med k_mat = 1,4 og 98,1 kN med k_mat = 2,1 (egen beregning). Valget av tilfelle i det nasjonale tillegget avgjør derfor om kapasiteten går opp eller ned. Formlene er kontrollert mot TimberTechs regneeksempel for en svill med stender, som gir samme utnyttelse etter begge utgavene.",
+    "kilder": [
+      {
+        "tittel": "Kupferlé: EN 1995-1-1 – endringer for trykk vinkelrett på fibrene, skjær og svingninger (JRC-webinar, 9. november 2026)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2026-11/II_CEN-TC250-SC5_JRC%20Webinar_2026-11-09_EC5-1-1%20Changes_F.KUPFERLE.pdf"
+      },
+      {
+        "tittel": "Dietsch, Frangi og Schenk: Eurocode 5 (JRC 2G-workshop, juni 2025)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/250603-JRC_Eurocode_5_Dietsch_Frangi_Schenk_website.pdf"
+      },
+      {
+        "tittel": "TimberTech: Compression perpendicular to grain – what's new in the second generation Eurocode 5",
+        "url": "https://en.timbertech.eu/compression-perpendicular-to-grain-whats-new-in-the-second-generation-eurocode-5/"
+      },
+      {
+        "tittel": "Leijten: bakgrunn for spredningsmodellen (WCTE 2016)",
+        "url": "https://pure.tue.nl/ws/files/55245416/Contribution55_a_final_Bearing.pdf"
+      },
+      {
+        "tittel": "Swedish Wood: Design of timber structures, vol. 2 (2022), regler etter 2004+A1",
+        "url": "https://www.swedishwood.com/siteassets/5-publikationer/pdfer/sw-design-of-timber-structures-vol2-2022.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "trykk90-l",
+    "testverdier": {
+      "kilde": "Egen beregning med formlene over, gjort uavhengig av koden på siden, med f_c,90,k = 2,5 MPa og k_mod = 0,8: GL24h 140 × 450 med l = 150 mm (γ_M = 1,25) gir ved endeopplegg 70,56 kN (2004+A1) og 65,41 / 98,11 kN (2025, k_mat 1,4 / 2,1), og ved innvendig opplegg 82,32 kN og 79,65 / 119,47 kN. C24 48 × 198 med l = 100 mm ved endeopplegg (γ_M = 1,3) gir 14,40 kN og 13,84 / 20,76 kN. Modellen er kontrollert mot TimberTechs regneeksempel for en svill.",
+      "toleranse": 0.05,
+      "verdier": [
+        {
+          "inn": {
+            "l": 150,
+            "mat": 1,
+            "plass": 1,
+            "kmat": 1.4
+          },
+          "gammel": 70.56,
+          "ny": 65.41
+        },
+        {
+          "inn": {
+            "l": 150,
+            "mat": 1,
+            "plass": 1,
+            "kmat": 2.1
+          },
+          "ny": 98.11
+        },
+        {
+          "inn": {
+            "l": 150,
+            "mat": 1,
+            "plass": 2,
+            "kmat": 1.4
+          },
+          "gammel": 82.32,
+          "ny": 79.65
+        },
+        {
+          "inn": {
+            "l": 150,
+            "mat": 1,
+            "plass": 2,
+            "kmat": 2.1
+          },
+          "ny": 119.47
+        },
+        {
+          "inn": {
+            "l": 100,
+            "mat": 2,
+            "plass": 1,
+            "kmat": 1.4
+          },
+          "gammel": 14.4,
+          "ny": 13.84
+        },
+        {
+          "inn": {
+            "l": 100,
+            "mat": 2,
+            "plass": 1,
+            "kmat": 2.1
+          },
+          "ny": 20.76
+        }
+      ]
+    }
   }
 ]

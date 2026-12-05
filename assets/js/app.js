@@ -426,7 +426,7 @@ const mathFra = (str) => {
 };
 // «C_Rd,c» og «d_dg» skal ha senket skrift. Tolker ikke HTML.
 // Indeksen kan være én gresk bokstav (S_α,RP), men ikke slutte med en (α_2α_3 skal gi to indekser).
-const SUB = /([A-Za-zαβγδεζηλμνξρστφχψ])_((?:[A-Za-z0-9σ]+|[αβ])(?:,[A-Za-z0-9]+)?)/g;
+const SUB = /([A-Za-zαβγδεζηθλμνξρστφχψ])_((?:[A-Za-z0-9σ]+|[αβ])(?:,[A-Za-z0-9]+)?)/g;
 const medSub = (tekst) => {
   const ut = []; let i = 0, m;
   SUB.lastIndex = 0;
@@ -472,7 +472,8 @@ const byggSammenligning = (f, def) => {
     const sp = nyttElement('span'); sp.append(...medSub(k.etikett));
     const sel = nyttElement('select', 'dash-select');
     sel.setAttribute('aria-label', k.etikett.replace(/_/g, ''));
-    k.valg.forEach(([v, t]) => { const o = nyttElement('option', '', t); o.value = String(v); o.selected = v === k.standard; sel.append(o); });
+    // <option> kan ikke ha senket skrift, så «k_F» vises som «kF».
+    k.valg.forEach(([v, t]) => { const o = nyttElement('option', '', t.replace(SUB, '$1$2')); o.value = String(v); o.selected = v === k.standard; sel.append(o); });
     sel.addEventListener('change', () => { inn[k.navn] = Number(sel.value); tegnSammenligning(f); });
     lab.append(sp, sel); ctrl.append(lab);
   });
@@ -544,7 +545,7 @@ const byggKort = (f, endringer) => {
   art.dataset.eurokode = f.eurokode;
   const sum = nyttElement('summary');
   const topp = nyttElement('span', 'ek-fsum');
-  topp.append(nyttElement('h3', '', f.eurokode + ': ' + f.tema));
+  topp.append(nyttElement('h4', '', f.eurokode + ': ' + f.tema));
   const merke = nyttElement('span', 'ek-fmerke' + (f.kontrollert_mot_standard ? ' ok' : ''),
     f.kontrollert_mot_standard ? 'Kontrollert ' + datoTekst(f.kontrollert_mot_standard) : 'Ikke kontrollert mot standarden');
   topp.append(merke);
@@ -580,7 +581,7 @@ const byggKort = (f, endringer) => {
   const ul = nyttElement('ul', 'ek-fkilder');
   (f.kilder || []).forEach((k) => {
     const li = nyttElement('li');
-    if (/^https?:\/\//.test(k.url)) { const a = nyttElement('a', '', k.tittel); a.href = k.url; a.rel = 'noopener'; a.target = '_blank'; li.append('Kilde: ', a); }
+    if (/^https?:\/\//.test(k.url)) { const a = nyttElement('a'); a.append(...medSub(k.tittel)); a.href = k.url; a.rel = 'noopener'; a.target = '_blank'; li.append('Kilde: ', a); }
     else li.append('Kilde: ' + k.tittel);
     ul.append(li);
   });
@@ -597,8 +598,37 @@ const byggKort = (f, endringer) => {
   return art;
 };
 
-const kodeValg = () => ek.verdi('.ek-fkode');
-document.querySelectorAll('.ek-fkode').forEach((s) => s.addEventListener('change', () => { dash.draw('formler'); dash.draw('f-antall'); }));
+/* Velger for eurokode: én knapp per eurokode som har formler, med antall. Valget huskes.
+ * I «Alle» grupperes kortene under en overskrift per eurokode. */
+const KODE_NOKKEL = 'ek-fkode-v1';
+let kode = '';
+try { kode = localStorage.getItem(KODE_NOKKEL) || ''; } catch (e) { /* lagring ikke tilgjengelig */ }
+// Samme navn som i de andre eurokode-filtrene på siden (tas fra «Alle deler»): «EN 1992 Betong».
+const kodeNavn = () => Object.fromEntries([...document.querySelectorAll('.ek-filter option[value]')].filter((o) => o.value).map((o) => [o.value, o.textContent]));
+const visKode = () => {
+  const el = document.querySelector('[data-draw="formler"]');
+  if (!el) return;
+  el.querySelectorAll('details.ek-formel').forEach((d) => {
+    if (!kode || d.dataset.eurokode === kode) d.removeAttribute('hidden');
+    else d.setAttribute('hidden', 'until-found');      // Ctrl+F finner likevel skjulte formler
+  });
+  el.querySelectorAll('.ek-fgruppe').forEach((h) => { h.hidden = !!kode; });
+  document.querySelectorAll('.ek-fvelger button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kode === kode)));
+};
+const velgKode = (k) => {
+  kode = k;
+  try { if (k) localStorage.setItem(KODE_NOKKEL, k); else localStorage.removeItem(KODE_NOKKEL); } catch (e) { /* ignorer */ }
+  visKode(); dash.draw('f-antall');
+};
+// En lenke til en formel som er skjult av velgeren (for eksempel «Se formel»), viser eurokoden først.
+// Kjøres før menyen (nav.js) åpner kortet og blar til det.
+document.addEventListener('click', (ev) => {
+  const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+  if (!a) return;
+  let id = ''; try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { return; }
+  const d = id && document.getElementById(id);
+  if (d && d.matches('details.ek-formel') && kode && d.dataset.eurokode !== kode) velgKode(d.dataset.eurokode);
+}, true);
 
 let bygget = null;   // datasettet kortene sist ble bygget fra
 let ankerBehandlet = false;
@@ -610,19 +640,35 @@ dash.draw('formler', (el) => {
   const nokkel = r.data.length + '|' + (en.status === 'ok' ? en.data.length : 0);
   if (bygget !== r.data || el.dataset.nokkel !== nokkel) {
     const apne = new Set([...el.querySelectorAll('details.ek-formel[open]')].map((d) => d.id));
-    el.replaceChildren(...r.data.map((f) => byggKort(f, en.status === 'ok' ? en.data : [])));
+    const navn = kodeNavn();
+    const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
+    // Kortene sorteres etter eurokode (stabilt, så rekkefølgen i datafilen gjelder innenfor hver eurokode).
+    const barn = [];
+    koder.forEach((k) => {
+      const h = nyttElement('h3', 'ek-fgruppe', navn[k] || k);
+      h.dataset.eurokode = k;
+      barn.push(h, ...r.data.filter((f) => f.eurokode === k).map((f) => {
+        const d = byggKort(f, en.status === 'ok' ? en.data : []);
+        d.addEventListener('beforematch', () => velgKode(''));
+        return d;
+      }));
+    });
+    el.replaceChildren(...barn);
     apne.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
     bygget = r.data; el.dataset.nokkel = nokkel;
-    // Filteret viser bare eurokoder som har formler, og skjules når det bare er én.
-    const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
-    document.querySelectorAll('.ek-fkode').forEach((s) => {
-      const v = s.value;
-      // Samme navn som i de andre eurokode-filtrene på siden (tas fra «Alle deler»).
-      const navn = Object.fromEntries([...document.querySelectorAll('.ek-filter option[value]')].filter((o) => o.value).map((o) => [o.value, o.textContent]));
-      s.replaceChildren(nyttElement('option', '', 'Alle eurokoder'), ...koder.map((k) => { const o = nyttElement('option', '', navn[k] || k); o.value = k; return o; }));
-      s.options[0].value = '';
-      s.value = koder.includes(v) ? v : '';
-      s.closest('.ek-ctrl').hidden = koder.length < 2;
+    if (kode && !koder.includes(kode)) kode = '';
+    document.querySelectorAll('.ek-fvelger').forEach((v) => {
+      const knapp = (k, tekst, n, tittel) => {
+        const b = nyttElement('button', 'ek-fknapp');
+        b.type = 'button'; b.dataset.kode = k;
+        if (tittel) b.title = tittel;
+        b.append(tekst, nyttElement('span', 'ek-fant', String(n)));
+        b.addEventListener('click', () => velgKode(k));
+        return b;
+      };
+      v.replaceChildren(knapp('', 'Alle', r.data.length),
+        ...koder.map((k) => knapp(k, (navn[k] || k).replace(/^EN \d+\s*/, '') || k, r.data.filter((f) => f.eurokode === k).length, k)));
+      v.hidden = koder.length < 2;
     });
   }
   // Lenke rett til en formel (#formel-id) da siden ble lastet: kortet fantes ikke da menyen
@@ -630,17 +676,20 @@ dash.draw('formler', (el) => {
   if (!ankerBehandlet && Object.keys(dash.datasets).every((id) => dash.data(id).status !== 'loading')) {
     ankerBehandlet = true;
     let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ugyldig anker */ }
-    const maal = h && r.data.some((f) => f.id === h) && document.getElementById(h);
-    if (maal) { if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView()); }
+    const f = h && r.data.find((x) => x.id === h);
+    const maal = f && document.getElementById(h);
+    if (maal) {
+      if (kode && f.eurokode !== kode) kode = f.eurokode;
+      visKode();
+      if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView());
+    }
   }
-  const kode = kodeValg();
-  el.querySelectorAll('details.ek-formel').forEach((d) => { d.hidden = !!kode && d.dataset.eurokode !== kode; });
+  visKode();
   r.data.forEach(tegnSammenligning);
 });
 dash.draw('f-antall', (el) => {
   const r = dash.data('formler');
   if (r.status !== 'ok') { el.textContent = ''; return; }
-  const kode = kodeValg();
   const vist = r.data.filter((f) => !kode || f.eurokode === kode);
   const n = vist.length, ok = vist.filter((f) => f.kontrollert_mot_standard).length;
   el.textContent = (n === r.data.length ? ek.fmt(n) + (n === 1 ? ' formel' : ' formler') : 'Viser ' + ek.fmt(n) + ' av ' + ek.fmt(r.data.length) + ' formler') +

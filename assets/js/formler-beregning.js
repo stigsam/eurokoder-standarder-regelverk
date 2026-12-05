@@ -345,6 +345,212 @@
         return 'Med disse valgene: ' + v(0.2) + ', ' + v(0.5) + ' og ' + v(1) + '. For lange perioder styres det nye spekteret av S_β, så resultatet avhenger mye av f_h. Med f_h = 0,4 på fjell er spekteret omtrent som Type 1 i 2004-utgaven, med f_h = 0,2 blir det lavere rundt 1 s.';
       }
 
+    },
+
+    // Knekking om svak eller sterk akse for en valset søyle, N_b,Rd = χ·A·f_y (γ_M1 = 1,0).
+    // Formelen for χ er uendret; bare valget av knekkurve for høyfast stål er endret.
+    'knekking-l': {
+      tittel: 'Sammenligning: knekkapasitet for valset søyle',
+      note: 'N_b,Rd = χ·A·f_y med γ_M1 = 1,0, leddet i begge ender (knekklengde = L). Formelen for χ er den samme i begge utgavene. Forskjellen ligger i hvilken knekkurve som gjelder for S460 og høyere: i 1. generasjon kom høyfast stål fra EN 1993-1-12 med kolonnen for S460 i tabell 6.2, i 2022-utgaven gjelder én kolonne for S460–S700 i tabell 8.3. Profilene finnes i praksis sjelden i S690, så den kombinasjonen er bare for å vise tabellen. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'prof', etikett: 'Profil', standard: 1,
+          valg: [[1, 'HEA 300'], [2, 'IPE 300']]},
+        {navn: 'akse', etikett: 'Knekking om', standard: 2,
+          valg: [[1, 'sterk akse (y)'], [2, 'svak akse (z)']]},
+        {navn: 'fy', etikett: 'Stålsort', standard: 690,
+          valg: [[355, 'S355'], [460, 'S460'], [690, 'S690']]}
+      ],
+      x: {navn: 'L', fra: 1, til: 10, steg: 0.1, etikett: 'Knekklengde L (m)'},
+      y: {etikett: 'N_b,Rd (kN)'},
+      serier: {gammel: 'EN 1993-1-1:2005 og -1-12', ny: 'EN 1993-1-1:2022'},
+
+      // Tverrsnitt: A (mm²), I_y og I_z (mm⁴), og knekkurver [y, z] for vanlig og høyfast stål.
+      profil: {
+        1: {A: 11250, Iy: 182.6e6, Iz: 63.1e6, gammel: [['b', 'c'], ['a', 'a']], ny: [['b', 'c'], ['a', 'b']]},
+        2: {A: 5381, Iy: 83.56e6, Iz: 6.038e6, gammel: [['a', 'b'], ['a0', 'a0']], ny: [['a', 'b'], ['a0', 'a']]}
+      },
+      chi: (lam, kurve) => {
+        const a = {a0: 0.13, a: 0.21, b: 0.34, c: 0.49, d: 0.76}[kurve];
+        if (lam <= 0.2) return 1;
+        const phi = 0.5 * (1 + a * (lam - 0.2) + lam * lam);
+        return Math.min(1, 1 / (phi + Math.sqrt(phi * phi - lam * lam)));
+      },
+      kap: function (utg, {L, prof, akse, fy}) {
+        const d = window.ekFormelBeregning['knekking-l'], p = d.profil[prof];
+        const I = akse === 1 ? p.Iy : p.Iz;
+        const Ncr = Math.PI * Math.PI * 210000 * I / Math.pow(L * 1000, 2);
+        const lam = Math.sqrt(p.A * fy / Ncr);
+        const kurve = p[utg][fy >= 460 ? 1 : 0][akse - 1];
+        return d.chi(lam, kurve) * p.A * fy / 1000;
+      },
+      gammel: (inn) => window.ekFormelBeregning['knekking-l'].kap('gammel', inn),
+      ny: (inn) => window.ekFormelBeregning['knekking-l'].kap('ny', inn),
+
+      tekst: (inn, f) => {
+        const d = f.profil[inn.prof], hs = inn.fy >= 460 ? 1 : 0, i = inn.akse - 1;
+        const kg = d.gammel[hs][i], kn = d.ny[hs][i];
+        if (kg === kn) return 'Med disse valgene gjelder knekkurve ' + kg + ' i begge utgavene, så kapasiteten er den samme.';
+        const v = (L) => {
+          const g = f.gammel({...inn, L}), n = f.ny({...inn, L});
+          return 'L = ' + L + ' m: ' + Math.round(g) + ' kN → ' + Math.round(n) + ' kN (' + (n >= g ? '+' : '−') + Math.round(Math.abs(n / g - 1) * 100) + ' %)';
+        };
+        return 'Med disse valgene går knekkurven fra ' + kg + ' til ' + kn + '. ' + v(2) + ', ' + v(4) + ' og ' + v(6) + '.';
+      }
+    },
+
+    // Vippekapasitet M_b,Rd for en valset IPE med gaffellager, γ_M1 = 1,0.
+    'vipping-l': {
+      tittel: 'Sammenligning: vippekapasitet for valset IPE-bjelke',
+      note: 'M_b,Rd = χ_LT·W_pl,y·f_y med γ_M1 = 1,0, gaffellager i begge ender og last i skjærsenteret. M_cr = C_1·π²EI_z/L²·√(I_w/I_z + L²GI_t/(π²EI_z)) med C_1 = 1,0 for konstant moment og 1,127 for jevnt fordelt last. 2005: generelt tilfelle (6.56) eller tilfellet for valsede profiler (6.57) med β = 0,75 og λ_LT,0 = 0,4, og ved jevnt fordelt last modifisert med f (k_c = 0,94). 2022: ny formel for dobbeltsymmetriske I-profiler med α_LT = 0,12√(W_el,y/W_el,z) ≤ 0,34 og f_M = 1,05 ved jevnt fordelt last. Den nye formelen er ikke funnet i noe publisert regneeksempel. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'prof', etikett: 'Profil', standard: 300,
+          valg: [[200, 'IPE 200'], [300, 'IPE 300'], [400, 'IPE 400']]},
+        {navn: 'fy', etikett: 'Stålsort', standard: 355,
+          valg: [[235, 'S235'], [355, 'S355'], [460, 'S460']]},
+        {navn: 'last', etikett: 'Momentforløp', standard: 1,
+          valg: [[1, 'Konstant moment'], [2, 'Jevnt fordelt last']]},
+        {navn: 'metode', etikett: 'Metode i 2005', standard: 2,
+          valg: [[1, 'Generell (6.56)'], [2, 'Valsede profiler (6.57)']]}
+      ],
+      x: {navn: 'L', fra: 1, til: 10, steg: 0.1, etikett: 'Avstand mellom sidestøtter L (m)'},
+      y: {etikett: 'M_b,Rd (kNm)'},
+      serier: {gammel: 'EN 1993-1-1:2005', ny: 'EN 1993-1-1:2022'},
+
+      // A (mm²), I_z (mm⁴), I_t (mm⁴), I_w (mm⁶), W_pl,y, W_el,y, W_el,z (mm³), h/b.
+      profil: {
+        200: {A: 2848, Iz: 1.424e6, It: 0.0698e6, Iw: 12.99e9, Wpl: 220.6e3, Wely: 194.3e3, Welz: 28.47e3, hb: 2.0},
+        300: {A: 5381, Iz: 6.038e6, It: 0.2012e6, Iw: 125.9e9, Wpl: 628.4e3, Wely: 557.1e3, Welz: 80.5e3, hb: 2.0},
+        400: {A: 8446, Iz: 13.18e6, It: 0.5108e6, Iw: 490.0e9, Wpl: 1307e3, Wely: 1156e3, Welz: 146.4e3, hb: 2.22}
+      },
+      grunn: function ({L, prof, fy, last}) {
+        const p = window.ekFormelBeregning['vipping-l'].profil[prof], E = 210000, G = 81000, Lm = L * 1000;
+        const C1 = last === 1 ? 1.0 : 1.127;
+        const Mcr = C1 * Math.PI * Math.PI * E * p.Iz / (Lm * Lm) * Math.sqrt(p.Iw / p.Iz + Lm * Lm * G * p.It / (Math.PI * Math.PI * E * p.Iz));
+        const Ncrz = Math.PI * Math.PI * E * p.Iz / (Lm * Lm);
+        return {p, Mpl: p.Wpl * fy, lamLT: Math.sqrt(p.Wpl * fy / Mcr), lamZ: Math.sqrt(p.A * fy / Ncrz)};
+      },
+      gammel: function (inn) {
+        const {p, Mpl, lamLT: l} = window.ekFormelBeregning['vipping-l'].grunn(inn);
+        let chi;
+        if (inn.metode === 1) {
+          const a = p.hb <= 2 ? 0.21 : 0.34;
+          if (l <= 0.2) chi = 1;
+          else { const ph = 0.5 * (1 + a * (l - 0.2) + l * l); chi = Math.min(1, 1 / (ph + Math.sqrt(ph * ph - l * l))); }
+        } else {
+          const a = p.hb <= 2 ? 0.34 : 0.49, b = 0.75;
+          if (l <= 0.4) chi = 1;
+          else { const ph = 0.5 * (1 + a * (l - 0.4) + b * l * l); chi = Math.min(1, 1 / (l * l), 1 / (ph + Math.sqrt(ph * ph - b * l * l))); }
+          if (inn.last === 2) {
+            const f = Math.min(1, 1 - 0.5 * (1 - 0.94) * (1 - 2 * Math.pow(l - 0.8, 2)));
+            chi = Math.min(1, 1 / (l * l), chi / f);
+          }
+        }
+        return chi * Mpl / 1e6;
+      },
+      ny: function (inn) {
+        const {p, Mpl, lamLT: l, lamZ: lz} = window.ekFormelBeregning['vipping-l'].grunn(inn);
+        const fM = inn.last === 1 ? 1.0 : 1.05;
+        const a = Math.min(0.12 * Math.sqrt(p.Wely / p.Welz), 0.34);
+        const eta = lz > 0.2 ? Math.pow(l / lz, 2) * a * (lz - 0.2) : 0;
+        const ph = 0.5 * (1 + fM * (eta + l * l));
+        const chi = Math.min(1, fM / (ph + Math.sqrt(ph * ph - fM * l * l)));
+        return chi * Mpl / 1e6;
+      },
+
+      tekst: (inn, f) => {
+        const v = (L) => {
+          const g = f.gammel({...inn, L}), n = f.ny({...inn, L});
+          return 'L = ' + L + ' m: ' + Math.round(g) + ' kNm → ' + Math.round(n) + ' kNm (' + (n >= g ? '+' : '−') + Math.round(Math.abs(n / g - 1) * 100) + ' %)';
+        };
+        return 'Med disse valgene: ' + v(2) + ', ' + v(4) + ' og ' + v(6) + '. Positivt tall betyr høyere kapasitet etter 2022-utgaven. Den nye formelen bruker også slankheten λ_z for knekking om svak akse, så resultatet avhenger av profilets form.';
+      }
+
+    },
+
+    // Vindkasthastighetstrykk q_p(z) på flatt terreng (c_o = 1, k_I = 1, ρ = 1,25 kg/m³).
+    'vindtrykk-z': {
+      tittel: 'Sammenligning: vindkasthastighetstrykk over høyden',
+      note: 'q_p(z) på flatt terreng (c_o = 1) med k_I = 1,0 og ρ = 1,25 kg/m³. 2005: q_p = (1 + 7I_v)·½ρv_m². 2. generasjon: q_p = ½ρ·v_m²(1 + g_u·I_u)² med g_u = 2,9, som er verdien i JRCs regneeksempler (ikke funnet i selve teksten). k_r regnes med formelen i 2005-utgaven og tas fra tabell 6.1 i 2. generasjon, eller med formelen om du velger det. Under z_min brukes verdien ved z_min. Faktoren for klimaendringer f_w,cc er satt til 1,0. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'kat', etikett: 'Terrengkategori', standard: 2,
+          valg: [[0, '0 (sjø)'], [1, 'I'], [2, 'II'], [3, 'III'], [4, 'IV']]},
+        {navn: 'vb', etikett: 'v_b (m/s)', standard: 26,
+          valg: [[22, '22'], [26, '26'], [30, '30']]},
+        {navn: 'krtab', etikett: 'k_r i 2. generasjon', standard: 1,
+          valg: [[1, 'Tabell 6.1'], [0, 'Formel som i 2005']]}
+      ],
+      x: {navn: 'z', fra: 1, til: 100, steg: 1, etikett: 'Høyde over terreng z (m)'},
+      y: {etikett: 'q_p (kN/m²)', desimaler: 2},
+      serier: {gammel: 'EN 1991-1-4:2005', ny: 'EN 1991-1-4:2026'},
+
+      // [z0, z_min, k_r fra tabell 6.1] for kategori 0–IV.
+      terreng: [[0.003, 1, 0.16], [0.01, 1, 0.17], [0.05, 2, 0.19], [0.3, 5, 0.22], [1.0, 10, 0.23]],
+      profil: function ({z, kat, vb}, tab) {
+        const [z0, zmin, krt] = window.ekFormelBeregning['vindtrykk-z'].terreng[kat];
+        const kr = tab ? krt : 0.19 * Math.pow(z0 / 0.05, 0.07);
+        const ze = Math.max(z, zmin), ln = Math.log(ze / z0);
+        return {vm: kr * ln * vb, I: 1 / ln};
+      },
+      gammel: function (inn) {
+        const {vm, I} = window.ekFormelBeregning['vindtrykk-z'].profil(inn, false);
+        return (1 + 7 * I) * 0.5 * 1.25 * vm * vm / 1000;
+      },
+      ny: function (inn) {
+        const {vm, I} = window.ekFormelBeregning['vindtrykk-z'].profil(inn, inn.krtab === 1);
+        return 0.5 * 1.25 * Math.pow(vm * (1 + 2.9 * I), 2) / 1000;
+      },
+
+      tekst: (inn, f) => {
+        const v = (z) => {
+          const g = f.gammel({...inn, z}), n = f.ny({...inn, z});
+          return 'z = ' + z + ' m: ' + g.toFixed(2).replace('.', ',') + ' → ' + n.toFixed(2).replace('.', ',') + ' kN/m² (' + (n >= g ? '+' : '−') + Math.round(Math.abs(n / g - 1) * 100) + ' %)';
+        };
+        return 'Med disse valgene: ' + v(5) + ', ' + v(10) + ' og ' + v(30) + '. Med samme k_r blir den nye verdien høyere når turbulensen er stor (lavt over terrenget og i ru terreng), og litt lavere når den er liten. Skillet går ved I = 0,143, altså ved z ≈ 1100·z_0.';
+      }
+
+    },
+
+    // Kapasitet for trykk vinkelrett på fibrene ved et punktvis opplegg (bjelke på opplegg),
+    // F_c,90,Rd som funksjon av opplagslengden. Opplegget dekker hele bredden.
+    'trykk90-l': {
+      tittel: 'Sammenligning: kapasitet ved opplegg (trykk vinkelrett på fibrene)',
+      note: 'Bjelke på punktvis opplegg som dekker hele bredden, f_c,90,k = 2,5 MPa, k_mod = 0,8 og γ_M = 1,25 (limtre) eller 1,3 (konstruksjonsvirke), som er CENs anbefalte verdier. Ved endeopplegg er det ikke noe utstikk, og avstanden til neste last er stor. 2004+A1: A_ef = b·l_ef med 30 mm tillegg på hver fri side, og k_c,90 = 1,5 (konstruksjonsvirke) eller 1,75 (limtre, l ≤ 400 mm). 2025: F = k_mat·k_c,90·f_c,90,d·b·l med k_c,90 = √(l_ef/l) ≤ 4 og spredning 45° ned til h_ef = min(0,4h; 140 mm). Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'mat', etikett: 'Bjelke', standard: 1,
+          valg: [[1, 'GL24h 140 × 450'], [2, 'C24 48 × 198']]},
+        {navn: 'plass', etikett: 'Opplegg', standard: 1,
+          valg: [[1, 'Endeopplegg'], [2, 'Innvendig opplegg']]},
+        {navn: 'kmat', etikett: 'k_mat i 2025', standard: 1.4,
+          valg: [[1.4, '1,4 (tilfelle A)'], [2.1, '2,1 (tilfelle B)'], [2.7, '2,7 (tilfelle C)']]}
+      ],
+      x: {navn: 'l', fra: 40, til: 450, steg: 5, etikett: 'Opplagslengde l (mm)'},
+      y: {etikett: 'F_c,90,Rd (kN)', desimaler: 1},
+      serier: {gammel: 'EN 1995-1-1:2004+A1', ny: 'EN 1995-1-1:2025'},
+
+      // b, h (mm), γ_M og om det er limtre.
+      bjelke: {1: {b: 140, h: 450, gM: 1.25, gl: true}, 2: {b: 48, h: 198, gM: 1.3, gl: false}},
+      gammel: function ({l, mat, plass}) {
+        const p = window.ekFormelBeregning['trykk90-l'].bjelke[mat], fcd = 0.8 * 2.5 / p.gM;
+        const lef = l + (plass === 1 ? 30 : 60);
+        const kc = p.gl ? (l <= 400 ? 1.75 : 1.0) : 1.5;
+        return kc * fcd * p.b * lef / 1000;
+      },
+      ny: function ({l, mat, plass, kmat}) {
+        const p = window.ekFormelBeregning['trykk90-l'].bjelke[mat], fcd = 0.8 * 2.5 / p.gM;
+        const hef = Math.min(0.4 * p.h, 140);
+        const lef = l + (plass === 1 ? 1 : 2) * hef;
+        const kc = Math.min(Math.sqrt(lef / l), 4);
+        return kmat * kc * fcd * p.b * l / 1000;
+      },
+
+      tekst: (inn, f) => {
+        const v = (l) => {
+          const g = f.gammel({...inn, l}), n = f.ny({...inn, l});
+          return 'l = ' + l + ' mm: ' + g.toFixed(1).replace('.', ',') + ' kN → ' + n.toFixed(1).replace('.', ',') + ' kN (' + (n >= g ? '+' : '−') + Math.round(Math.abs(n / g - 1) * 100) + ' %)';
+        };
+        return 'Med disse valgene: ' + v(100) + ' og ' + v(200) + '. Med k_mat = 1,4 blir kapasiteten omtrent som før eller litt lavere, med 2,1 om lag 50 % høyere. Hvilket tilfelle som gjelder, bestemmes i nasjonalt tillegg. For limtre faller den gamle kapasiteten brått når l passerer 400 mm, fordi k_c,90 da går fra 1,75 til 1,0.';
+      }
+
     }
 
   };
