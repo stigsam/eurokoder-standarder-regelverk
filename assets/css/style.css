@@ -191,6 +191,28 @@ span.dash-skeleton, b.dash-skeleton { display: inline-block; min-width: 2ch; }
 .dash-select { font: inherit; font-size: var(--cds-font-size-body); padding: var(--cds-pad-xs) var(--cds-pad-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background-color: var(--color-bg); color: var(--color-fg); }
 .ek-tip[hidden] { display: none; }
 
+
+/* Formelendringer */
+.ek-advarsel { border: 1px solid var(--color-warn); border-left-width: 4px; border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); margin: 0 0 var(--cds-gap-md); font-size: var(--cds-font-size-body); max-width: 60rem; }
+.ek-advarsel b { color: var(--color-warn); display: block; margin-bottom: 2px; }
+.ek-h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.ek-formel { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+.ek-formel h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.ek-fpar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+.ek-fboks { background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-width: 0; }
+.ek-fboks .ek-fref { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.ek-fboks .ek-ftit { font-weight: var(--cds-font-weight-medium); }
+.ek-fboks .ek-mwrap { overflow-x: auto; max-width: 100%; margin: var(--cds-gap-xs) 0; }
+.ek-fboks math { font-size: 1.15em; }
+.ek-fboks .ek-fmerk { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ek-ftekst { max-width: 60rem; margin: var(--cds-gap-md) 0 0; }
+.ek-ftekst p { margin: 0 0 var(--cds-gap-sm); }
+.ek-ftekst b { font-weight: var(--cds-font-weight-medium); }
+.ek-fkilder { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; padding-left: 1.1rem; }
+.ek-fstatus { font-size: var(--cds-font-size-caption); color: var(--color-warn); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-sm) 0 0; }
+.ek-fstatus.ok { color: var(--color-ok); }
+.ek-skjaer-ctrl label { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
 /* ---------- Del 4: kildeliste og «Sist kontrollert» ---------- */
 .ek-kilder summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-heading); }
 .ek-kilder .ek-list { margin-top: var(--cds-gap-md); }

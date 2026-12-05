@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ec2-skjaer-uten-skjaerarmering",
+    "eurokode": "EN 1992",
+    "tema": "Skjærkapasitet uten skjærarmering",
+    "gammel": {
+      "ref": "EN 1992-1-1:2004, 6.2.2, formel (6.2a) og (6.2b)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>V</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><mrow><mo>[</mo><msub><mi>C</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mi>k</mi><msup><mrow><mo>(</mo><mn>100</mn><msub><mi>ρ</mi><mi>l</mi></msub><msub><mi>f</mi><mi>ck</mi></msub><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>+</mo><msub><mi>k</mi><mn>1</mn></msub><msub><mi>σ</mi><mi>cp</mi></msub><mo>]</mo></mrow><msub><mi>b</mi><mi>w</mi></msub><mi>d</mi></mrow></math><math display=\"block\"><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>+</mo><msqrt><mfrac><mn>200</mn><mi>d</mi></mfrac></msqrt><mo>≤</mo><mn>2,0</mn></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mi>min</mi></msub><mo>=</mo><mn>0,035</mn><msup><mi>k</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><msup><msub><mi>f</mi><mi>ck</mi></msub><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow></math>",
+      "merknad": "Anbefalte verdier: C_Rd,c = 0,18/γ_c med γ_c = 1,5, og ρ_l ≤ 0,02. Uttrykket er empirisk (regresjon på forsøk). Kapasiteten oppgis som kraft."
+    },
+    "ny": {
+      "ref": "EN 1992-1-1:2023, 8.2.1 og 8.2.2, formel (8.18), (8.20) og (8.27) (nummerering etter FprEN 1992-1-1:2023)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mn>0,66</mn><msub><mi>γ</mi><mi>V</mi></msub></mfrac><msup><mrow><mo>(</mo><mn>100</mn><msub><mi>ρ</mi><mi>l</mi></msub><msub><mi>f</mi><mi>ck</mi></msub><mfrac><msub><mi>d</mi><mi>dg</mi></msub><mi>d</mi></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>≥</mo><msub><mi>τ</mi><mrow><mi>Rdc</mi><mo>,</mo><mi>min</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Rdc</mi><mo>,</mo><mi>min</mi></mrow></msub><mo>=</mo><mfrac><mn>11</mn><msub><mi>γ</mi><mi>V</mi></msub></mfrac><msqrt><mfrac><msub><mi>f</mi><mi>ck</mi></msub><msub><mi>f</mi><mi>yd</mi></msub></mfrac><mfrac><msub><mi>d</mi><mi>dg</mi></msub><mi>d</mi></mfrac></msqrt></mrow></math><math display=\"block\"><mrow><msub><mi>τ</mi><mi>Ed</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>Ed</mi></msub><mrow><msub><mi>b</mi><mi>w</mi></msub><mi>z</mi></mrow></mfrac></mrow></math>",
+      "merknad": "Anbefalt verdi: γ_V = 1,40. Kornparameteren d_dg = 16 mm + D_lower ≤ 40 mm for f_ck ≤ 60 MPa, der D_lower er nedre grense for største tilslagsfraksjon. Uttrykket bygger på teorien om kritisk skjærriss (CSCT). Kapasiteten oppgis som spenning."
+    },
+    "hva_er_nytt": "Ny partialfaktor γ_V for skjær uten skjærarmering, og et nytt ledd d_dg/d som tar med tilslagets ruhet og gir en annen størrelseseffekt enn faktoren k i 2004-utgaven. Kontrollen gjøres med skjærspenning over den indre momentarmen z i stedet for kraft over d.",
+    "konsekvens": "For bjelker og plater med stor effektiv høyde blir betongens skjærkapasitet lavere enn etter 2004-utgaven, så skjærarmering trengs tidligere. Grovere tilslag gir høyere kapasitet. For tynne konstruksjoner styrer ofte minimumsverdien, og der kan kapasiteten bli høyere. Sammenligningen under viser hvordan forholdet endres med d.",
+    "kilder": [
+      {
+        "tittel": "IDEA StatiCa: Discover the new generation of Eurocode 2",
+        "url": "https://www.ideastatica.com/support-center/blog/discover-the-new-generation-of-eurocode-2-with-idea-statica"
+      },
+      {
+        "tittel": "Blueprints: formel 8.20 og 8.27 etter FprEN 1992-1-1:2023",
+        "url": "https://blueprints.readthedocs.io/en/stable/API%20reference/codes/eurocode/fpr_en_1992_1_1_2023/chapter_8_ultimate_limit_states/formula_8_27/"
+      },
+      {
+        "tittel": "JRC: 2G Eurocodes workshop, EN 1992 (juni 2025)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_EN1992_Final_website.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null
+  }
+]

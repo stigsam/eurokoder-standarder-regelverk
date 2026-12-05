@@ -104,10 +104,27 @@ def main() -> int:
                 feil.append(f"{fil.name}: mangler rad med id {m!r} (brukes av nøkkeltallet)")
 
     try:
+        formler = json.loads((DATA / "formler.json").read_text(encoding="utf-8"))
+        for i, f in enumerate(formler):
+            hvor = f"formler.json rad {i + 1}"
+            for felt in ("id", "eurokode", "tema", "gammel", "ny", "hva_er_nytt", "konsekvens", "kilder", "kontrollert_mot_standard"):
+                if felt not in f:
+                    feil.append(f"{hvor}: mangler felt {felt!r}")
+            for side in ("gammel", "ny"):
+                x = f.get(side) or {}
+                if not x.get("ref") or "<math" not in x.get("mathml", ""):
+                    feil.append(f"{hvor}: {side} mangler ref eller MathML")
+            k = f.get("kontrollert_mot_standard")
+            if k is not None and not DATO.match(str(k)):
+                feil.append(f"{hvor}: kontrollert_mot_standard skal være ÅÅÅÅ-MM-DD eller null")
+    except Exception as e:  # noqa: BLE001
+        feil.append(f"formler.json: kan ikke leses ({e})")
+
+    try:
         meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8"))
         if not DATO.match(str(meta.get("sist_kontrollert", ""))):
             feil.append("meta.json: sist_kontrollert skal være ÅÅÅÅ-MM-DD")
-        for navn in SKJEMA:
+        for navn in list(SKJEMA) + ["formler"]:
             k = meta.get("kilder", {}).get(navn)
             if not k or not all(k.get(f) for f in ("tittel", "beskrivelse", "oppdatert")):
                 feil.append(f"meta.json: kilder.{navn} mangler tittel, beskrivelse eller oppdatert")

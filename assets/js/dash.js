@@ -32,7 +32,8 @@
     endringsblad: { file: 'data/endringsblad.json' },
     milepaeler: { file: 'data/milepaeler.json' },
     nye_eurokoder: { file: 'data/nye_eurokoder.json' },
-    regelverk: { file: 'data/regelverk.json' }
+    regelverk: { file: 'data/regelverk.json' },
+    formler: { file: 'data/formler.json' }
   };
   var META_FILE = 'data/meta.json';
 

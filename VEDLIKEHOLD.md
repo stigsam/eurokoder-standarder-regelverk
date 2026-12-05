@@ -31,6 +31,7 @@ data/
   milepaeler.json          Milepæler for innføring
   nye_eurokoder.json       Nye eurokoder og CEN/TS
   regelverk.json           Andre standarder og regelverk
+  formler.json             Formelendringer (gammel og ny formel i MathML)
   meta.json                Dato for siste kontroll, kildebeskrivelser og endringslogg
 verktoy/
   sjekk_data.py            Kontrollerer datafilene før publisering
@@ -50,6 +51,14 @@ All oppdatering av innholdet skjer i `data/`:
 4. Commit og push. GitHub Pages oppdaterer siden i løpet av et par minutter.
 
 Statusverdiene må være nøyaktig de samme som filtrene og fargene på siden bruker (for eksempel «Høring avsluttet», «Varslet høring»). Trengs en ny verdi, må den også legges inn i `index.html`, `assets/js/app.js` og `verktoy/sjekk_data.py`.
+
+## Formelendringer
+
+`data/formler.json` har én oppføring per formel: referanse og MathML for gammel og ny formel, merknader, hva som er nytt, konsekvens, kilder og `kontrollert_mot_standard`. Feltet er `null` til formelen er kontrollert mot selve standarden. Da settes datoen (ÅÅÅÅ-MM-DD), og siden viser at den er kontrollert.
+
+Formlene skal bare hentes fra åpne kilder, og tekst, tabeller og figurer fra standardene skal ikke gjengis. Sammenligningsdiagrammet for skjær regner med formlene i `assets/js/app.js` (`ekSkjaer`) og CENs anbefalte verdier. Endres en formel, må den rettes begge steder.
+
+Den månedlige kontrollen endrer ikke `formler.json`.
 
 ## Månedlig kontroll
 

@@ -31,9 +31,21 @@
       "tittel": "Andre standarder og regelverk",
       "beskrivelse": "TEK17 og forskrifter, sentrale NS-standarder og Kartverkets standarder for geografisk informasjon, sammenstilt fra DiBK, KDD, Standard Norge og Geonorge 05.11.2026.",
       "oppdatert": "2026-11-05"
+    },
+    "formler": {
+      "tittel": "Formelendringer",
+      "beskrivelse": "Utvalgte formler fra 1. og 2. generasjon, gjengitt fra åpne kilder (fagartikler, programvaredokumentasjon og JRC). Formlene er ikke kontrollert mot standarden og må kontrolleres før bruk.",
+      "oppdatert": "2026-12-05"
     }
   },
   "logg": [
-    {"dato": "2026-11-05", "endring": "Første versjon, kontrollert mot Standard Norge, DiBK, KDD, JRC og Geonorge."}
+    {
+      "dato": "2026-11-05",
+      "endring": "Første versjon, kontrollert mot Standard Norge, DiBK, KDD, JRC og Geonorge."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Ny seksjon Formelendringer med skjær uten skjærarmering (EN 1992-1-1) som pilot."
+    }
   ]
 }
