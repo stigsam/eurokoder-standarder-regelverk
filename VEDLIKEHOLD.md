@@ -23,6 +23,7 @@ assets/
   js/dash.js               Laster data/*.json og tegner seksjonene (dash.data/calc/draw)
   js/app.js                Beregninger, diagrammer, tabeller og filtre
   js/nav.js                Innholdsliste og sammenfoldbare kort
+  js/formler-beregning.js  Formlene bak sammenligningsdiagrammene
   js/vendor/d3.min.js      d3 v7.9.2 (lokal kopi, ISC-lisens i d3-LICENSE.txt)
   favicon.svg
 data/
@@ -36,6 +37,7 @@ data/
   meta.json                Dato for siste kontroll, kildebeskrivelser og endringslogg
 verktoy/
   sjekk_data.py            Kontrollerer datafilene før publisering
+  test_formler.html        Regner ut testverdiene i formler.json (åpnes i nettleseren)
 .nojekyll                  Ber GitHub Pages servere filene som de er
 ```
 
@@ -67,9 +69,36 @@ Statusverdiene må være nøyaktig de samme som filtrene og fargene på siden br
 
 ## Formelendringer
 
-`data/formler.json` har én oppføring per formel: referanse og MathML for gammel og ny formel, merknader, hva som er nytt, konsekvens, kilder og `kontrollert_mot_standard`. Feltet er `null` til formelen er kontrollert mot selve standarden. Da settes datoen (ÅÅÅÅ-MM-DD), og siden viser at den er kontrollert.
+`data/formler.json` har én oppføring per formel. Hver formel vises som et sammenfoldbart kort under «Formelendringer».
 
-Formlene skal bare hentes fra åpne kilder, og tekst, tabeller og figurer fra standardene skal ikke gjengis. Sammenligningsdiagrammet for skjær regner med formlene i `assets/js/app.js` (`ekSkjaer`) og CENs anbefalte verdier. Endres en formel, må den rettes begge steder.
+| Felt | Innhold |
+|---|---|
+| `id` | Unik id, brukes også som anker (`#id`) |
+| `eurokode`, `tema` | Overskrift og filter |
+| `endring_id` | Id-en til hovedendringen i `endringer.json` (for eksempel `"e08"`), eller `null`. Gir lenken «Se formel» i tabellen «Hva endres» og en lenke tilbake fra kortet. |
+| `gammel`, `ny` | `ref`, `mathml` og `merknad` for 1. og 2. generasjon |
+| `hva_er_nytt`, `konsekvens` | Tekst. Første setning i `hva_er_nytt` vises når kortet er lukket. |
+| `kilder` | Åpne kilder, `{tittel, url}` |
+| `kontrollert_mot_standard` | `null` til formelen er kontrollert mot selve standarden, deretter datoen (ÅÅÅÅ-MM-DD) |
+| `sammenligning` | Nøkkel i `assets/js/formler-beregning.js`, eller `null` når formelen ikke skal ha diagram |
+| `testverdier` | `{kilde, toleranse, verdier: [{inn, gammel, ny}]}`, eller `null`. Kreves ikke, men bør finnes når formelen har en sammenligning. |
+
+Formlene skal bare hentes fra åpne kilder, og tekst, tabeller og figurer fra standardene skal ikke gjengis. I `x_y` i tekstfeltene blir `y` senket skrift (for eksempel `C_Rd,c`).
+
+### Sammenligninger og kontrollverdier
+
+En sammenligning er en oppføring i `assets/js/formler-beregning.js` med nedtrekkslister, variabelen langs x-aksen og formlene `gammel(inn)` og `ny(inn)` (se kommentaren øverst i filen). Siden tegner diagrammet selv ut fra oppføringen. Formlene står altså både i MathML i `formler.json` og i JavaScript i `formler-beregning.js`. Endres en formel, må den rettes begge steder.
+
+`testverdier` er utregnede verdier for noen kombinasjoner av inndata. Kjør testen etter hver endring i en formel: start webtjeneren og åpne <http://localhost:8000/verktoy/test_formler.html>. Siden viser «Alle … testverdier stemmer» eller hvilke verdier som avviker. Testverdiene viser at koden regner som formlene, ikke at formlene er riktig gjengitt fra standarden. Bruk helst et regneeksempel fra en åpen kilde, og skriv i `kilde` hvor verdiene kommer fra.
+
+`verktoy/sjekk_data.py` kontrollerer at `endring_id` finnes, at `sammenligning` finnes i `formler-beregning.js` og at `testverdier` har riktig form.
+
+### Ny formel, steg for steg
+
+1. Legg til oppføringen i `data/formler.json`, med `endring_id` hvis formelen hører til en rad i «Hva endres».
+2. Skal den ha diagram, legg til en oppføring i `assets/js/formler-beregning.js` og sett `sammenligning` til nøkkelen.
+3. Legg inn `testverdier`, kjør `python verktoy/sjekk_data.py` og åpne `verktoy/test_formler.html`.
+4. Sjekk kortet på siden, med lenkene til og fra «Hva endres».
 
 Den månedlige kontrollen endrer ikke `formler.json`.
 

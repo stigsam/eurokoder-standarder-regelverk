@@ -108,47 +108,18 @@
 
   <section class="ek-card" id="formelendringer" data-nav="Formler">
     <h2>Formelendringer</h2>
-    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Foreløpig er bare skjær uten skjærarmering i betong med.</p>
+    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Der det er nyttig, kan du sammenligne formlene i et diagram. Fra tabellen «Hva endres» kommer du hit med lenken «Se formel». Foreløpig er bare skjær uten skjærarmering i betong med.</p>
     <div class="ek-advarsel" role="note">
       <b>Kontroller formlene mot standarden før bruk.</b>
       Formlene er gjengitt fra åpne kilder for orientering og undervisning, og de kan inneholde feil. De må alltid kontrolleres mot gjeldende utgave av standarden, og mot det nasjonale tillegget når det kommer, før de brukes i prosjektering eller beregninger. Verdier som γ<sub>V</sub> og C<sub>Rd,c</sub> er CENs anbefalte verdier, og Norge kan fastsette andre.
     </div>
-    <div data-draw="formler"></div>
-
-    <h3 class="ek-h3" id="skjaer-sammenligning">Sammenligning: skjærkapasitet uten skjærarmering</h3>
-    <p class="ek-note">Kapasitet per meter bredde, V<sub>Rd,c</sub>/b<sub>w</sub>, etter 2004-utgaven (z = d) og 2023-utgaven (z = 0,9d), uten normalkraft. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.</p>
-    <div class="ek-ctrl ek-skjaer-ctrl">
-      <label><span>Betongklasse</span>
-        <select class="dash-select ek-s-fck" aria-label="Betongklasse">
-          <option value="20">C20/25</option>
-          <option value="25">C25/30</option>
-          <option value="30" selected>C30/37</option>
-          <option value="35">C35/45</option>
-          <option value="45">C45/55</option>
-          <option value="55">C55/67</option>
-        </select>
-      </label>
-      <label><span>Lengdearmering ρ<sub>l</sub></span>
-        <select class="dash-select ek-s-rho" aria-label="Armeringsforhold">
-          <option value="0.0025">0,25 %</option>
-          <option value="0.005" selected>0,5 %</option>
-          <option value="0.01">1,0 %</option>
-          <option value="0.015">1,5 %</option>
-          <option value="0.02">2,0 %</option>
-        </select>
-      </label>
-      <label><span>Største tilslag, D<sub>lower</sub></span>
-        <select class="dash-select ek-s-dlow" aria-label="Tilslagsstørrelse">
-          <option value="8">8 mm</option>
-          <option value="16" selected>16 mm</option>
-          <option value="22">22 mm</option>
-          <option value="24">24 mm</option>
-        </select>
-      </label>
+    <div class="ek-ctrl" hidden>
+      <select class="dash-select ek-fkode" aria-label="Eurokode for formler">
+        <option value="">Alle eurokoder</option>
+      </select>
     </div>
-    <div class="ek-legend" data-draw="skjaer-legend"></div>
-    <div class="ek-chart" data-draw="skjaer" data-source="skjaer_sammenligning" style="min-height: 0"></div>
-    <p class="ek-count" data-draw="skjaer-tekst"></p>
+    <p class="ek-count" data-draw="f-antall"></p>
+    <div class="ek-formler" data-draw="formler"></div>
   </section>
 
   <div class="ek-grid">
@@ -325,6 +296,7 @@
 
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/dash.js"></script>
+<script src="assets/js/formler-beregning.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/nav.js"></script>
 </body>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test av formler</title>
+  <!--
+    Kontrollerer at funksjonene i assets/js/formler-beregning.js gir verdiene
+    i «testverdier» i data/formler.json. Start webtjeneren i prosjektmappen
+    (python -m http.server 8000) og åpne http://localhost:8000/verktoy/test_formler.html
+  -->
+  <style>
+    :root { color-scheme: light dark; --ok: #2f7d4f; --feil: #c0392b; --linje: rgba(127, 127, 127, .3); }
+    @media (prefers-color-scheme: dark) { :root { --ok: #5fb37f; --feil: #e5675a; } }
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 1rem clamp(1rem, 3vw, 2.5rem); background: Canvas; color: CanvasText; }
+    h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+    #status { font-weight: 600; margin: .5rem 0 1rem; }
+    .ok { color: var(--ok); } .feil { color: var(--feil); }
+    .boks { overflow-x: auto; }
+    table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: .25rem .6rem; border-bottom: 1px solid var(--linje); white-space: nowrap; }
+    th { font-size: 12px; opacity: .75; }
+    p.kilde { font-size: 12px; opacity: .75; max-width: 50rem; }
+  </style>
+</head>
+<body>
+  <h1>Test av formlene i sammenligningene</h1>
+  <p>Regner ut «testverdier» i <code>data/formler.json</code> med funksjonene i <code>assets/js/formler-beregning.js</code>.</p>
+  <p id="status">Tester …</p>
+  <div id="ut"></div>
+  <script src="../assets/js/formler-beregning.js"></script>
+  <script>
+  (async function () {
+    const status = document.getElementById('status');
+    const ut = document.getElementById('ut');
+    const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+    let antall = 0, feil = 0;
+    try {
+      const formler = await (await fetch('../data/formler.json', {cache: 'no-cache'})).json();
+      formler.filter((f) => f.testverdier).forEach((f) => {
+        const def = window.ekFormelBeregning[f.sammenligning];
+        const tol = f.testverdier.toleranse ?? 0.1;
+        ut.append(el('h2', f.eurokode + ': ' + f.tema));
+        ut.append(el('p', 'Kilde: ' + f.testverdier.kilde + ' Toleranse ±' + tol + '.', 'kilde'));
+        if (!def) { feil++; ut.append(el('p', 'Fant ikke sammenligningen ' + f.sammenligning + '.', 'feil')); return; }
+        const tab = el('table');
+        const navn = Object.keys(f.testverdier.verdier[0].inn);
+        const hode = el('tr');
+        [...navn, 'gammel forventet', 'gammel beregnet', 'ny forventet', 'ny beregnet', ''].forEach((t) => hode.append(el('th', t)));
+        tab.append(hode);
+        f.testverdier.verdier.forEach((v) => {
+          antall++;
+          const g = def.gammel(v.inn), n = def.ny(v.inn);
+          const ok = Math.abs(g - v.gammel) <= tol && Math.abs(n - v.ny) <= tol;
+          if (!ok) feil++;
+          const tr = el('tr');
+          navn.forEach((k) => tr.append(el('td', String(v.inn[k]))));
+          tr.append(el('td', String(v.gammel)), el('td', g.toFixed(2)), el('td', String(v.ny)), el('td', n.toFixed(2)), el('td', ok ? 'OK' : 'AVVIK', ok ? 'ok' : 'feil'));
+          tab.append(tr);
+        });
+        const boks = el('div', null, 'boks'); boks.append(tab); ut.append(boks);
+      });
+      status.textContent = feil ? feil + ' av ' + antall + ' testverdier avviker.' : 'Alle ' + antall + ' testverdier stemmer.';
+      status.className = feil ? 'feil' : 'ok';
+    } catch (e) {
+      status.textContent = 'Testen kunne ikke kjøres: ' + e;
+      status.className = 'feil';
+    }
+    document.title = (feil ? 'AVVIK – ' : 'OK – ') + document.title;
+  })();
+  </script>
+</body>
+</html>

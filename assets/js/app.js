@@ -231,10 +231,18 @@ dash.draw('endringstabell', (el) => {
   el.replaceChildren();
   if (!rows) return;
   const farge = ek.typeFarge();
+  const fr = dash.data('formler');
+  const formler = fr.status === 'ok' ? fr.data : [];
   rows.forEach((e) => {
     const tr = document.createElement('tr');
     tr.dataset.key = e.id;
-    ek.rad(tr, e.del); ek.rad(tr, e.tema); ek.rad(tr, e.endring);
+    tr.id = 'endring-' + e.id;
+    ek.rad(tr, e.del); ek.rad(tr, e.tema);
+    const td = ek.rad(tr, e.endring);
+    formler.filter((f) => f.endring_id === e.id).forEach((f) => {
+      const a = document.createElement('a'); a.className = 'ek-flenke'; a.href = '#' + f.id;
+      a.textContent = 'Se formel: ' + f.tema; td.append(' ', a);
+    });
     ek.pill(ek.rad(tr, ''), e.type, farge[e.type]);
     ek.rad(tr, e.grunnlag, e.grunnlag === 'Bekreftet i kilde' ? 'ek-hide' : 'ek-hide ek-warn');
     el.append(tr);
@@ -404,8 +412,11 @@ dash.draw('tabell', (el) => {
 }
 
 /* ---------- Formelendringer ----------
- * Formlene ligger i data/formler.json (MathML). Sammenligningen regner med
- * CENs anbefalte verdier og er bare ment å vise forskjellen mellom formlene. */
+ * Formlene ligger i data/formler.json (MathML), sammenligningene i
+ * assets/js/formler-beregning.js (window.ekFormelBeregning). Hver formel er et
+ * sammenfoldbart kort (<details>). Kortene bygges én gang når dataene er lastet;
+ * senere tegning filtrerer og tegner diagrammene i åpne kort på nytt, slik at
+ * åpne kort og valg i nedtrekkslistene beholdes. */
 {
 const nyttElement = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const mathFra = (str) => {
@@ -413,11 +424,12 @@ const mathFra = (str) => {
   const doc = new DOMParser().parseFromString('<div xmlns="http://www.w3.org/1999/xhtml">' + str + '</div>', 'text/html');
   return [...doc.body.querySelectorAll('math')].map((m) => document.importNode(m, true));
 };
-// Gjør «C_Rd,c» og «d_dg» om til senket skrift, uten å tolke HTML.
+// «C_Rd,c» og «d_dg» skal ha senket skrift. Tolker ikke HTML.
+const SUB = /([A-Za-zγρτσ])_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?)/g;
 const medSub = (tekst) => {
-  const ut = []; let i = 0;
-  const re = /([A-Za-zγρτσ])_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?)/g; let m;
-  while ((m = re.exec(tekst))) {
+  const ut = []; let i = 0, m;
+  SUB.lastIndex = 0;
+  while ((m = SUB.exec(tekst))) {
     ut.push(tekst.slice(i, m.index) + m[1]);
     const sub = document.createElement('sub'); sub.textContent = m[2]; ut.push(sub);
     i = m.index + m[0].length;
@@ -426,118 +438,205 @@ const medSub = (tekst) => {
   return ut;
 };
 window.ekMedSub = medSub;
-const nb = d3.formatLocale({decimal: ',', thousands: '\u00a0', grouping: [3], currency: ['', ' kr']});
-const datoTekst = (s) => s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4);
-
-dash.draw('formler', (el) => {
-  const r = dash.data('formler');
-  el.classList.toggle('dash-skeleton', r.status === 'loading');
-  el.replaceChildren();
-  if (r.status !== 'ok') return;
-  r.data.forEach((f) => {
-    const art = nyttElement('article', 'ek-formel');
-    art.id = f.id;
-    art.append(nyttElement('h3', '', f.eurokode + ': ' + f.tema));
-    const par = nyttElement('div', 'ek-fpar');
-    [['1. generasjon', f.gammel], ['2. generasjon', f.ny]].forEach(([tittel, x]) => {
-      const boks = nyttElement('div', 'ek-fboks');
-      boks.append(nyttElement('div', 'ek-ftit', tittel), nyttElement('div', 'ek-fref', x.ref), ...mathFra(x.mathml).map((m) => { const w = nyttElement('div', 'ek-mwrap'); w.append(m); return w; }), (() => { const m = nyttElement('div', 'ek-fmerk'); m.append(...medSub(x.merknad)); return m; })());
-      par.append(boks);
-    });
-    art.append(par);
-    const tekst = nyttElement('div', 'ek-ftekst');
-    [['Hva er nytt: ', f.hva_er_nytt], ['Konsekvens: ', f.konsekvens]].forEach(([l, t]) => { const p = nyttElement('p'); p.append(nyttElement('b', '', l), ...medSub(t)); tekst.append(p); });
-    const ul = nyttElement('ul', 'ek-fkilder');
-    (f.kilder || []).forEach((k) => {
-      const li = nyttElement('li');
-      if (/^https?:\/\//.test(k.url)) { const a = nyttElement('a', '', k.tittel); a.href = k.url; a.rel = 'noopener'; a.target = '_blank'; li.append('Kilde: ', a); }
-      else li.append('Kilde: ' + k.tittel);
-      ul.append(li);
-    });
-    tekst.append(ul);
-    const st = nyttElement('p', 'ek-fstatus');
-    if (f.kontrollert_mot_standard) { st.classList.add('ok'); st.textContent = 'Kontrollert mot standarden ' + datoTekst(f.kontrollert_mot_standard) + '. Kontroller likevel mot gjeldende utgave før bruk.'; }
-    else st.textContent = 'Ikke kontrollert mot standarden. Bare hentet fra åpne kilder.';
-    tekst.append(st);
-    art.append(tekst);
-    el.append(art);
-  });
-});
-
-// Skjærkapasitet uten skjærarmering, per meter bredde (kN/m), uten normalkraft.
-window.ekSkjaer = {
-  gammel: (d, fck, rho) => {
-    const k = Math.min(1 + Math.sqrt(200 / d), 2.0);
-    const rhoL = Math.min(rho, 0.02);
-    const v = 0.18 / 1.5 * k * Math.cbrt(100 * rhoL * fck);
-    const vmin = 0.035 * Math.pow(k, 1.5) * Math.sqrt(fck);
-    return Math.max(v, vmin) * d;                 // N/mm per mm = kN/m
-  },
-  ny: (d, fck, rho, dlower) => {
-    const gV = 1.40, fyd = 500 / 1.15;
-    const ddg = Math.min(16 + dlower, 40);
-    const tau = 0.66 / gV * Math.cbrt(100 * rho * fck * ddg / d);
-    const tmin = 11 / gV * Math.sqrt(fck / fyd * ddg / d);
-    return Math.max(tau, tmin) * 0.9 * d;         // z = 0,9d
+// Samme for tekst i SVG (aksetitler).
+const svgSub = (t, tekst) => {
+  let i = 0, m, senket = false;
+  SUB.lastIndex = 0;
+  while ((m = SUB.exec(tekst))) {
+    t.append('tspan').attr('dy', senket ? -3 : null).text(tekst.slice(i, m.index) + m[1]);
+    t.append('tspan').attr('font-size', 8).attr('dy', 3).text(m[2]);
+    senket = true; i = m.index + m[0].length;
   }
+  t.append('tspan').attr('dy', senket ? -3 : null).text(tekst.slice(i));
 };
-const skjaerValg = () => {
-  const v = (sel, def) => { const e = document.querySelector(sel); return e ? Number(e.value) : def; };
-  return {fck: v('.ek-s-fck', 30), rho: v('.ek-s-rho', 0.005), dlow: v('.ek-s-dlow', 16)};
-};
+const nb = d3.formatLocale({decimal: ',', thousands: ' ', grouping: [3], currency: ['', ' kr']});
+const fmt = nb.format(',');
+const datoTekst = (s) => s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4);
 const prosent = (x) => nb.format('+.0%')(x).replace('-', '−').replace('%', ' %');
-const skjaerFarger = () => ({gammel: 'var(--cds-chart-muted)', ny: dash.colors[0]});
-document.querySelectorAll('.ek-s-fck, .ek-s-rho, .ek-s-dlow').forEach((s) => s.addEventListener('change', () => { dash.draw('skjaer'); dash.draw('skjaer-tekst'); }));
+const forsteSetning = (s) => { const m = /^.*?[.!?](?=\s|$)/.exec(s || ''); return m ? m[0] : (s || ''); };
+const farger = () => ({gammel: 'var(--cds-chart-muted)', ny: dash.colors[0]});
+const beregning = (f) => (f.sammenligning && window.ekFormelBeregning) ? window.ekFormelBeregning[f.sammenligning] : null;
+const valg = new Map();   // formel-id -> valgte verdier i sammenligningen
 
-dash.draw('skjaer-legend', (el) => {
-  const f = skjaerFarger();
-  el.replaceChildren(...[['EN 1992-1-1:2004', f.gammel], ['EN 1992-1-1:2023', f.ny]].map(([t, c]) => { const sp = document.createElement('span'); sp.style.setProperty('--sw', c); sp.textContent = t; return sp; }));
-});
+/* Sammenligning: nedtrekkslister, forklaring, diagram og setning under. */
+const byggSammenligning = (f, def) => {
+  const boks = nyttElement('div', 'ek-fsml');
+  boks.append(nyttElement('h4', 'ek-h4', def.tittel));
+  if (def.note) { const p = nyttElement('p', 'ek-note'); p.append(...medSub(def.note)); boks.append(p); }
+  const inn = Object.fromEntries(def.kontroller.map((k) => [k.navn, k.standard]));
+  valg.set(f.id, inn);
+  const ctrl = nyttElement('div', 'ek-ctrl ek-fsml-ctrl');
+  def.kontroller.forEach((k) => {
+    const lab = nyttElement('label');
+    const sp = nyttElement('span'); sp.append(...medSub(k.etikett));
+    const sel = nyttElement('select', 'dash-select');
+    sel.setAttribute('aria-label', k.etikett.replace(/_/g, ''));
+    k.valg.forEach(([v, t]) => { const o = nyttElement('option', '', t); o.value = String(v); o.selected = v === k.standard; sel.append(o); });
+    sel.addEventListener('change', () => { inn[k.navn] = Number(sel.value); tegnSammenligning(f); });
+    lab.append(sp, sel); ctrl.append(lab);
+  });
+  const c = farger();
+  const leg = nyttElement('div', 'ek-legend');
+  leg.append(...['gammel', 'ny'].map((s) => { const sp = nyttElement('span', '', def.serier[s]); sp.style.setProperty('--sw', c[s]); return sp; }));
+  const chart = nyttElement('div', 'ek-chart ek-fchart');
+  chart.style.minHeight = '0';
+  boks.append(ctrl, leg, chart, nyttElement('p', 'ek-count ek-fsml-tekst'));
+  return boks;
+};
 
-dash.draw('skjaer', (el) => {
+const tegnSammenligning = (f) => {
+  const art = document.getElementById(f.id);
+  const def = beregning(f);
+  if (!art || !art.open || !def) return;
+  const el = art.querySelector('.ek-fchart');
+  const inn = valg.get(f.id);
+  const c = farger();
   el.replaceChildren();
-  const {fck, rho, dlow} = skjaerValg();
-  const f = skjaerFarger();
-  const ds = d3.range(100, 1501, 10);
-  const rows = ds.map((d) => ({d, gammel: ekSkjaer.gammel(d, fck, rho), ny: ekSkjaer.ny(d, fck, rho, dlow)}));
+  const X = def.x;
+  const rows = d3.range(X.fra, X.til + X.steg / 2, X.steg).map((xv) => {
+    const p = {...inn, [X.navn]: xv};
+    return {x: xv, gammel: def.gammel(p), ny: def.ny(p)};
+  });
   const W = Math.max(280, el.clientWidth), H = 300, m = {t: 10, r: 16, b: 38, l: 52};
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('font-family', 'var(--font-anthropic-sans)')
-    .attr('role', 'img').attr('aria-label', 'Linjediagram: skjærkapasitet uten skjærarmering per meter bredde som funksjon av effektiv høyde, etter 2004- og 2023-utgaven av EN 1992-1-1');
-  const x = d3.scaleLinear([100, 1500], [m.l, W - m.r]);
+    .attr('role', 'img').attr('aria-label', 'Linjediagram: ' + def.tittel.replace(/^Sammenligning:\s*/, '') + ', ' + def.serier.gammel + ' og ' + def.serier.ny + ', som funksjon av ' + X.etikett.toLowerCase());
+  const x = d3.scaleLinear([X.fra, X.til], [m.l, W - m.r]);
   const y = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.gammel, r.ny)) * 1.08], [H - m.b, m.t]).nice();
   svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', 'var(--cds-chart-grid)');
-  const fmt = nb.format(',');
   const ax = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(7, Math.floor(W / 80))).tickFormat(fmt).tickSizeOuter(0));
   ax.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); ax.selectAll('.tick line').remove();
   ax.selectAll('text').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11);
   const ay = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(fmt).tickSize(0));
   ay.select('.domain').remove(); ay.selectAll('text').attr('fill', 'var(--cds-text-secondary)').attr('font-size', 11).attr('dx', -4);
-  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--cds-text-secondary)').text('Effektiv høyde d (mm)');
-  svg.append('text').attr('transform', `translate(12,${(H - m.b + m.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--cds-text-secondary)')
-    .call((t) => { t.append('tspan').text('V'); t.append('tspan').attr('font-size', 8).attr('dy', 3).text('Rd,c'); t.append('tspan').attr('dy', -3).text(' / b'); t.append('tspan').attr('font-size', 8).attr('dy', 3).text('w'); t.append('tspan').attr('dy', -3).text(' (kN/m)'); });
-  ['gammel', 'ny'].forEach((k) => svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', 2.25).style('stroke', f[k])
-    .attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r[k]))));
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--cds-text-secondary)').call((t) => svgSub(t, X.etikett));
+  svg.append('text').attr('transform', `translate(12,${(H - m.b + m.t) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--cds-text-secondary)').call((t) => svgSub(t, def.y.etikett));
+  ['gammel', 'ny'].forEach((k) => svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', 2.25).style('stroke', c[k])
+    .attr('d', d3.line().x((r) => x(r.x)).y((r) => y(r[k]))));
+  const enhet = (/\(([^)]+)\)\s*$/.exec(def.y.etikett) || [])[1] || '';
+  const xEnhet = (/\(([^)]+)\)\s*$/.exec(X.etikett) || [])[1] || '';
   const fokus = svg.append('g').style('display', 'none');
   fokus.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)');
-  const pk = {gammel: fokus.append('circle').attr('r', 4).style('fill', f.gammel), ny: fokus.append('circle').attr('r', 4).style('fill', f.ny)};
+  const pk = {gammel: fokus.append('circle').attr('r', 4).style('fill', c.gammel), ny: fokus.append('circle').attr('r', 4).style('fill', c.ny)};
   svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
     .on('pointermove', (ev) => {
       const [mx] = d3.pointer(ev);
-      const d = Math.round(Math.min(1500, Math.max(100, x.invert(mx))) / 10) * 10;
-      const r = rows.find((q) => q.d === d);
-      fokus.style('display', null).attr('transform', `translate(${x(d)},0)`);
+      const i = Math.round((Math.min(X.til, Math.max(X.fra, x.invert(mx))) - X.fra) / X.steg);
+      const r = rows[Math.min(rows.length - 1, Math.max(0, i))];
+      fokus.style('display', null).attr('transform', `translate(${x(r.x)},0)`);
       pk.gammel.attr('cy', y(r.gammel)); pk.ny.attr('cy', y(r.ny));
-      ek.tip(el, ev, [['d = ' + fmt(d) + ' mm'], ['2004: ' + fmt(Math.round(r.gammel)) + ' kN/m', f.gammel], ['2023: ' + fmt(Math.round(r.ny)) + ' kN/m', f.ny],
+      ek.tip(el, ev, [[X.navn + ' = ' + fmt(r.x) + (xEnhet ? ' ' + xEnhet : '')],
+        [def.serier.gammel + ': ' + fmt(Math.round(r.gammel)) + (enhet ? ' ' + enhet : ''), c.gammel],
+        [def.serier.ny + ': ' + fmt(Math.round(r.ny)) + (enhet ? ' ' + enhet : ''), c.ny],
         ['Endring: ' + prosent(r.ny / r.gammel - 1)]]);
     })
     .on('pointerleave', () => { fokus.style('display', 'none'); ek.skjulTip(el); });
-});
+  const tekst = art.querySelector('.ek-fsml-tekst');
+  tekst.replaceChildren(...(def.tekst ? medSub(def.tekst(inn, def)) : []));
+};
 
-dash.draw('skjaer-tekst', (el) => {
-  const {fck, rho, dlow} = skjaerValg();
-  const pst = (d) => prosent(ekSkjaer.ny(d, fck, rho, dlow) / ekSkjaer.gammel(d, fck, rho) - 1);
-  const ddg = Math.min(16 + dlow, 40);
-  el.replaceChildren(...medSub('Med disse valgene (d_dg = ' + ddg + ' mm) endres kapasiteten med ' + pst(200) + ' ved d = 200 mm, ' + pst(500) + ' ved d = 500 mm og ' + pst(1000) + ' ved d = 1 000 mm. Positivt tall betyr høyere kapasitet etter 2023-utgaven.'));
+/* Ett kort per formel. */
+const byggKort = (f, endringer) => {
+  const art = nyttElement('details', 'ek-formel');
+  art.id = f.id;
+  art.dataset.eurokode = f.eurokode;
+  const sum = nyttElement('summary');
+  const topp = nyttElement('span', 'ek-fsum');
+  topp.append(nyttElement('h3', '', f.eurokode + ': ' + f.tema));
+  const merke = nyttElement('span', 'ek-fmerke' + (f.kontrollert_mot_standard ? ' ok' : ''),
+    f.kontrollert_mot_standard ? 'Kontrollert ' + datoTekst(f.kontrollert_mot_standard) : 'Ikke kontrollert mot standarden');
+  topp.append(merke);
+  const kort = nyttElement('span', 'ek-fkort'); kort.append(...medSub(forsteSetning(f.hva_er_nytt)));
+  sum.append(topp, kort);
+  art.append(sum);
+
+  const par = nyttElement('div', 'ek-fpar');
+  [['1. generasjon', f.gammel], ['2. generasjon', f.ny]].forEach(([tittel, x]) => {
+    const boks = nyttElement('div', 'ek-fboks');
+    const merk = nyttElement('div', 'ek-fmerk'); merk.append(...medSub(x.merknad));
+    boks.append(nyttElement('div', 'ek-ftit', tittel), nyttElement('div', 'ek-fref', x.ref),
+      ...mathFra(x.mathml).map((mm) => { const w = nyttElement('div', 'ek-mwrap'); w.append(mm); return w; }), merk);
+    par.append(boks);
+  });
+  art.append(par);
+
+  const tekst = nyttElement('div', 'ek-ftekst');
+  [['Hva er nytt: ', f.hva_er_nytt], ['Konsekvens: ', f.konsekvens]].forEach(([l, t]) => { const p = nyttElement('p'); p.append(nyttElement('b', '', l), ...medSub(t)); tekst.append(p); });
+  const e = f.endring_id && endringer.find((x) => x.id === f.endring_id);
+  if (e) {
+    const p = nyttElement('p', 'ek-fendring');
+    const a = nyttElement('a', '', e.tema + ' (' + e.del + ')');
+    a.href = '#endring-' + e.id;
+    a.addEventListener('click', () => {
+      // Raden kan være skjult av filtrene i «Hva endres».
+      document.querySelectorAll('.ek-etype, .ek-ekode').forEach((s) => { s.value = ''; });
+      dash.draw('endringstabell'); dash.draw('e-antall');
+    });
+    p.append('Hører til hovedendringen ', a, ' under «Hva endres».');
+    tekst.append(p);
+  }
+  const ul = nyttElement('ul', 'ek-fkilder');
+  (f.kilder || []).forEach((k) => {
+    const li = nyttElement('li');
+    if (/^https?:\/\//.test(k.url)) { const a = nyttElement('a', '', k.tittel); a.href = k.url; a.rel = 'noopener'; a.target = '_blank'; li.append('Kilde: ', a); }
+    else li.append('Kilde: ' + k.tittel);
+    ul.append(li);
+  });
+  tekst.append(ul);
+  const st = nyttElement('p', 'ek-fstatus');
+  if (f.kontrollert_mot_standard) { st.classList.add('ok'); st.textContent = 'Kontrollert mot standarden ' + datoTekst(f.kontrollert_mot_standard) + '. Kontroller likevel mot gjeldende utgave før bruk.'; }
+  else st.textContent = 'Ikke kontrollert mot standarden. Bare hentet fra åpne kilder.';
+  tekst.append(st);
+  art.append(tekst);
+
+  const def = beregning(f);
+  if (def) art.append(byggSammenligning(f, def));
+  art.addEventListener('toggle', () => { if (art.open) tegnSammenligning(f); });
+  return art;
+};
+
+const kodeValg = () => ek.verdi('.ek-fkode');
+document.querySelectorAll('.ek-fkode').forEach((s) => s.addEventListener('change', () => { dash.draw('formler'); dash.draw('f-antall'); }));
+
+let bygget = null;   // datasettet kortene sist ble bygget fra
+dash.draw('formler', (el) => {
+  const r = dash.data('formler');
+  const en = dash.data('endringer');
+  el.classList.toggle('dash-skeleton', r.status === 'loading');
+  if (r.status !== 'ok') { el.replaceChildren(); bygget = null; return; }
+  const nokkel = r.data.length + '|' + (en.status === 'ok' ? en.data.length : 0);
+  if (bygget !== r.data || el.dataset.nokkel !== nokkel) {
+    const apne = new Set([...el.querySelectorAll('details.ek-formel[open]')].map((d) => d.id));
+    el.replaceChildren(...r.data.map((f) => byggKort(f, en.status === 'ok' ? en.data : [])));
+    apne.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
+    // Lenke rett til en formel (#formel-id) da siden ble lastet: kortet fantes ikke før nå.
+    if (!bygget) {
+      let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ugyldig anker */ }
+      const maal = h && r.data.some((f) => f.id === h) && document.getElementById(h);
+      if (maal) { if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView()); }
+    }
+    bygget = r.data; el.dataset.nokkel = nokkel;
+    // Filteret viser bare eurokoder som har formler, og skjules når det bare er én.
+    const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
+    document.querySelectorAll('.ek-fkode').forEach((s) => {
+      const v = s.value;
+      s.replaceChildren(nyttElement('option', '', 'Alle eurokoder'), ...koder.map((k) => nyttElement('option', '', k)));
+      s.options[0].value = '';
+      s.value = koder.includes(v) ? v : '';
+      s.closest('.ek-ctrl').hidden = koder.length < 2;
+    });
+  }
+  const kode = kodeValg();
+  el.querySelectorAll('details.ek-formel').forEach((d) => { d.hidden = !!kode && d.dataset.eurokode !== kode; });
+  r.data.forEach(tegnSammenligning);
+});
+dash.draw('f-antall', (el) => {
+  const r = dash.data('formler');
+  if (r.status !== 'ok') { el.textContent = ''; return; }
+  const kode = kodeValg();
+  const vist = r.data.filter((f) => !kode || f.eurokode === kode);
+  const n = vist.length, ok = vist.filter((f) => f.kontrollert_mot_standard).length;
+  el.textContent = (n === r.data.length ? ek.fmt(n) + (n === 1 ? ' formel' : ' formler') : 'Viser ' + ek.fmt(n) + ' av ' + ek.fmt(r.data.length) + ' formler') +
+    ', hvorav ' + ek.fmt(ok) + ' kontrollert mot standarden. Klikk på en formel for å åpne den.';
 });
 }
 

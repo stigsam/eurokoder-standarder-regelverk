@@ -104,6 +104,13 @@ def main() -> int:
                 feil.append(f"{fil.name}: mangler rad med id {m!r} (brukes av nøkkeltallet)")
 
     try:
+        endring_ider = {e.get("id") for e in json.loads((DATA / "endringer.json").read_text(encoding="utf-8"))}
+    except Exception:  # noqa: BLE001
+        endring_ider = set()
+    beregning_fil = DATA.parent / "assets" / "js" / "formler-beregning.js"
+    beregning_js = beregning_fil.read_text(encoding="utf-8") if beregning_fil.exists() else ""
+
+    try:
         formler = json.loads((DATA / "formler.json").read_text(encoding="utf-8"))
         for i, f in enumerate(formler):
             hvor = f"formler.json rad {i + 1}"
@@ -117,6 +124,29 @@ def main() -> int:
             k = f.get("kontrollert_mot_standard")
             if k is not None and not DATO.match(str(k)):
                 feil.append(f"{hvor}: kontrollert_mot_standard skal være ÅÅÅÅ-MM-DD eller null")
+            # Kobling til en hovedendring i endringer.json (vises som «Se formel» der)
+            e = f.get("endring_id")
+            if e is not None and e not in endring_ider:
+                feil.append(f"{hvor}: endring_id = {e!r} finnes ikke i endringer.json")
+            # Sammenligningen må finnes i assets/js/formler-beregning.js
+            s = f.get("sammenligning")
+            if s is not None and not re.search(r"['\"]" + re.escape(str(s)) + r"['\"]\s*:", beregning_js):
+                feil.append(f"{hvor}: sammenligning = {s!r} finnes ikke i assets/js/formler-beregning.js")
+            t = f.get("testverdier")
+            if t is not None:
+                if s is None:
+                    feil.append(f"{hvor}: testverdier krever en sammenligning")
+                if not isinstance(t, dict):
+                    t = {}
+                vs = t.get("verdier")
+                if not t.get("kilde"):
+                    feil.append(f"{hvor}: testverdier mangler kilde")
+                if not isinstance(vs, list) or not vs:
+                    feil.append(f"{hvor}: testverdier.verdier skal være en ikke-tom liste")
+                else:
+                    for j, v in enumerate(vs):
+                        if not isinstance(v.get("inn"), dict) or not all(isinstance(v.get(x), (int, float)) for x in ("gammel", "ny")):
+                            feil.append(f"{hvor}: testverdi {j + 1} skal ha inn (objekt), gammel og ny (tall)")
     except Exception as e:  # noqa: BLE001
         feil.append(f"formler.json: kan ikke leses ({e})")
 

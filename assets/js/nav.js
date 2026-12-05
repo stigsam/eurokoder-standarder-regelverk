@@ -119,9 +119,14 @@
   const apneFor = (id) => {
     const maal = id && document.getElementById(id);
     if (!maal) return null;
+    let apnet = false;
     const sec = maal.closest('section.ek-card[data-nav]');
-    if (sec && !erApen(sec)) { settApen(sec, true, false); return maal; }
-    return null;
+    if (sec && !erApen(sec)) { settApen(sec, true, false); apnet = true; }
+    // Målet kan også ligge i (eller være) en lukket <details>, for eksempel et formelkort.
+    for (let d = maal.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (!d.open) { d.open = true; apnet = true; }
+    }
+    return apnet ? maal : null;
   };
   window.ekApne = (id) => { apneFor(id); };
   const fraHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
