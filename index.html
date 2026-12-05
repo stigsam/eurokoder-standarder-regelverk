@@ -48,17 +48,19 @@
     </div>
   </section>
 
-  <div class="ek-grid">
-    <section class="ek-card" id="status-per-eurokode">
-      <h2>Status per eurokode</h2>
-      <p class="ek-note">Antall deler i hver eurokode etter hvor langt de har kommet.</p>
-      <div class="ek-legend" data-draw="legend">—</div>
-      <div class="ek-chart" data-draw="stolper" data-source="per_eurokode"></div>
+  <h2 class="ek-sec" id="eurokodene">Eurokodene</h2>
+
+  <div class="ek-grid-wide">
+    <section class="ek-card" id="utrulling">
+      <h2>Når delene kom som SN-EN</h2>
+      <p class="ek-note">Hver prikk er én del, plassert etter året i SN-EN-betegnelsen og farget etter om det nasjonale tillegget er publisert. Tallet til høyre er antall deler i eurokoden. Pek på en prikk for å se delene.</p>
+      <div class="ek-legend" data-draw="na-legend"></div>
+      <div class="ek-chart" data-draw="utrulling" data-source="deler per_eurokode" style="min-height: 0"></div>
     </section>
 
     <section class="ek-card" id="milepaeler">
       <h2>Milepæler</h2>
-      <p class="ek-note">Felles europeisk tidsplan og norsk innføring. Uthevet: der vi er nå.</p>
+      <p class="ek-note">Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="tidslinje" data-source="milepaeler"></ul>
     </section>
   </div>
@@ -67,7 +69,7 @@
     <h2>Hva endres</h2>
     <p class="ek-note">De viktigste faglige endringene i 2. generasjon: <b data-draw="e-tot" data-source="endring_oppsummering" data-field="verdi" data-where="maal=totalt">—</b> punkter, hvorav <b data-draw="e-nydel" data-source="endring_oppsummering" data-field="verdi" data-where="maal=nydel">—</b> gjelder nye deler. Alle punktene er kontrollert mot kilder (JRC, Standard Norge og fagartikler) 05.11.2026.</p>
     <div class="ek-ctrl">
-      <select class="ek-etype" aria-label="Type endring">
+      <select class="dash-select ek-etype" aria-label="Type endring">
         <option value="">Alle typer endringer</option>
         <option value="Ny del">Ny del</option>
         <option value="Ny metode">Ny metode</option>
@@ -76,7 +78,7 @@
         <option value="Revisjon">Revisjon</option>
         <option value="Forenkling">Forenkling</option>
       </select>
-      <select class="ek-ekode" aria-label="Eurokode for endringer">
+      <select class="dash-select ek-ekode" aria-label="Eurokode for endringer">
         <option value="">Alle eurokoder</option>
         <option value="Alle">Gjelder alle</option>
         <option value="EN 1990">EN 1990 Grunnlag</option>
@@ -89,8 +91,9 @@
         <option value="EN 1999">EN 1999 Aluminium</option>
       </select>
     </div>
+    <p class="ek-count" data-draw="e-antall"></p>
     <div class="ek-tbox">
-      <table class="ek-table ek-etable" data-source="endringer" data-row-key="id">
+      <table class="ek-table" data-source="endringer" data-row-key="id">
         <thead><tr>
           <th data-field="del">Del</th>
           <th data-field="tema">Tema</th>
@@ -149,10 +152,12 @@
     </ul>
   </section>
 
-  <div class="ek-grid">
+  <h2 class="ek-sec" id="annet-regelverk">Andre standarder og regelverk</h2>
+
+  <div class="ek-grid-wide">
     <section class="ek-card" id="andre-standarder">
-      <h2>Andre standarder og regelverk</h2>
-      <p class="ek-note">TEK17 og andre forskrifter, sentrale NS-standarder og Kartverkets standarder for geografisk informasjon. Sammenstilt fra DiBK, KDD, Standard Norge og Geonorge 05.11.2026.</p>
+      <h2>Status etter område</h2>
+      <p class="ek-note">TEK17 og andre forskrifter, sentrale NS-standarder og Kartverkets standarder for geografisk informasjon. Sammenstilt fra DiBK, KDD, Standard Norge og Geonorge 05.11.2026. Klikk på et felt for å filtrere tabellen under.</p>
       <div class="ek-mini">
         <div class="ek-tile">
           <div class="lbl">Fulgt i alt</div>
@@ -175,11 +180,13 @@
           <div class="sub">Står fortsatt i oversikten</div>
         </div>
       </div>
+      <div class="ek-legend" data-draw="r-legend"></div>
+      <div class="ek-chart" data-draw="r-matrise" data-source="regelverk_matrise" style="min-height: 0"></div>
     </section>
 
     <section class="ek-card" id="regelverk-tidslinje">
       <h2>Siste og neste endringer</h2>
-      <p class="ek-note">Endringer det siste året og varslede frister fremover. Uthevet: neste frist.</p>
+      <p class="ek-note">Endringer det siste året og varslede frister fremover. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="r-tidslinje" data-source="regelverk"></ul>
     </section>
   </div>
@@ -188,13 +195,13 @@
     <h2>Alt som følges utenom eurokodene</h2>
     <p class="ek-note">Grunnlag i varselfarge betyr at kilden er eldre enn 2026, så statusen bør sjekkes.</p>
     <div class="ek-ctrl">
-      <select class="ek-romr" aria-label="Område">
+      <select class="dash-select ek-romr" aria-label="Område">
         <option value="">Alle områder</option>
         <option value="TEK17 og forskrifter">TEK17 og forskrifter</option>
         <option value="NS-standarder">NS-standarder</option>
         <option value="Kartverket / SOSI">Kartverket / SOSI</option>
       </select>
-      <select class="ek-rstatus" aria-label="Status">
+      <select class="dash-select ek-rstatus" aria-label="Status">
         <option value="">Alle statuser</option>
         <option value="Ny utgave">Ny utgave</option>
         <option value="Høring avsluttet">Høring avsluttet</option>
@@ -205,6 +212,7 @@
       </select>
       <input class="ek-rsok" type="search" placeholder="Søk i dokument, tittel eller endring" aria-label="Søk i regelverk">
     </div>
+    <p class="ek-count" data-draw="r-antall"></p>
     <div class="ek-tbox">
       <table class="ek-table" data-source="regelverk" data-row-key="id">
         <thead><tr>
@@ -226,7 +234,7 @@
     <h2>Alle deler</h2>
     <p class="ek-note">Alle deler er kontrollert mot Standard Norges katalog (online.standard.no) 05.11.2026. CEN-år er satt lik året i SN-EN-betegnelsen.</p>
     <div class="ek-ctrl">
-      <select class="ek-filter" aria-label="Eurokode">
+      <select class="dash-select ek-filter" aria-label="Eurokode">
         <option value="">Alle eurokoder</option>
         <option value="EN 1990">EN 1990 Grunnlag</option>
         <option value="EN 1991">EN 1991 Laster</option>
@@ -256,8 +264,7 @@
       </table>
     </div>
   </section>
-
-  <!-- Ny i den selvstendige versjonen: erstatter Claude-panelet «Sources». -->
+  <!-- Kilder og datagrunnlag, fra data/meta.json -->
   <section class="ek-card ek-kilder" id="kilder">
     <details>
       <summary>Kilder og datagrunnlag</summary>
