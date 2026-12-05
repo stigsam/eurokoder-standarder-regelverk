@@ -9,7 +9,7 @@
     },
     "endringer": {
       "tittel": "Hovedendringer i 2. generasjon",
-      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026. Punktene om forankring og rissvidde er lagt til og kontrollert mot JRC og fagartikler 05.12.2026.",
+      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026. Punktene om forankring, rissvidde og partialfaktorer i geoteknikk er lagt til og kontrollert mot JRC og fagartikler 05.12.2026.",
       "oppdatert": "2026-12-05"
     },
     "endringsblad": {
@@ -58,6 +58,10 @@
     {
       "dato": "2026-12-05",
       "endring": "Formelendringer, bølge 1 (betong): nye formler for skjær med skjærarmering, gjennomlokking, forankringslengde og rissvidde, med sammenligninger for alle unntatt rissvidde. To nye punkter under «Hva endres»: forankring (e24) og rissvidde (e25)."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Formelendringer, bølge 2 (grunnlag og laster): nye formler for lastkombinasjon og konsekvensfaktor (EN 1990), partialfaktorer for fundamenter (EN 1997) og elastisk responsspekter (EN 1998-1-1), alle med sammenligning og kontrollverdier. Nytt punkt under «Hva endres»: partialfaktorer i geoteknikk (e26). Grenene i det nye responsspekteret er satt sammen fra åpne kilder og bør kontrolleres særskilt."
     }
   ]
 }

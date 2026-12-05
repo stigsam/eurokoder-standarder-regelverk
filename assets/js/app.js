@@ -425,7 +425,8 @@ const mathFra = (str) => {
   return [...doc.body.querySelectorAll('math')].map((m) => document.importNode(m, true));
 };
 // «C_Rd,c» og «d_dg» skal ha senket skrift. Tolker ikke HTML.
-const SUB = /([A-Za-zαβγδεηλμνρστφχ])_([A-Za-z0-9σ]+(?:,[A-Za-z0-9]+)?)/g;
+// Indeksen kan være én gresk bokstav (S_α,RP), men ikke slutte med en (α_2α_3 skal gi to indekser).
+const SUB = /([A-Za-zαβγδεζηλμνξρστφχψ])_((?:[A-Za-z0-9σ]+|[αβ])(?:,[A-Za-z0-9]+)?)/g;
 const medSub = (tekst) => {
   const ut = []; let i = 0, m;
   SUB.lastIndex = 0;
@@ -501,7 +502,9 @@ const tegnSammenligning = (f) => {
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('font-family', 'var(--font-anthropic-sans)')
     .attr('role', 'img').attr('aria-label', 'Linjediagram: ' + def.tittel.replace(/^Sammenligning:\s*/, '') + ', ' + def.serier.gammel + ' og ' + def.serier.ny + ', som funksjon av ' + X.etikett.toLowerCase());
   const x = d3.scaleLinear([X.fra, X.til], [m.l, W - m.r]);
-  const y = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.gammel, r.ny)) * 1.08], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear([def.y.min ?? 0, d3.max(rows, (r) => Math.max(r.gammel, r.ny)) * 1.08], [H - m.b, m.t]).nice();
+  const dec = def.y.desimaler ?? 0;
+  const yv = (v) => fmt(+v.toFixed(dec));
   svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('stroke', 'var(--cds-chart-grid)');
   const ax = svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(7, Math.floor(W / 80))).tickFormat(fmt).tickSizeOuter(0));
   ax.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); ax.selectAll('.tick line').remove();
@@ -525,8 +528,8 @@ const tegnSammenligning = (f) => {
       fokus.style('display', null).attr('transform', `translate(${x(r.x)},0)`);
       pk.gammel.attr('cy', y(r.gammel)); pk.ny.attr('cy', y(r.ny));
       ek.tip(el, ev, [[X.navn + ' = ' + fmt(r.x) + (xEnhet ? ' ' + xEnhet : '')],
-        [def.serier.gammel + ': ' + fmt(Math.round(r.gammel)) + (enhet ? ' ' + enhet : ''), c.gammel],
-        [def.serier.ny + ': ' + fmt(Math.round(r.ny)) + (enhet ? ' ' + enhet : ''), c.ny],
+        [def.serier.gammel + ': ' + yv(r.gammel) + (enhet ? ' ' + enhet : ''), c.gammel],
+        [def.serier.ny + ': ' + yv(r.ny) + (enhet ? ' ' + enhet : ''), c.ny],
         ['Endring: ' + prosent(r.ny / r.gammel - 1)]]);
     })
     .on('pointerleave', () => { fokus.style('display', 'none'); ek.skjulTip(el); });
@@ -614,7 +617,9 @@ dash.draw('formler', (el) => {
     const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
     document.querySelectorAll('.ek-fkode').forEach((s) => {
       const v = s.value;
-      s.replaceChildren(nyttElement('option', '', 'Alle eurokoder'), ...koder.map((k) => nyttElement('option', '', k)));
+      // Samme navn som i de andre eurokode-filtrene på siden (tas fra «Alle deler»).
+      const navn = Object.fromEntries([...document.querySelectorAll('.ek-filter option[value]')].filter((o) => o.value).map((o) => [o.value, o.textContent]));
+      s.replaceChildren(nyttElement('option', '', 'Alle eurokoder'), ...koder.map((k) => { const o = nyttElement('option', '', navn[k] || k); o.value = k; return o; }));
       s.options[0].value = '';
       s.value = koder.includes(v) ? v : '';
       s.closest('.ek-ctrl').hidden = koder.length < 2;

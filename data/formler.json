@@ -1,5 +1,120 @@
 [
   {
+    "id": "en1990-lastkombinasjon",
+    "eurokode": "EN 1990",
+    "tema": "Lastkombinasjon og konsekvensfaktor",
+    "endring_id": "e03",
+    "gammel": {
+      "ref": "EN 1990:2002, 6.4.3.2, formel (6.10), (6.10a) og (6.10b), tabell A1.2(B) og tillegg B",
+      "mathml": "<math display=\"block\"><mrow><mtext>(6.10)&#160;</mtext><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><mtext>(6.10a)&#160;</mtext><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><mtext>(6.10b)&#160;</mtext><mo>Σ</mo><mi>ξ</mi><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,35</mn><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,5</mn><mo>,</mo><mtext>&#160;&#160;</mtext><mi>ξ</mi><mo>=</mo><mn>0,85</mn><mo>,</mo><mtext>&#160;&#160;</mtext><mtext>eventuelt ganget med&#160;</mtext><msub><mi>K</mi><mrow><mi>FI</mi></mrow></msub></mrow></math>",
+      "merknad": "Grunnkombinasjonen i bruddgrensetilstanden (STR/GEO, sett B), uten forspenning. «+» betyr «kombinert med». Nasjonalt tillegg velger (6.10) eller den ugunstigste av (6.10a) og (6.10b), og kan la (6.10a) inneholde bare permanente laster. Anbefalte verdier: γ_G = 1,35 (ugunstig) og 1,0 (gunstig), γ_Q = 1,5 og ξ = 0,85. Faktoren K_FI = 0,9 / 1,0 / 1,1 for pålitelighetsklasse RC1 / RC2 / RC3 står i det informative tillegg B og ganges med faktorene for ugunstige laster."
+    },
+    "ny": {
+      "ref": "EN 1990:2023, 8.3.4.2, formel (8.12)–(8.14), og tabell A.1.8 (formelnumre etter JRC og prEN 1990:2020)",
+      "mathml": "<math display=\"block\"><mrow><mtext>(8.12)&#160;</mtext><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><mtext>(8.13a)&#160;</mtext><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><mtext>(8.13b)&#160;</mtext><mo>Σ</mo><mi>ξ</mi><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><msub><mi>G</mi><mrow><mi>k</mi></mrow></msub><mo>“+”</mo><mrow><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>1</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>1</mi></mrow></msub></mrow><mo>“+”</mo><mo>Σ</mo><msub><mi>γ</mi><mrow><mi>Q</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>ψ</mi><mrow><mi>0</mi><mo>,</mo><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,35</mn><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,5</mn><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mo>=</mo><mn>0,9</mn><mo>/</mo><mn>1,0</mn><mo>/</mo><mn>1,1</mn><mtext>&#160;for CC1/CC2/CC3</mtext></mrow></math>",
+      "merknad": "Kontrolltilfelle VC1 (konstruksjonens bæreevne). Standardvalget er (8.12). Alternativt brukes den ugunstigste av (8.13a) og (8.13b), eller den ugunstigste av (8.14a) og (8.14b), der (8.14a) inneholder bare permanente laster. k_F ganges med faktorene for ugunstige laster, ikke med gunstige. Verdiene 0,9 / 1,0 / 1,1 for k_F er lest i høringsutkastet prEN 1990:2020. Ifølge utkastet skal ξγ_G ikke være mindre enn 1,0."
+    },
+    "hva_er_nytt": "Kombinasjonsreglene og de anbefalte faktorene er de samme som før: (8.12) tilsvarer (6.10), og (8.13a,b) tilsvarer (6.10a,b). Det nye er at konsekvensfaktoren k_F står i den normative tabellen over partialfaktorer, mens K_FI tidligere var valgfri i et informativt tillegg. Alternativet med bare permanente laster i (6.10a) er nå en egen regel, (8.14a,b). Partialfaktorene er samlet i kontrolltilfellene VC1–VC4, og vannlaster har fått egne faktorer.",
+    "konsekvens": "For konsekvensklasse CC2 gir de nye reglene samme dimensjonerende last som før. For CC3 øker lastene på ugunstige laster med 10 %, og for CC1 reduseres de med 10 %. Det gjelder bare der K_FI ikke ble brukt fra før. Med JRCs regneeksempel for en pelegruppe (G_k = 6,0 MN og Q_k = 3,2 MN) blir E_d = 12,9 MN etter (8.12) i CC2, 14,19 MN i CC3 og 11,61 MN i CC1 (de to siste er egen beregning). Med (8.13a,b) og ψ_0 = 0,7 blir E_d = 11,69 MN i CC2. Sammenligningen under viser den ekvivalente lastfaktoren som funksjon av andelen variabel last.",
+    "kilder": [
+      {
+        "tittel": "Formichi: EN 1990 – partialfaktorer og konsekvensklasser (JRC 2G-workshop, juni 2025)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/EN1990_PF_website.pdf"
+      },
+      {
+        "tittel": "JRC144386: The second generation of Eurocodes (2025), kapittel 2.4 og regneeksempel 8.4.2",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144386"
+      },
+      {
+        "tittel": "Vrouwenvelder mfl.: Reliability background of the Eurocodes (JRC139110, 2024)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2024-11/JRC_Reliability_report_final_23Oct2024_with-ids_corrected.pdf"
+      },
+      {
+        "tittel": "Van Seters: EN 1997 and EN 1990 (CEN/TC 250/SC 7-seminar, Paris 2024)",
+        "url": "https://www.nen.nl/media/PDF/3-SC7_Paris_-_EN_1997_and_EN1990_-_Van_Seters.pdf"
+      },
+      {
+        "tittel": "Calgaro: EN 1990 – Basis of structural design (JRC-workshop 2008), lysbilde 15–17 og 25–27",
+        "url": "https://eurocodes.jrc.ec.europa.eu/doc/WS2008/EN1990_4_Calgaro.pdf"
+      },
+      {
+        "tittel": "Calgaro og Gulvanessian: Management of reliability and risk in the Eurocode system (K_FI)",
+        "url": "https://www.is-argebau.de/Dokumente/42310392.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "lastkombinasjon-rho",
+    "testverdier": {
+      "kilde": "2002-utgaven: Calgaro (JRC 2008), lysbilde 17: (6.10) gir 1,35 ved ρ = 0 og 1,50 ved ρ = 1, og den ugunstigste av (6.10a,b) har minimum 1,258 ved ρ = 0,308 (lysbildet bruker ξγ_G = 1,15). 2023-utgaven: JRC144386, eksempel 8.4.2, E_d = 12,9 MN for G_k = 6,0 MN og Q_k = 3,2 MN i CC2, altså 12,9/9,2 = 1,402 ved ρ = 0,348. Verdiene for CC3 og CC1 er egen beregning.",
+      "toleranse": 0.003,
+      "verdier": [
+        {
+          "inn": {
+            "ρ": 0,
+            "komb": 1,
+            "cc": 2,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "gammel": 1.35,
+          "ny": 1.35
+        },
+        {
+          "inn": {
+            "ρ": 1,
+            "komb": 1,
+            "cc": 2,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "gammel": 1.5,
+          "ny": 1.5
+        },
+        {
+          "inn": {
+            "ρ": 0.308,
+            "komb": 2,
+            "cc": 2,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "gammel": 1.258
+        },
+        {
+          "inn": {
+            "ρ": 0.3478,
+            "komb": 1,
+            "cc": 2,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "ny": 1.402
+        },
+        {
+          "inn": {
+            "ρ": 0.3478,
+            "komb": 1,
+            "cc": 3,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "gammel": 1.402,
+          "ny": 1.542
+        },
+        {
+          "inn": {
+            "ρ": 0.3478,
+            "komb": 1,
+            "cc": 1,
+            "kfi": 0,
+            "psi": 0.7
+          },
+          "ny": 1.262
+        }
+      ]
+    }
+  },
+  {
     "id": "ec2-skjaer-uten-skjaerarmering",
     "eurokode": "EN 1992",
     "tema": "Skjærkapasitet uten skjærarmering",
@@ -415,5 +530,214 @@
     "kontrollert_mot_standard": null,
     "sammenligning": null,
     "testverdier": null
+  },
+  {
+    "id": "en1997-partialfaktorer",
+    "eurokode": "EN 1997",
+    "tema": "Partialfaktorer for fundamenter",
+    "endring_id": "e26",
+    "gammel": {
+      "ref": "EN 1997-1:2004, 2.4.7.3 og tillegg A, tabell A.3–A.5",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>E</mi><mrow><mi>d</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi>d</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>R</mi><mrow><mi>d</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>R</mi><mrow><mi>k</mi></mrow></msub><msub><mi>γ</mi><mrow><mi>R</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><mrow><mi>tan</mi><msub><mi>φ</mi><mrow><mi>d</mi></mrow></msub></mrow><mo>=</mo><mfrac><mrow><mi>tan</mi><msub><mi>φ</mi><mrow><mi>k</mi></mrow></msub></mrow><msub><mi>γ</mi><mrow><mi>M</mi></mrow></msub></mfrac></mrow></math><math display=\"block\"><mrow><mtext>DA1:&#160;</mtext><mtext>A1 + M1 + R1&#160;&#160;og&#160;&#160;A2 + M2 + R1</mtext></mrow></math><math display=\"block\"><mrow><mtext>DA2:&#160;</mtext><mtext>A1 + M1 + R2</mtext><mtext>&#160;&#160;</mtext><mtext>DA3:&#160;</mtext><mtext>A1 (A2) + M2 + R3</mtext></mrow></math><math display=\"block\"><mrow><mtext>A1:&#160;</mtext><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,35</mn><mo>,</mo><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,5</mn><mtext>&#160;&#160;</mtext><mtext>A2:&#160;</mtext><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,0</mn><mo>,</mo><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,3</mn></mrow></math><math display=\"block\"><mrow><mtext>M2:&#160;</mtext><msub><mi>γ</mi><mrow><mi>M</mi></mrow></msub><mo>=</mo><mn>1,25</mn><mtext>&#160;&#160;</mtext><mtext>R2:&#160;</mtext><msub><mi>γ</mi><mrow><mi>R;v</mi></mrow></msub><mo>=</mo><mn>1,4</mn><mo>,</mo><msub><mi>γ</mi><mrow><mi>R;h</mi></mrow></msub><mo>=</mo><mn>1,1</mn></mrow></math>",
+      "merknad": "Tre dimensjoneringsmetoder (DA1–DA3), og nasjonalt tillegg velger. I DA1 kontrolleres begge kombinasjonene. I DA3 brukes A1 på laster fra konstruksjonen og A2 på geotekniske laster. M2 gir γ_M = 1,25 på tanφ' og c' og 1,4 på c_u. R2 gjelder bæreevne (1,4) og glidning (1,1) for direkte fundamentering. Geoteknisk kategori påvirker ikke partialfaktorene."
+    },
+    "ny": {
+      "ref": "EN 1990:2023, tabell A.1.8, EN 1997-1:2024, tabell for M2, og EN 1997-3:2025, 5.6.6 og tabell 5.2 (nummerering etter JRC 2025)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>E</mi><mrow><mi>d</mi></mrow></msub><mo>≤</mo><msub><mi>R</mi><mrow><mi>d</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><mrow><mi>tan</mi><msub><mi>φ</mi><mrow><mi>d</mi></mrow></msub></mrow><mo>=</mo><mfrac><mrow><mi>tan</mi><msub><mi>φ</mi><mrow><mi>k</mi></mrow></msub></mrow><mrow><msub><mi>γ</mi><mrow><mi>tanφ</mi></mrow></msub><msub><mi>k</mi><mrow><mi>M</mi></mrow></msub></mrow></mfrac></mrow></math><math display=\"block\"><mrow><mtext>MFA:&#160;</mtext><mtext>(a) VC1 + M1&#160;&#160;og&#160;&#160;(b) VC3 + M2,&#160;&#160;eller&#160;&#160;(c) VC1 + M2</mtext></mrow></math><math display=\"block\"><mrow><mtext>RFA:&#160;</mtext><mtext>(d) VC1&#160;&#160;eller&#160;&#160;(e) VC4,&#160;&#160;med&#160;</mtext><msub><mi>γ</mi><mrow><mi>RN</mi></mrow></msub><mo>=</mo><mn>1,4</mn><mo>,</mo><msub><mi>γ</mi><mrow><mi>RT</mi></mrow></msub><mo>=</mo><mn>1,1</mn></mrow></math><math display=\"block\"><mrow><mtext>VC1:&#160;</mtext><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,35</mn><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mo>,</mo><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,5</mn><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mtext>&#160;&#160;</mtext><mtext>VC3:&#160;</mtext><msub><mi>γ</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mn>1,0</mn><mo>,</mo><msub><mi>γ</mi><mrow><mi>Q</mi></mrow></msub><mo>=</mo><mn>1,3</mn></mrow></math><math display=\"block\"><mrow><mtext>M2:&#160;</mtext><msub><mi>γ</mi><mrow><mi>tanφ</mi></mrow></msub><mo>=</mo><mn>1,25</mn><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>γ</mi><mrow><mi>cu</mi></mrow></msub><mo>=</mo><mn>1,4</mn><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>k</mi><mrow><mi>F</mi></mrow></msub><mo>,</mo><msub><mi>k</mi><mrow><mi>M</mi></mrow></msub><mo>=</mo><mn>0,9</mn><mo>/</mo><mn>1,0</mn><mo>/</mo><mn>1,1</mn><mtext>&#160;for CC1/CC2/CC3</mtext></mrow></math>",
+      "merknad": "Partialfaktorene for laster står i EN 1990 (kontrolltilfellene VC1–VC4), faktorene for materialer i EN 1997-1 og faktorene for motstand i EN 1997-3. MFA betyr faktorer på materialegenskapene, RFA faktorer på motstanden. VC4 ganger lastvirkningen i stedet for lastene (som DA2*). Konsekvensfaktoren k_F ganges med lastfaktorene i VC1 og VC4, og k_M med materialfaktorene i kombinasjon (b), men ikke i (c). Produktet skal ikke bli mindre enn 1,0. Nye faktorer på 1,1 for tanφ' ved kritisk tilstand og restfasthet. Hvilken metode som brukes, kan bestemmes i nasjonalt tillegg."
+    },
+    "hva_er_nytt": "Logikken og de anbefalte tallene for konsekvensklasse CC2 er de samme som før, men faktorene er fordelt på tre standarder. Dimensjoneringsmetodene DA1–DA3 er erstattet av MFA og RFA med kombinasjonene (a)–(e). Konsekvensfaktorene k_F og k_M er en del av tabellene, og vannlaster har egne faktorer. Geoteknisk kategori bestemmes av konsekvensklasse og geoteknisk kompleksitetsklasse, og styrer krav til undersøkelser og kontroll, ikke partialfaktorene.",
+    "konsekvens": "For CC2 gir de nye kombinasjonene samme fundamentbredde som de tilsvarende gamle metodene: (a)+(b) som DA1, (d) som DA2 og omtrent (c) som DA3. I CC3 blir fundamentene større og i CC1 mindre. I Orrs eksempel med drenert bæreevne og φ' = 35° øker nødvendig bredde fra 2,07 m til 2,36 m (+14 %) med MFA (a)+(b) i CC3, og fra 1,87 m til 1,94 m (+4 %) med RFA (d) (egen beregning). MFA slår sterkere ut fordi k_M virker på tanφ', som påvirker bæreevnefaktorene mye.",
+    "kilder": [
+      {
+        "tittel": "Franzén, Batali og Burlon: EN 1997 Geotechnical design (JRC 2G-workshop, juni 2025)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_SC7%20Geotechnical%20design%20-%20Final_website.pdf"
+      },
+      {
+        "tittel": "Lesny og Orr: Eurocode 7 – second generation – spread foundations (ECSMGE 2024)",
+        "url": "https://www.issmge.org/uploads/publications/51/126/908_C_eurocode_7__second_generation__spread_foundations.pdf"
+      },
+      {
+        "tittel": "Bogusz: Eurocode 7 – Second Generation: Retaining structures (ECSMGE 2024)",
+        "url": "https://www.issmge.org/uploads/publications/51/126/895_C_eurocode_7__second_generation_retaining_structures.pdf"
+      },
+      {
+        "tittel": "Walter: EN 1997-1 General rules (NEN-webinar, mai 2024)",
+        "url": "https://www.nen.nl/media/PDFjes/Webinar-Eurcode-mei-2024/3_-EN_1997-1_Genral_rules_Herbert_Walter.pdf"
+      },
+      {
+        "tittel": "Bond mfl.: Eurocode 7 – Geotechnical design, worked examples (JRC EUR 26227, 2013)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2021-12/2013_06_WS_GEOa.pdf"
+      },
+      {
+        "tittel": "Orr mfl.: Evaluation of Eurocode 7, med modelløsning for eksempel 1 (ETC10, Dublin 2005)",
+        "url": "https://www.is-argebau.de/Dokumente/42310413.pdf"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "fundament-bredde",
+    "testverdier": {
+      "kilde": "2004-utgaven: Orrs modelløsning for eksempel 1 (ETC10, 2005), drenert: DA1 B = 2,08 m (kombinasjon 2 styrer), DA2 B = 1,87 m og DA3 B = 2,29 m. Orr runder bredden opp til nærmeste centimeter, derfor toleransen. 2023-utgaven: egen beregning med samme modell og faktorene i tabell 5.2 i EN 1997-3; det er ikke funnet noe publisert eksempel med de samme inndataene.",
+      "toleranse": 0.015,
+      "verdier": [
+        {
+          "inn": {
+            "φ": 35,
+            "da": 1,
+            "cc": 2
+          },
+          "gammel": 2.08,
+          "ny": 2.071
+        },
+        {
+          "inn": {
+            "φ": 35,
+            "da": 2,
+            "cc": 2
+          },
+          "gammel": 1.87,
+          "ny": 1.867
+        },
+        {
+          "inn": {
+            "φ": 35,
+            "da": 3,
+            "cc": 2
+          },
+          "gammel": 2.29,
+          "ny": 2.287
+        },
+        {
+          "inn": {
+            "φ": 35,
+            "da": 1,
+            "cc": 3
+          },
+          "ny": 2.364
+        },
+        {
+          "inn": {
+            "φ": 35,
+            "da": 2,
+            "cc": 3
+          },
+          "ny": 1.943
+        },
+        {
+          "inn": {
+            "φ": 35,
+            "da": 1,
+            "cc": 1
+          },
+          "ny": 1.77
+        }
+      ]
+    }
+  },
+  {
+    "id": "en1998-responsspekter",
+    "eurokode": "EN 1998",
+    "tema": "Elastisk responsspekter",
+    "endring_id": "e21",
+    "gammel": {
+      "ref": "EN 1998-1:2004, 3.2.2.2, formel (3.2)–(3.6), tabell 3.2 og 3.3",
+      "mathml": "<math display=\"block\"><mrow><mn>0</mn><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>B</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>g</mi></mrow></msub><mi>S</mi><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mi>T</mi><msub><mi>T</mi><mrow><mi>B</mi></mrow></msub></mfrac><mrow><mo>(</mo><mn>2,5</mn><mi>η</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>B</mi></mrow></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>2,5</mn><msub><mi>a</mi><mrow><mi>g</mi></mrow></msub><mi>S</mi><mi>η</mi></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>2,5</mn><msub><mi>a</mi><mrow><mi>g</mi></mrow></msub><mi>S</mi><mi>η</mi><mfrac><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mi>T</mi></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><mn>4</mn><mtext>&#160;s:</mtext><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mn>2,5</mn><msub><mi>a</mi><mrow><mi>g</mi></mrow></msub><mi>S</mi><mi>η</mi><mfrac><mrow><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub></mrow><msup><mi>T</mi><mn>2</mn></msup></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>a</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><msub><mi>γ</mi><mrow><mi>I</mi></mrow></msub><msub><mi>a</mi><mrow><mi>gR</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><mi>η</mi><mo>=</mo><msqrt><mfrac><mn>10</mn><mrow><mn>5</mn><mo>+</mo><mi>ξ</mi></mrow></mfrac></msqrt><mo>≥</mo><mn>0,55</mn></mrow></math>",
+      "merknad": "Horisontalt elastisk spekter. a_gR er referansegrunnakselerasjonen på grunntype A, og γ_I er seismisk faktor for bygningens betydning. S, T_B, T_C og T_D hentes fra tabell for grunntype A–E, med egne verdier for Type 1 (M_s > 5,5) og Type 2 (M_s ≤ 5,5). Alle fire er nasjonalt bestemte parametere. η = 1 ved 5 % demping (ξ i prosent)."
+    },
+    "ny": {
+      "ref": "EN 1998-1-1:2024, 5.2.2 (grenene er satt sammen fra åpne kilder og formelnumrene er ikke funnet)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>S</mi><mrow><mi>α</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>T</mi></mrow></msub><msub><mi>F</mi><mrow><mi>α</mi></mrow></msub><msub><mi>S</mi><mrow><mi>α</mi><mo>,</mo><mi>RP</mi></mrow></msub><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>β</mi></mrow></msub><mo>=</mo><msub><mi>F</mi><mrow><mi>T</mi></mrow></msub><msub><mi>F</mi><mrow><mi>β</mi></mrow></msub><msub><mi>S</mi><mrow><mi>β</mi><mo>,</mo><mi>RP</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mrow><mi>β</mi></mrow></msub><msub><mi>T</mi><mrow><mi>β</mi></mrow></msub></mrow><msub><mi>S</mi><mrow><mi>α</mi></mrow></msub></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>T</mi><mrow><mi>B</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mi>χ</mi></mfrac><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>T</mi><mrow><mi>β</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext>&#160;s</mtext></mrow></math><math display=\"block\"><mrow><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>A</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>S</mi><mrow><mi>α</mi></mrow></msub><msub><mi>F</mi><mrow><mi>A</mi></mrow></msub></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>B</mi></mrow></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>η</mi><msub><mi>S</mi><mrow><mi>α</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>T</mi><mrow><mi>C</mi></mrow></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>η</mi><mfrac><mrow><msub><mi>S</mi><mrow><mi>β</mi></mrow></msub><msub><mi>T</mi><mrow><mi>β</mi></mrow></msub></mrow><mi>T</mi></mfrac></mrow></math><math display=\"block\"><mrow><mi>T</mi><mo>≥</mo><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub><mo>:</mo><mtext>&#160;&#160;</mtext><msub><mi>S</mi><mrow><mi>e</mi></mrow></msub><mo>=</mo><mi>η</mi><mfrac><mrow><msub><mi>S</mi><mrow><mi>β</mi></mrow></msub><msub><mi>T</mi><mrow><mi>β</mi></mrow></msub><msub><mi>T</mi><mrow><mi>D</mi></mrow></msub></mrow><msup><mi>T</mi><mn>2</mn></msup></mfrac></mrow></math>",
+      "merknad": "S_α,RP er platåverdien og S_β,RP spektralverdien ved 1 s, begge på fjell (kategori A) og for returperioden som hører til grensetilstand og konsekvensklasse. Mangler S_β på kartet, er S_β,RP = f_h·S_α,RP med f_h = 0,2–0,4 etter seismisitet (prEN 2022). F_α og F_β avhenger av grunnkategori A–F (bestemt av v_s,H og H_800) og avtar når jordskjelvet blir sterkere. F_T er topografifaktoren. Mellom T_A og T_B øker spekteret lineært fra S_α/F_A til ηS_α. Anbefalte verdier etter prEN 2022 og fagartikler: T_A = 0,02 s, F_A = 2,5, χ = 4, T_B ≤ 0,1 s og T_D = 2 s når S_β,RP ≤ 1 m/s²."
+    },
+    "hva_er_nytt": "Spekteret forankres i to spektralverdier, S_α på platået og S_β ved 1 s, i stedet for grunnakselerasjonen a_g ganget med en fast form. T_C følger av forholdet S_β/S_α og står ikke lenger i en tabell. Spektertypene 1 og 2 er borte, og grunnforholdene beskrives med seks kategorier A–F med forsterkningsfaktorer som avhenger av styrken på jordskjelvet. Under T_A = 0,02 s er spekteret flatt, og returperioden knyttes til grensetilstand og konsekvensklasse.",
+    "konsekvens": "På fjell gir den nye formen omtrent det samme platået, siden S_α tilsvarer 2,5·a_g. Ved lengre perioder avhenger resultatet av S_β: med f_h = 0,4 blir spekteret omtrent som Type 1 i 2004-utgaven, mens f_h = 0,2 for lav seismisitet gir lavere verdier rundt 1 s. For bløt grunn kan forskjellen bli stor begge veier, fordi kategoriene er definert på en ny måte. I Norge er seismisiteten lav, så f_h og standardverdiene for grunnforholdene i det nasjonale tillegget blir avgjørende. Sammenligningen under viser spekteret som funksjon av egenperioden.",
+    "kilder": [
+      {
+        "tittel": "Carvalho: EN 1998-1 – seismic action (JRC-workshop 2008)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/EN1998_1_Carvalho.pdf"
+      },
+      {
+        "tittel": "JRC EUR 25204: Eurocode 8 – Seismic design of buildings, worked examples (2012)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/EC8_Seismic_Design_of_Buildings-Worked_examples.pdf"
+      },
+      {
+        "tittel": "Labbé: Seismic action (EAEE/JRC EC8-webinar 1-1.2, 2022, etter prEN 2022)",
+        "url": "http://eaee.org/wp-content/uploads/2025/03/EC8-Webinar1-1-2-Seismic-action-Pierre-Labbe.pdf"
+      },
+      {
+        "tittel": "Bisch: Eurocode 8 (JRC 2G-workshop, juni 2025)",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_Eurocode%208_bisch_website.pdf"
+      },
+      {
+        "tittel": "Brandis, Kalman Šipoš og Čaušević: sammenligning av spektrene (Applied Sciences 15, 2025)",
+        "url": "https://www.mdpi.com/2076-3417/15/17/9636"
+      },
+      {
+        "tittel": "Paolucci mfl.: Site amplification in the second generation of Eurocode 8 (Bull. Earthq. Eng., 2021)",
+        "url": "https://link.springer.com/article/10.1007/s10518-021-01118-9"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "responsspekter-t",
+    "testverdier": {
+      "kilde": "2004-utgaven: JRC EUR 25204 (2012), Type 1, grunntype B, a_g = 2,5 m/s²: S_e(0,68 s) = 5,51 og S_e(0,92 s) = 4,08 m/s². 2023-utgaven: Labbé (2022), lysbilde 22–23, fjell med S_α = 6 og S_β = 2 m/s²: S_e = 2,4 m/s² for T ≤ T_A, T_C = 0,33 s og T_D = 3 s. Verdiene ved 0,2, 2 og 4 s er regnet ut fra disse.",
+      "toleranse": 0.02,
+      "verdier": [
+        {
+          "inn": {
+            "T": 0.68,
+            "ag": 2.5,
+            "grunn": 2,
+            "type": 1
+          },
+          "gammel": 5.51
+        },
+        {
+          "inn": {
+            "T": 0.92,
+            "ag": 2.5,
+            "grunn": 2,
+            "type": 1
+          },
+          "gammel": 4.08
+        },
+        {
+          "inn": {
+            "T": 0.01,
+            "ag": 2.4,
+            "grunn": 1,
+            "fh": 0.3333333
+          },
+          "ny": 2.4
+        },
+        {
+          "inn": {
+            "T": 0.2,
+            "ag": 2.4,
+            "grunn": 1,
+            "fh": 0.3333333
+          },
+          "ny": 6.0
+        },
+        {
+          "inn": {
+            "T": 2,
+            "ag": 2.4,
+            "grunn": 1,
+            "fh": 0.3333333
+          },
+          "ny": 1.0
+        },
+        {
+          "inn": {
+            "T": 4,
+            "ag": 2.4,
+            "grunn": 1,
+            "fh": 0.3333333
+          },
+          "ny": 0.375
+        }
+      ]
+    }
   }
 ]

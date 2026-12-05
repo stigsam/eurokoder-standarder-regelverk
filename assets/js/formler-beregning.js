@@ -6,7 +6,7 @@
  *   tittel, note       tekst over diagrammet (x_y gir senket skrift)
  *   kontroller         nedtrekkslister: {navn, etikett, valg: [[verdi, tekst]], standard}
  *   x                  variabelen langs x-aksen: {navn, fra, til, steg, etikett}
- *   y                  {etikett}
+ *   y                  {etikett, min (valgfri, nedre grense, standard 0), desimaler (valgfri, i verktøytipset)}
  *   serier             {gammel: 'navn', ny: 'navn'}
  *   gammel(inn), ny(inn)  formlene; inn har én verdi per kontroll og x
  *   tekst(inn, f)      setning under diagrammet (valgfri); f = {gammel, ny}
@@ -196,6 +196,155 @@
         };
         return 'Med disse valgene: ' + v(12) + ', ' + v(20) + ' og ' + v(25) + '. Positivt tall betyr lengre forankring etter 2023-utgaven. Lengden øker med σ_sd opphøyd i 1,5 i den nye formelen og lineært i den gamle, så forskjellen avhenger mye av utnyttelsen.';
       }
+    },
+
+    // Dimensjonerende last delt på karakteristisk last, F_d/(G_k + Q_k), som funksjon av
+    // andelen nyttelast ρ = Q_k/(G_k + Q_k). Én permanent og én variabel last, begge ugunstige.
+    'lastkombinasjon-rho': {
+      tittel: 'Sammenligning: lastfaktor i bruddgrensetilstanden',
+      note: 'Ekvivalent lastfaktor F_d/(G_k + Q_k) for én permanent og én variabel last, begge ugunstige, med CENs anbefalte verdier γ_G = 1,35, γ_Q = 1,5 og ξ = 0,85. I 2023-utgaven ganges de ugunstige faktorene med k_F (0,9 / 1,0 / 1,1 for CC1 / CC2 / CC3). I 2004-utgaven står den tilsvarende faktoren K_FI i et informativt tillegg (B) og er derfor valgfri. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'komb', etikett: 'Kombinasjonsregel', standard: 2,
+          valg: [[1, '(6.10) / (8.12)'], [2, '(6.10a,b) / (8.13a,b)'], [3, '6.10a bare G / (8.14a,b)']]},
+        {navn: 'cc', etikett: 'Konsekvensklasse', standard: 2,
+          valg: [[1, 'CC1'], [2, 'CC2'], [3, 'CC3']]},
+        {navn: 'kfi', etikett: 'K_FI i 2004-utgaven', standard: 0,
+          valg: [[0, 'Ikke brukt (1,0)'], [1, 'Brukt (som k_F)']]},
+        {navn: 'psi', etikett: 'ψ_0 for nyttelasten', standard: 0.7,
+          valg: [[0.7, '0,7'], [0.6, '0,6'], [0.5, '0,5']]}
+      ],
+      x: {navn: 'ρ', fra: 0, til: 1, steg: 0.01, etikett: 'Andel variabel last, ρ = Q_k/(G_k + Q_k)'},
+      y: {etikett: 'F_d/(G_k + Q_k)', min: 0.9, desimaler: 3},
+      serier: {gammel: 'EN 1990:2002', ny: 'EN 1990:2023'},
+
+      gammel: ({'ρ': r, komb, cc, kfi, psi}) => {
+        const k = kfi ? [0.9, 1.0, 1.1][cc - 1] : 1.0;
+        const g = 1.35 * k, q = 1.5 * k, xg = 0.85 * 1.35 * k;
+        if (komb === 1) return g * (1 - r) + q * r;
+        const a = komb === 2 ? g * (1 - r) + q * psi * r : g * (1 - r);
+        return Math.max(a, xg * (1 - r) + q * r);
+      },
+      ny: ({'ρ': r, komb, cc, psi}) => {
+        const k = [0.9, 1.0, 1.1][cc - 1];
+        const g = 1.35 * k, q = 1.5 * k, xg = Math.max(0.85 * 1.35 * k, 1.0);
+        if (komb === 1) return g * (1 - r) + q * r;
+        const a = komb === 2 ? g * (1 - r) + q * psi * r : g * (1 - r);
+        return Math.max(a, xg * (1 - r) + q * r);
+      },
+
+      tekst: (inn, f) => {
+        const v = (r) => {
+          const g = f.gammel({...inn, 'ρ': r}), n = f.ny({...inn, 'ρ': r});
+          return 'ρ = ' + String(r).replace('.', ',') + ': ' + g.toFixed(3).replace('.', ',') + ' → ' + n.toFixed(3).replace('.', ',');
+        };
+        const lik = [0, 0.3, 0.6, 1].every((r) => Math.abs(f.gammel({...inn, 'ρ': r}) - f.ny({...inn, 'ρ': r})) < 1e-9);
+        return 'Med disse valgene: ' + v(0.3) + ' og ' + v(0.6) + '. ' + (lik
+          ? 'Linjene ligger oppå hverandre: formlene og de anbefalte faktorene er de samme, og forskjellen kommer bare fra k_F i andre konsekvensklasser enn CC2.'
+          : 'Forskjellen kommer fra k_F, som i 2023-utgaven er en del av tabellen over partialfaktorer.');
+      }
+    },
+
+    // Nødvendig bredde B for et kvadratisk fundament med sentrisk vertikal last, drenert
+    // bæreevne etter tillegg D i EN 1997-1:2004. Inndata fra Orrs regneeksempel 1 (ETC10, 2005).
+    'fundament-bredde': {
+      tittel: 'Sammenligning: nødvendig bredde for et fundament',
+      note: 'Kvadratisk fundament, 0,8 m under terreng, med G_k = 900 kN pluss egenvekt (betong 24 kN/m³) og Q_k = 600 kN. Grunnvann i terreng (γ\' = 12,19 kN/m³), c\' = 0 og drenert bæreevne med N_q, Nγ = 2(N_q − 1)tanφ, s_q = 1 + sinφ og sγ = 0,7. Bredden er den minste B som gir V_d ≤ R_d. Samme beregningsmodell i begge utgavene, slik at bare partialfaktorene skiller. 2004: DA1 (største av kombinasjon 1 og 2), DA2 og DA3. 2023: MFA (største av kombinasjon a og b), RFA (kombinasjon d) og MFA (kombinasjon c), med k_F eller k_M etter konsekvensklasse. Bare for å vise forskjellen mellom partialfaktorene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'da', etikett: 'Metode', standard: 1,
+          valg: [[1, 'DA1 / MFA (a+b)'], [2, 'DA2 / RFA (d)'], [3, 'DA3 / MFA (c)']]},
+        {navn: 'cc', etikett: 'Konsekvensklasse', standard: 2,
+          valg: [[1, 'CC1'], [2, 'CC2'], [3, 'CC3']]}
+      ],
+      x: {navn: 'φ', fra: 26, til: 40, steg: 0.5, etikett: 'Karakteristisk friksjonsvinkel φ\' (°)'},
+      y: {etikett: 'Nødvendig bredde B (m)', desimaler: 2},
+      serier: {gammel: 'EN 1997-1:2004', ny: 'EN 1997-1:2024 og -3:2025'},
+
+      // Minste B som gir V_d ≤ R_d med faktorene [γ_G, γ_Q, γ_φ, γ_R].
+      bredde: (phik, [gG, gQ, gphi, gR]) => {
+        const phi = Math.atan(Math.tan(phik * Math.PI / 180) / gphi), t = Math.tan(phi);
+        const Nq = Math.exp(Math.PI * t) * Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2), Ng = 2 * (Nq - 1) * t;
+        const sq = 1 + Math.sin(phi), gm = 22 - 9.81, q = 0.8 * gm;
+        const diff = (b) => b * b * (q * Nq * sq + 0.5 * gm * b * Ng * 0.7) / gR - (gG * (900 + (24 - 9.81) * 0.8 * b * b) + gQ * 600);
+        let lo = 0.3, hi = 15;
+        for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (diff(m) > 0) hi = m; else lo = m; }
+        return (lo + hi) / 2;
+      },
+      gammel: function ({'φ': p, da}) {
+        const B = window.ekFormelBeregning['fundament-bredde'].bredde;
+        if (da === 1) return Math.max(B(p, [1.35, 1.5, 1, 1]), B(p, [1.0, 1.3, 1.25, 1]));
+        if (da === 2) return B(p, [1.35, 1.5, 1, 1.4]);
+        return B(p, [1.35, 1.5, 1.25, 1]);              // DA3, egenvekten regnet som konstruksjonslast (A1)
+      },
+      ny: function ({'φ': p, da, cc}) {
+        const B = window.ekFormelBeregning['fundament-bredde'].bredde;
+        const k = [0.9, 1.0, 1.1][cc - 1];                // k_F på VC1, k_M på M2 i kombinasjon b
+        if (da === 1) return Math.max(B(p, [1.35 * k, 1.5 * k, 1, 1]), B(p, [1.0, 1.3, Math.max(1.25 * k, 1), 1]));
+        if (da === 2) return B(p, [1.35 * k, 1.5 * k, 1, 1.4]);
+        return B(p, [1.35 * k, 1.5 * k, 1.25, 1]);       // kombinasjon c: k_M brukes ikke
+      },
+
+      tekst: (inn, f) => {
+        const v = (p) => {
+          const g = f.gammel({...inn, 'φ': p}), n = f.ny({...inn, 'φ': p});
+          return 'φ\' = ' + p + '°: ' + g.toFixed(2).replace('.', ',') + ' m → ' + n.toFixed(2).replace('.', ',') + ' m';
+        };
+        return 'Med disse valgene: ' + v(30) + ' og ' + v(35) + '. For CC2 er de anbefalte faktorene de samme, så linjene faller sammen. I CC3 og CC1 endres bredden fordi k_F og k_M nå er en del av tabellene over partialfaktorer.';
+      }
+
+    },
+
+    // Elastisk horisontalt responsspekter S_e(T) med 5 % demping (η = 1).
+    // 2023-utgaven: grenene er rekonstruert fra åpne kilder og er ikke kontrollert mot standarden.
+    'responsspekter-t': {
+      tittel: 'Sammenligning: elastisk responsspekter',
+      note: 'S_e(T) med 5 % demping. 2004: a_g = γ_I·a_gR og CENs anbefalte verdier for S, T_B, T_C og T_D. 2023: S_α,RP = 2,5·a_g og S_β,RP = f_h·S_α,RP, slik at platået på fjell er det samme. Grunnforholdene er tatt med de forenklede standardverdiene for F_α og F_β. Grunntypene A–E i 2004-utgaven og kategoriene A–E i 2023-utgaven er definert ulikt (2023 bruker v_s,H og dybden H_800), så sammenligningen for løsmasser er bare omtrentlig. Grenene i 2023-spekteret er satt sammen fra åpne kilder og er ikke kontrollert mot standarden. Bare for å vise forskjellen mellom formlene, ikke for dimensjonering.',
+      kontroller: [
+        {navn: 'ag', etikett: 'a_g (m/s²)', standard: 1.0,
+          valg: [[0.5, '0,5'], [1.0, '1,0'], [2.0, '2,0'], [3.0, '3,0']]},
+        {navn: 'grunn', etikett: 'Grunntype', standard: 1,
+          valg: [[1, 'A (fjell)'], [2, 'B'], [3, 'C'], [4, 'D'], [5, 'E']]},
+        {navn: 'type', etikett: 'Spektertype i 2004', standard: 1,
+          valg: [[1, 'Type 1'], [2, 'Type 2']]},
+        {navn: 'fh', etikett: 'f_h = S_β/S_α i 2023', standard: 0,
+          valg: [[0, 'Etter seismisitet'], [0.2, '0,2'], [0.3, '0,3'], [0.4, '0,4']]}
+      ],
+      x: {navn: 'T', fra: 0, til: 4, steg: 0.01, etikett: 'Egenperiode T (s)'},
+      y: {etikett: 'S_e (m/s²)', desimaler: 2},
+      serier: {gammel: 'EN 1998-1:2004', ny: 'EN 1998-1-1:2024'},
+
+      gammel: ({T, ag, grunn, type}) => {
+        const tab = type === 1
+          ? [[1.0, 0.15, 0.4, 2.0], [1.2, 0.15, 0.5, 2.0], [1.15, 0.20, 0.6, 2.0], [1.35, 0.20, 0.8, 2.0], [1.4, 0.15, 0.5, 2.0]]
+          : [[1.0, 0.05, 0.25, 1.2], [1.35, 0.05, 0.25, 1.2], [1.5, 0.10, 0.25, 1.2], [1.8, 0.10, 0.30, 1.2], [1.6, 0.05, 0.25, 1.2]];
+        const [S, TB, TC, TD] = tab[grunn - 1], eta = 1;
+        if (T <= TB) return ag * S * (1 + T / TB * (eta * 2.5 - 1));
+        if (T <= TC) return ag * S * eta * 2.5;
+        if (T <= TD) return ag * S * eta * 2.5 * TC / T;
+        return ag * S * eta * 2.5 * TC * TD / (T * T);
+      },
+      ny: ({T, ag, grunn, fh}) => {
+        const g = 9.81, Sa = 2.5 * ag;
+        const f = fh || (Sa < 2.5 ? 0.2 : Sa < 5.0 ? 0.3 : 0.4);
+        const Sb = f * Sa;
+        const Fa = [1, 1.3 * (1 - 0.1 * Sa / g), 1.6 * (1 - 0.2 * Sa / g), 1.8 * (1 - 0.3 * Sa / g), 2.2 * (1 - 0.5 * Sa / g)][grunn - 1];
+        const Fb = [1, 1.6 * (1 - 0.2 * Sb / g), 2.3 * (1 - 0.3 * Sb / g), 3.2 * (1 - Sb / g), 3.2 * (1 - Sb / g)][grunn - 1];
+        const SA = Fa * Sa, SB = Fb * Sb, eta = 1;
+        const TA = 0.02, FA = 2.5, TC = SB * 1.0 / SA, TB = Math.min(TC / 4, 0.1), TD = Sb <= 1 ? 2 : 1 + Sb;
+        if (T <= TA) return SA / FA;
+        if (T <= TB) return SA / FA * (1 + (T - TA) / (TB - TA) * (eta * FA - 1));
+        if (T <= TC) return eta * SA;
+        if (T <= TD) return eta * SA * TC / T;
+        return eta * SA * TC * TD / (T * T);
+      },
+
+      tekst: (inn, f) => {
+        const v = (T) => {
+          const g = f.gammel({...inn, T}), n = f.ny({...inn, T});
+          return 'T = ' + String(T).replace('.', ',') + ' s: ' + g.toFixed(2).replace('.', ',') + ' → ' + n.toFixed(2).replace('.', ',') + ' m/s²';
+        };
+        return 'Med disse valgene: ' + v(0.2) + ', ' + v(0.5) + ' og ' + v(1) + '. For lange perioder styres det nye spekteret av S_β, så resultatet avhenger mye av f_h. Med f_h = 0,4 på fjell er spekteret omtrent som Type 1 i 2004-utgaven, med f_h = 0,2 blir det lavere rundt 1 s.';
+      }
+
     }
 
   };

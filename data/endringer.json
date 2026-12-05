@@ -223,5 +223,14 @@
 "endring": "Ny modell for beregnet rissvidde: midlere rissavstand ganget med en faktor 1,7 til karakteristisk verdi, og en krumningsfaktor som gir rissvidden i betongoverflaten i stedet for i armeringsnivå.",
 "type": "Ny metode",
 "grunnlag": "Bekreftet i kilde"
+},
+{
+"id": "e26",
+"eurokode": "EN 1997",
+"del": "EN 1997-1 og EN 1997-3",
+"tema": "Partialfaktorer",
+"endring": "Dimensjoneringsmetodene DA1–DA3 er erstattet av faktorer på materialer (MFA) eller på motstand (RFA). Lastfaktorene står i kontrolltilfellene VC1–VC4 i EN 1990, og konsekvensfaktorene k_F og k_M er en del av tabellene.",
+"type": "Ny metode",
+"grunnlag": "Bekreftet i kilde"
 }
 ]
