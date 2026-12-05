@@ -44,18 +44,22 @@
         ut.append(el('p', 'Kilde: ' + f.testverdier.kilde + ' Toleranse ±' + tol + '.', 'kilde'));
         if (!def) { feil++; ut.append(el('p', 'Fant ikke sammenligningen ' + f.sammenligning + '.', 'feil')); return; }
         const tab = el('table');
-        const navn = Object.keys(f.testverdier.verdier[0].inn);
+        const navn = [...new Set(f.testverdier.verdier.flatMap((v) => Object.keys(v.inn)))];
         const hode = el('tr');
         [...navn, 'gammel forventet', 'gammel beregnet', 'ny forventet', 'ny beregnet', ''].forEach((t) => hode.append(el('th', t)));
         tab.append(hode);
         f.testverdier.verdier.forEach((v) => {
           antall++;
-          const g = def.gammel(v.inn), n = def.ny(v.inn);
-          const ok = Math.abs(g - v.gammel) <= tol && Math.abs(n - v.ny) <= tol;
+          // En rad kan ha forventet verdi for bare én av utgavene (for eksempel to ulike publiserte eksempler).
+          const sjekk = (side) => (side in v) ? Math.abs(def[side](v.inn) - v[side]) <= tol : true;
+          const ok = sjekk('gammel') && sjekk('ny');
           if (!ok) feil++;
           const tr = el('tr');
-          navn.forEach((k) => tr.append(el('td', String(v.inn[k]))));
-          tr.append(el('td', String(v.gammel)), el('td', g.toFixed(2)), el('td', String(v.ny)), el('td', n.toFixed(2)), el('td', ok ? 'OK' : 'AVVIK', ok ? 'ok' : 'feil'));
+          navn.forEach((k) => tr.append(el('td', String(v.inn[k] ?? ''))));
+          ['gammel', 'ny'].forEach((side) => {
+            tr.append(el('td', side in v ? String(v[side]) : '–'), el('td', side in v ? def[side](v.inn).toFixed(2) : '–'));
+          });
+          tr.append(el('td', ok ? 'OK' : 'AVVIK', ok ? 'ok' : 'feil'));
           tab.append(tr);
         });
         const boks = el('div', null, 'boks'); boks.append(tab); ut.append(boks);

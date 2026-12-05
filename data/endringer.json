@@ -205,5 +205,23 @@
 "endring": "Revidert del for aluminiumskonstruksjoner som er utsatt for utmatting.",
 "type": "Revisjon",
 "grunnlag": "Bekreftet i kilde"
+},
+{
+"id": "e24",
+"eurokode": "EN 1992",
+"del": "EN 1992-1-1",
+"tema": "Forankring",
+"endring": "Forankringslengden regnes med én direkte formel i stedet for heftfasthet og α-faktorer. Lengden avhenger av stålspenning, betongfasthet, stangdiameter og overdekning, og dårlige heftforhold gir en faktor 1,2 i stedet for 1/0,7.",
+"type": "Ny metode",
+"grunnlag": "Bekreftet i kilde"
+},
+{
+"id": "e25",
+"eurokode": "EN 1992",
+"del": "EN 1992-1-1",
+"tema": "Rissvidde",
+"endring": "Ny modell for beregnet rissvidde: midlere rissavstand ganget med en faktor 1,7 til karakteristisk verdi, og en krumningsfaktor som gir rissvidden i betongoverflaten i stedet for i armeringsnivå.",
+"type": "Ny metode",
+"grunnlag": "Bekreftet i kilde"
 }
 ]

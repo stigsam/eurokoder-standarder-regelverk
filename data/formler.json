@@ -98,5 +98,322 @@
         }
       ]
     }
+  },
+  {
+    "id": "ec2-skjaer-med-skjaerarmering",
+    "eurokode": "EN 1992",
+    "tema": "Skjærkapasitet med skjærarmering",
+    "endring_id": "e08",
+    "gammel": {
+      "ref": "EN 1992-1-1:2004, 6.2.3, formel (6.6N), (6.7N), (6.8) og (6.9)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>V</mi><mrow><mi>Rd</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>A</mi><mrow><mi>sw</mi></mrow></msub><mi>s</mi></mfrac><mi>z</mi><msub><mi>f</mi><mrow><mi>ywd</mi></mrow></msub><mrow><mi>cot</mi><mi>θ</mi></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>V</mi><mrow><mi>Rd</mi><mo>,</mo><mi>max</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>α</mi><mrow><mi>cw</mi></mrow></msub><msub><mi>b</mi><mrow><mi>w</mi></mrow></msub><mi>z</mi><msub><mi>ν</mi><mrow><mi>1</mi></mrow></msub><msub><mi>f</mi><mrow><mi>cd</mi></mrow></msub></mrow><mrow><mrow><mi>cot</mi><mi>θ</mi></mrow><mo>+</mo><mrow><mi>tan</mi><mi>θ</mi></mrow></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>ν</mi><mrow><mi>1</mi></mrow></msub><mo>=</mo><mn>0,6</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>f</mi><mrow><mi>ck</mi></mrow></msub><mn>250</mn></mfrac><mo>)</mo></mrow><mo>,</mo><mtext>&#160;&#160;</mtext><mn>1</mn><mo>≤</mo><mrow><mi>cot</mi><mi>θ</mi></mrow><mo>≤</mo><mn>2,5</mn></mrow></math>",
+      "merknad": "Vertikale bøyler. Anbefalte verdier: 1 ≤ cotθ ≤ 2,5 og α_cw = 1 uten normalkraft (trykk øker α_cw). f_cd = α_cc·f_ck/γ_c, der α_cc = 1,0 er anbefalt og det norske nasjonale tillegget bruker 0,85. z = 0,9d kan normalt brukes. Kontrollen gjøres med krefter."
+    },
+    "ny": {
+      "ref": "EN 1992-1-1:2023, 8.2.3, formel (8.41)–(8.44) (nummerering etter FprEN 1992-1-1:2023)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Ed</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>Ed</mi></mrow></msub><mrow><msub><mi>b</mi><mrow><mi>w</mi></mrow></msub><mi>z</mi></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Rd</mi><mo>,</mo><mi>sy</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi>w</mi></mrow></msub><msub><mi>f</mi><mrow><mi>ywd</mi></mrow></msub><mrow><mi>cot</mi><mi>θ</mi></mrow><mo>,</mo><mtext>&#160;&#160;</mtext><msub><mi>ρ</mi><mrow><mi>w</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>A</mi><mrow><mi>sw</mi></mrow></msub><mrow><msub><mi>b</mi><mrow><mi>w</mi></mrow></msub><mi>s</mi></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>σ</mi><mrow><mi>cd</mi></mrow></msub><mo>=</mo><msub><mi>τ</mi><mrow><mi>Ed</mi></mrow></msub><mrow><mo>(</mo><mrow><mi>cot</mi><mi>θ</mi></mrow><mo>+</mo><mrow><mi>tan</mi><mi>θ</mi></mrow><mo>)</mo></mrow><mo>≤</mo><mi>ν</mi><msub><mi>f</mi><mrow><mi>cd</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><mn>1</mn><mo>≤</mo><mrow><mi>cot</mi><mi>θ</mi></mrow><mo>≤</mo><msub><mrow><mi>cot</mi><mi>θ</mi></mrow><mrow><mi>min</mi></mrow></msub></mrow></math>",
+      "merknad": "Vertikale bøyler. ν = 0,5 kan brukes sammen med grensene for θ; alternativt kan ν regnes ut fra lengdetøyningen ε_x (formel 8.45), som også tillater flatere trykkstaver. cotθ_min = 2,5 uten normalkraft, opptil 3,0 ved betydelig trykk og 2,5 − 0,1N_Ed/|V_Ed| ≥ 1,0 ved strekk, og den reduseres med 20 % for bøyler i duktilitetsklasse A. f_cd = η_cc·k_tc·f_ck/γ_c, der η_cc = (40/f_ck) opphøyd i 1/3 ≤ 1,0 og 0,85 ≤ k_tc ≤ 1,0. Faktoren α_cw finnes ikke lenger."
+    },
+    "hva_er_nytt": "Bøylenes bidrag er det samme som før, men kontrollen gjøres med skjærspenningen τ_Ed = V_Ed/(b_w z). Trykkstaven kontrolleres med en fast reduksjonsfaktor ν = 0,5 i stedet for ν_1 = 0,6(1 − f_ck/250), α_cw er borte, og øvre grense for cotθ avhenger av normalkraft og av duktiliteten til bøylestålet. f_cd har fått faktorene η_cc og k_tc.",
+    "konsekvens": "For samme θ trengs like mye bøylearmering som før. Kapasiteten til trykkstaven blir lavere med anbefalte verdier: for C25/30 og k_tc = 1,0 om lag 7 % lavere, og mer med k_tc = 0,85. For høyere fasthetsklasser blir forskjellen mindre, fordi ν_1 i 2004-utgaven også avtar med f_ck, mens η_cc reduserer fastheten over f_ck = 40 MPa i den nye utgaven. Sammenlignet med α_cc = 0,85 i det norske tillegget gir 2023-utgaven derimot om lag 9 % høyere kapasitet for C25/30 med k_tc = 1,0, og om lag 7 % lavere med k_tc = 0,85. Med inndataene fra JRCs regneeksempel for en T-bjelke gir 2004-utgaven V_Rd,max = 259,8 kN, og 2023-utgaven om lag 240 kN med k_tc = 1,0 og 204 kN med k_tc = 0,85 (egen beregning). Sammenligningen under viser største skjærkapasitet som funksjon av betongfastheten.",
+    "kilder": [
+      {
+        "tittel": "Blueprints: formel 8.41–8.45 etter FprEN 1992-1-1:2023",
+        "url": "https://blueprints.readthedocs.io/en/stable/API%20reference/codes/eurocode/fpr_en_1992_1_1_2023/chapter_8_ultimate_limit_states/formula_8_42/"
+      },
+      {
+        "tittel": "Ganz: Eurocode 2 – 2nd generation (DIBt Eurocode-konferanse, 2023), lysbilde om skjær",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2023-06/7_EUROCODE_Conference_2023_Ganz_Eurocode_2-1.pdf"
+      },
+      {
+        "tittel": "IDEA StatiCa: Shear in the new Eurocode 2 – where do the results really change",
+        "url": "https://www.ideastatica.com/support-center/support-center-knowledge-base/shear-in-the-new-eurocode-2-where-do-the-results-really-change"
+      },
+      {
+        "tittel": "The Concrete Centre: Shear (EN 1992-1-1:2004), tabell for v_Rd,max",
+        "url": "https://www.concretecentre.com/Codes/Eurocode-2/Shear.aspx"
+      },
+      {
+        "tittel": "JRC: Eurocode 2 – Worked examples (EUR 26566, 2014), skjær i T-bjelke",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC89037"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "skjaer-trykkstav-fck",
+    "testverdier": {
+      "kilde": "2004-utgaven: JRC EUR 26566 (2014), T-bjelke ved opplegg A (V_Rd,max = 259,8 kN med b_w = 250 mm og z = 0,9·372 mm, altså τ_Rd,max = 3,10 MPa), og The Concrete Centre, tabell for v_Rd,max med α_cc = 1,0. 2023-utgaven: det er ikke funnet noe publisert regneeksempel, så verdiene er en håndregning med ν = 0,5, gjort uavhengig av koden på siden.",
+      "toleranse": 0.01,
+      "verdier": [
+        {
+          "inn": {
+            "fck": 25,
+            "cot": 2.5,
+            "acc": 1,
+            "ktc": 1
+          },
+          "gammel": 3.103,
+          "ny": 2.874
+        },
+        {
+          "inn": {
+            "fck": 25,
+            "cot": 2.5,
+            "acc": 1,
+            "ktc": 0.85
+          },
+          "ny": 2.443
+        },
+        {
+          "inn": {
+            "fck": 30,
+            "cot": 2.5,
+            "acc": 1,
+            "ktc": 1
+          },
+          "gammel": 3.64
+        },
+        {
+          "inn": {
+            "fck": 30,
+            "cot": 1,
+            "acc": 1,
+            "ktc": 1
+          },
+          "gammel": 5.28
+        },
+        {
+          "inn": {
+            "fck": 50,
+            "cot": 2.5,
+            "acc": 1,
+            "ktc": 1
+          },
+          "gammel": 5.52,
+          "ny": 5.335
+        },
+        {
+          "inn": {
+            "fck": 50,
+            "cot": 1,
+            "acc": 1,
+            "ktc": 1
+          },
+          "gammel": 8.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "ec2-gjennomlokking",
+    "eurokode": "EN 1992",
+    "tema": "Gjennomlokking uten skjærarmering",
+    "endring_id": "e08",
+    "gammel": {
+      "ref": "EN 1992-1-1:2004, 6.4.3 og 6.4.4, formel (6.38) og (6.47)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>Ed</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>β</mi><msub><mi>V</mi><mrow><mi>Ed</mi></mrow></msub></mrow><mrow><msub><mi>u</mi><mrow><mi>1</mi></mrow></msub><mi>d</mi></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>v</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mi>k</mi><msup><mrow><mo>(</mo><mn>100</mn><msub><mi>ρ</mi><mrow><mi>l</mi></mrow></msub><msub><mi>f</mi><mrow><mi>ck</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>+</mo><msub><mi>k</mi><mrow><mi>1</mi></mrow></msub><msub><mi>σ</mi><mrow><mi>cp</mi></mrow></msub><mo>≥</mo><msub><mi>v</mi><mrow><mi>min</mi></mrow></msub><mo>+</mo><msub><mi>k</mi><mrow><mi>1</mi></mrow></msub><msub><mi>σ</mi><mrow><mi>cp</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>u</mi><mrow><mi>1</mi></mrow></msub><mo>=</mo><mn>2</mn><mrow><mo>(</mo><msub><mi>c</mi><mrow><mi>1</mi></mrow></msub><mo>+</mo><msub><mi>c</mi><mrow><mi>2</mi></mrow></msub><mo>)</mo></mrow><mo>+</mo><mn>4</mn><mi>π</mi><mi>d</mi></mrow></math>",
+      "merknad": "Kontrollsnittet u_1 ligger 2d fra lastflaten, med d = (d_y + d_z)/2. Anbefalte verdier: C_Rd,c = 0,18/γ_c, k = 1 + √(200/d) ≤ 2,0, ρ_l = √(ρ_ly·ρ_lz) ≤ 0,02 og v_min som for skjær i bjelker. Ved søylekanten gjelder i tillegg v_Ed ≤ v_Rd,max = 0,4νf_cd. Forenklet verdi β = 1,15 for innvendige søyler. Formelen for u_1 gjelder rektangulær søyle."
+    },
+    "ny": {
+      "ref": "EN 1992-1-1:2023, 8.4, formel (8.92), (8.94) og (8.96) (nummerering etter FprEN 1992-1-1:2023)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Ed</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>β</mi><mrow><mi>e</mi></mrow></msub><msub><mi>V</mi><mrow><mi>Ed</mi></mrow></msub></mrow><mrow><msub><mi>b</mi><mrow><mn>0,5</mn></mrow></msub><msub><mi>d</mi><mrow><mi>v</mi></mrow></msub></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>τ</mi><mrow><mi>Rd</mi><mo>,</mo><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mn>0,6</mn><msub><mi>γ</mi><mrow><mi>V</mi></mrow></msub></mfrac><msub><mi>k</mi><mrow><mi>pb</mi></mrow></msub><msup><mrow><mo>(</mo><mn>100</mn><msub><mi>ρ</mi><mrow><mi>l</mi></mrow></msub><msub><mi>f</mi><mrow><mi>ck</mi></mrow></msub><mfrac><msub><mi>d</mi><mrow><mi>dg</mi></mrow></msub><msub><mi>d</mi><mrow><mi>v</mi></mrow></msub></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>≤</mo><mfrac><mn>0,5</mn><msub><mi>γ</mi><mrow><mi>V</mi></mrow></msub></mfrac><msqrt><msub><mi>f</mi><mrow><mi>ck</mi></mrow></msub></msqrt></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>pb</mi></mrow></msub><mo>=</mo><mn>3,6</mn><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msub><mi>b</mi><mrow><mi>0</mi></mrow></msub><msub><mi>b</mi><mrow><mn>0,5</mn></mrow></msub></mfrac></mrow></msqrt><mo>,</mo><mtext>&#160;&#160;</mtext><mn>1</mn><mo>≤</mo><msub><mi>k</mi><mrow><mi>pb</mi></mrow></msub><mo>≤</mo><mn>2,5</mn></mrow></math>",
+      "merknad": "Kontrollsnittet b_0,5 ligger 0,5d_v fra lastflaten, og b_0 er omkretsen av selve lastflaten. d_v er skjærhøyden målt fra lastflaten, d_v = (d_v,x + d_v,y)/2. Anbefalt verdi: γ_V = 1,40. d_dg som for skjær uten skjærarmering, og ρ_l = √(ρ_l,x·ρ_l,y). Forenklet verdi β_e = 1,15 for innvendige søyler. Er avstanden til momentnullpunktet a_p mindre enn 8d_v, kan d_v i formelen for τ_Rd,c erstattes med a_pd = √(a_p·d_v/8)."
+    },
+    "hva_er_nytt": "Kontrollsnittet er flyttet fra 2d til 0,5d_v fra søylen, og formelen bygger på teorien om kritisk skjærriss. Faktoren k og minimumsverdien v_min er borte. Størrelseseffekten ligger i leddet d_dg/d_v, og den nye faktoren k_pb tar med forholdet mellom omkretsen av søylen og kontrollsnittet. Motstanden har en øvre grense på 0,5√f_ck/γ_V.",
+    "konsekvens": "Kontrollsnittet ligger mye nærmere søylen, så skjærspenningene blir om lag 70–100 % høyere enn etter 2004-utgaven, men motstanden øker tilsvarende. Gołdyn og Michalak (2025) fant om lag 5–30 % lavere kapasitet etter 2023-utgaven for innvendige kvadratiske søyler i C30/37 med ρ_l = 1,2 %, og høyere kapasitet for kant- og hjørnesøyler, særlig på grunn av nye β_e-verdier. Med de enkle forutsetningene i sammenligningen under (d_v = d, D_lower = 16 mm og uten a_p) går utslaget fra om lag +10 % for tynne plater til om lag −20 % for tykke plater med små søyler. Resultatet avhenger altså mye av forutsetningene.",
+    "kilder": [
+      {
+        "tittel": "Muttoni mfl.: A mechanical approach for the punching shear provisions in the second generation of Eurocode 2 (Hormigón y Acero, 2022)",
+        "url": "https://pdfs.semanticscholar.org/1dde/acacc18a778324a8992cd3cbbe6a8cfa6edf.pdf"
+      },
+      {
+        "tittel": "Gołdyn og Michalak: EN 1992-1-1:2023 – a new look at the issue of punching shear design (Archives of Civil Engineering, 2025)",
+        "url": "https://ace.il.pw.edu.pl/pdf-207106-128673?filename=EN+1992_1_1_2023+_+a+new.pdf"
+      },
+      {
+        "tittel": "Blueprints: formel 8.91–8.97 etter FprEN 1992-1-1:2023 (kildekode)",
+        "url": "https://github.com/Blueprints-org/blueprints/tree/main/blueprints/codes/eurocode/fpr_en_1992_1_1_2023/chapter_8_ultimate_limit_states"
+      },
+      {
+        "tittel": "JRC: Eurocode 2 – Worked examples (EUR 26566, 2014), regneeksempel for gjennomlokking etter 2004-utgaven",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC89037"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "gjennomlokking-d",
+    "testverdier": {
+      "kilde": "Publiserte regneeksempler: JRC EUR 26566 (2014), søyle B2 (v_Rd,c = 0,66 MPa, 2004-utgaven), og Muttoni mfl. (2022), eksempel i kapittel 7 (τ_Rd,c = 1,51 MPa, FprEN 1992-1-1:2022). Verdiene er den publiserte spenningen ganget med kontrollsnittets lengde og d, i kN. Eksempel 2 bruker D_max = 32 mm i stedet for D_lower.",
+      "toleranse": 1.5,
+      "verdier": [
+        {
+          "inn": {
+            "d": 164,
+            "c": 500,
+            "fck": 25,
+            "rho": 0.0083,
+            "dlower": 16
+          },
+          "gammel": 439.5
+        },
+        {
+          "inn": {
+            "d": 280,
+            "c": 500,
+            "fck": 42.8,
+            "rho": 0.0091,
+            "dlower": 32
+          },
+          "ny": 1217.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "ec2-forankringslengde",
+    "eurokode": "EN 1992",
+    "tema": "Forankringslengde for rette stenger i strekk",
+    "endring_id": "e24",
+    "gammel": {
+      "ref": "EN 1992-1-1:2004, 8.4.2–8.4.4, formel (8.2), (8.3), (8.4) og (8.6)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>f</mi><mrow><mi>bd</mi></mrow></msub><mo>=</mo><mn>2,25</mn><msub><mi>η</mi><mrow><mi>1</mi></mrow></msub><msub><mi>η</mi><mrow><mi>2</mi></mrow></msub><msub><mi>f</mi><mrow><mi>ctd</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>l</mi><mrow><mi>b</mi><mo>,</mo><mi>rqd</mi></mrow></msub><mo>=</mo><mfrac><mi>φ</mi><mn>4</mn></mfrac><mfrac><msub><mi>σ</mi><mrow><mi>sd</mi></mrow></msub><msub><mi>f</mi><mrow><mi>bd</mi></mrow></msub></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>l</mi><mrow><mi>bd</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mrow><mi>1</mi></mrow></msub><msub><mi>α</mi><mrow><mi>2</mi></mrow></msub><msub><mi>α</mi><mrow><mi>3</mi></mrow></msub><msub><mi>α</mi><mrow><mi>4</mi></mrow></msub><msub><mi>α</mi><mrow><mi>5</mi></mrow></msub><msub><mi>l</mi><mrow><mi>b</mi><mo>,</mo><mi>rqd</mi></mrow></msub><mo>≥</mo><msub><mi>l</mi><mrow><mi>b</mi><mo>,</mo><mi>min</mi></mrow></msub></mrow></math><math display=\"block\"><mrow><msub><mi>l</mi><mrow><mi>b</mi><mo>,</mo><mi>min</mi></mrow></msub><mo>=</mo><mi>max</mi><mrow><mo>{</mo><mn>0,3</mn><msub><mi>l</mi><mrow><mi>b</mi><mo>,</mo><mi>rqd</mi></mrow></msub><mo>;</mo><mn>10</mn><mi>φ</mi><mo>;</mo><mn>100</mn><mtext>&#160;mm</mtext><mo>}</mo></mrow></mrow></math>",
+      "merknad": "η_1 = 1,0 ved gode heftforhold og 0,7 ellers, og η_2 = 1,0 for φ ≤ 32 mm. f_ctd = f_ctk,0,05/γ_c. For rette stenger er α_1 = 1,0 og α_2 = 1 − 0,15(c_d − φ)/φ med 0,7 ≤ α_2 ≤ 1,0, der c_d er den minste av overdekningene og halve fri avstand. α_3–α_5 tar med tverrarmering, sveiste tverrstenger og tverrtrykk, og α_2α_3α_5 ≥ 0,7."
+    },
+    "ny": {
+      "ref": "EN 1992-1-1:2023, 11.4.2, formel (11.3)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>l</mi><mrow><mi>bd</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>lb</mi></mrow></msub><msub><mi>k</mi><mrow><mi>cp</mi></mrow></msub><mi>φ</mi><msup><mrow><mo>(</mo><mfrac><msub><mi>σ</mi><mrow><mi>sd</mi></mrow></msub><mn>435</mn></mfrac><mo>)</mo></mrow><msub><mi>n</mi><mrow><mi>σ</mi></mrow></msub></msup><msup><mrow><mo>(</mo><mfrac><mn>25</mn><msub><mi>f</mi><mrow><mi>ck</mi></mrow></msub></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><msup><mrow><mo>(</mo><mfrac><mi>φ</mi><mn>20</mn></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup><msup><mrow><mo>(</mo><mfrac><mrow><mn>1,5</mn><mi>φ</mi></mrow><msub><mi>c</mi><mrow><mi>d</mi></mrow></msub></mfrac><mo>)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>≥</mo><mn>10</mn><mi>φ</mi></mrow></math><math display=\"block\"><mrow><msub><mi>c</mi><mrow><mi>d</mi></mrow></msub><mo>=</mo><mi>min</mi><mrow><mo>{</mo><mn>0,5</mn><msub><mi>c</mi><mrow><mi>s</mi></mrow></msub><mo>;</mo><msub><mi>c</mi><mrow><mi>x</mi></mrow></msub><mo>;</mo><msub><mi>c</mi><mrow><mi>y</mi></mrow></msub><mo>;</mo><mn>3,75</mn><mi>φ</mi><mo>}</mo></mrow></mrow></math>",
+      "merknad": "Anbefalte verdier: k_lb = 50 og n_σ = 1,5 (k_lb = 35 i ulykkessituasjoner). k_cp = 1,0 ved gode heftforhold, 1,2 ved dårlige og 1,4 for stenger støpt under bentonitt. φ/20 ≥ 0,6 og 25/f_ck ≥ 0,3. σ_sd og f_ck i MPa, φ og c_d i mm. Tverrarmering og tverrtrykk tas med ved å erstatte c_d med c_d,conf ≤ 6φ (formel 11.4)."
+    },
+    "hva_er_nytt": "Heftfastheten f_bd og α-faktorene er erstattet av én direkte formel. Lengden øker med stålspenningen opphøyd i 1,5 i stedet for lineært, avtar med kvadratroten av f_ck, har et eget ledd for stangdiameteren og et overdekningsledd der referansen er c_d = 1,5φ (tidligere φ). Dårlige heftforhold gir faktoren 1,2 i stedet for 1/0,7 ≈ 1,43, og minstelengden er 10φ.",
+    "konsekvens": "Ved full utnyttelse av B500 blir forankringslengden normalt lengre enn før, særlig for store diametre. Cairns (2023) anslår 12–25 % lengre. Ved lav stålspenning kan den nye formelen gi kortere lengder fordi spenningen inngår med eksponent 1,5. Sammenligningen under viser utslaget for ulike diametre, betongklasser og overdekninger.",
+    "kilder": [
+      {
+        "tittel": "JRC: 2G Eurocodes workshop, EN 1992 (juni 2025), lysbilde om forankringslengde",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_EN1992_Final_website.pdf"
+      },
+      {
+        "tittel": "Cairns: Design provisions for anchorages and laps in the revised EC2 (Hormigón y Acero, 2023)",
+        "url": "https://www.hormigonyacero.com/index.php/ache/article/view/3118"
+      },
+      {
+        "tittel": "Blueprints: formel 8.3 etter EN 1992-1-1:2004",
+        "url": "https://blueprints.readthedocs.io/en/stable/API%20reference/codes/eurocode/en_1992_1_1_2004/chapter_8_detailing_of_reinforcement_and_prestressing_tendons/formula_8_3/"
+      },
+      {
+        "tittel": "JRC: Eurocode 2 – Worked examples (EUR 26566, 2014), tabell 4.1.2 med forankringslengder etter 2004-utgaven",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC89037"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": "forankring-phi",
+    "testverdier": {
+      "kilde": "2004-utgaven: JRC EUR 26566 (2014), tabell 4.1.2 (C25/30, c_nom = 40 mm, σ_sd = f_yd), regnet med c_d = 40 mm. 2023-utgaven: det er ikke funnet noe publisert regneeksempel, så verdiene er en håndregning med formel (11.3) og anbefalte verdier, gjort uavhengig av koden på siden.",
+      "toleranse": 0.6,
+      "verdier": [
+        {
+          "inn": {
+            "φ": 8,
+            "fck": 25,
+            "cd": 40,
+            "heft": 1,
+            "utn": 1
+          },
+          "gammel": 226,
+          "ny": 213.2
+        },
+        {
+          "inn": {
+            "φ": 16,
+            "fck": 25,
+            "cd": 40,
+            "heft": 1,
+            "utn": 1
+          },
+          "gammel": 500,
+          "ny": 574.8
+        },
+        {
+          "inn": {
+            "φ": 20,
+            "fck": 25,
+            "cd": 40,
+            "heft": 1,
+            "utn": 1
+          },
+          "gammel": 686,
+          "ny": 865.4
+        },
+        {
+          "inn": {
+            "φ": 25,
+            "fck": 25,
+            "cd": 40,
+            "heft": 1,
+            "utn": 1
+          },
+          "gammel": 918,
+          "ny": 1302.8
+        },
+        {
+          "inn": {
+            "φ": 12,
+            "fck": 25,
+            "cd": 40,
+            "heft": 2,
+            "utn": 1
+          },
+          "gammel": 484,
+          "ny": 407.1
+        },
+        {
+          "inn": {
+            "φ": 20,
+            "fck": 25,
+            "cd": 40,
+            "heft": 2,
+            "utn": 1
+          },
+          "gammel": 980,
+          "ny": 1038.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "ec2-rissvidde",
+    "eurokode": "EN 1992",
+    "tema": "Beregnet rissvidde",
+    "endring_id": "e25",
+    "gammel": {
+      "ref": "EN 1992-1-1:2004, 7.3.4, formel (7.8), (7.9) og (7.11)",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>w</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>s</mi><mrow><mi>r</mi><mo>,</mo><mi>max</mi></mrow></msub><mrow><mrow><mo>(</mo><msub><mi>ε</mi><mrow><mi>sm</mi></mrow></msub><mo>−</mo><msub><mi>ε</mi><mrow><mi>cm</mi></mrow></msub><mo>)</mo></mrow></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>s</mi><mrow><mi>r</mi><mo>,</mo><mi>max</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>3</mi></mrow></msub><mi>c</mi><mo>+</mo><mfrac><mrow><msub><mi>k</mi><mrow><mi>1</mi></mrow></msub><msub><mi>k</mi><mrow><mi>2</mi></mrow></msub><msub><mi>k</mi><mrow><mi>4</mi></mrow></msub><mi>φ</mi></mrow><msub><mi>ρ</mi><mrow><mi>p</mi><mo>,</mo><mi>eff</mi></mrow></msub></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>ε</mi><mrow><mi>sm</mi></mrow></msub><mo>−</mo><msub><mi>ε</mi><mrow><mi>cm</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mrow><mi>s</mi></mrow></msub><mo>−</mo><msub><mi>k</mi><mrow><mi>t</mi></mrow></msub><mfrac><msub><mi>f</mi><mrow><mi>ct</mi><mo>,</mo><mi>eff</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi>p</mi><mo>,</mo><mi>eff</mi></mrow></msub></mfrac><mrow><mo>(</mo><mn>1</mn><mo>+</mo><msub><mi>α</mi><mrow><mi>e</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi>p</mi><mo>,</mo><mi>eff</mi></mrow></msub><mo>)</mo></mrow></mrow><msub><mi>E</mi><mrow><mi>s</mi></mrow></msub></mfrac><mo>≥</mo><mn>0,6</mn><mfrac><msub><mi>σ</mi><mrow><mi>s</mi></mrow></msub><msub><mi>E</mi><mrow><mi>s</mi></mrow></msub></mfrac></mrow></math>",
+      "merknad": "Anbefalte verdier: k_3 = 3,4 og k_4 = 0,425. k_1 = 0,8 for kamstål, og k_2 = 0,5 ved bøyning og 1,0 ved rent strekk. k_t = 0,6 for korttidslast og 0,4 for langtidslast. c er overdekningen til lengdearmeringen, og ρ_p,eff regnes med effektiv høyde h_c,ef = min{2,5(h − d); (h − x)/3; h/2}. Rissvidden gjelder i armeringsnivå. Er stangavstanden større enn 5(c + φ/2), brukes s_r,max = 1,3(h − x)."
+    },
+    "ny": {
+      "ref": "EN 1992-1-1:2023, 9.2, formel (9.8), (9.9), (9.15) og (9.17) (nummerering etter fib structuralcodes). Tøyningsdifferansen regnes som i 2004-utgaven, med ρ_eff, etter formel (9.11).",
+      "mathml": "<math display=\"block\"><mrow><msub><mi>w</mi><mrow><mi>k</mi><mo>,</mo><mi>cal</mi></mrow></msub><mo>=</mo><msub><mi>k</mi><mrow><mi>w</mi></mrow></msub><msub><mi>k</mi><mrow><mn>1</mn><mo>/</mo><mi>r</mi></mrow></msub><msub><mi>s</mi><mrow><mi>r</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>cal</mi></mrow></msub><mrow><mrow><mo>(</mo><msub><mi>ε</mi><mrow><mi>sm</mi></mrow></msub><mo>−</mo><msub><mi>ε</mi><mrow><mi>cm</mi></mrow></msub><mo>)</mo></mrow></mrow></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mn>1</mn><mo>/</mo><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mo>−</mo><mi>x</mi></mrow><mrow><mi>h</mi><mo>−</mo><msub><mi>a</mi><mrow><mi>y</mi></mrow></msub><mo>−</mo><mi>x</mi></mrow></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>s</mi><mrow><mi>r</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>cal</mi></mrow></msub><mo>=</mo><mn>1,5</mn><mi>c</mi><mo>+</mo><mfrac><mrow><msub><mi>k</mi><mrow><mi>fl</mi></mrow></msub><msub><mi>k</mi><mrow><mi>b</mi></mrow></msub></mrow><mn>7,2</mn></mfrac><mfrac><mi>φ</mi><msub><mi>ρ</mi><mrow><mi>eff</mi></mrow></msub></mfrac></mrow></math><math display=\"block\"><mrow><msub><mi>k</mi><mrow><mi>fl</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>[</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>h</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>g</mi></mrow></msub><mo>−</mo><msub><mi>h</mi><mrow><mi>c</mi><mo>,</mo><mi>eff</mi></mrow></msub></mrow><mrow><mi>h</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>g</mi></mrow></msub></mrow></mfrac><mo>]</mo></mrow></mrow></math>",
+      "merknad": "Anbefalt verdi: k_w = 1,7, som gjør midlere rissvidde om til karakteristisk. k_b = 0,9 ved gode og 1,2 ved dårlige heftforhold. c er overdekningen til stangen, a_y avstanden fra strekkranden til senter av nærmeste stang, og x_g tyngdepunktet til det urissede tverrsnittet (for rektangel blir k_fl = (h − h_c,eff)/h). h_c,eff er definert rundt hver stang, blant annet med a_y + 5φ og 3,5a_y, og grensen (h − x)/3 er fjernet. De åpne kildene er ikke helt enige om alle leddene i h_c,eff og om nedre grense for tøyningsdifferansen."
+    },
+    "hva_er_nytt": "Formelen regner en midlere rissavstand og går til karakteristisk verdi med faktoren k_w = 1,7, i stedet for å regne største rissavstand direkte. Nytt er krumningsfaktoren, som gir rissvidden i betongoverflaten, faktoren k_fl for spenningsfordelingen og k_b for heftforhold. Overdekningen inngår med 1,5c i stedet for 3,4c, og heftleddet med 1/7,2 i stedet for k_1k_2k_4.",
+    "konsekvens": "Overdekningen betyr mindre for rissavstanden enn før. Krumningsfaktoren er alltid minst 1 og øker den beregnede rissvidden mest i tynne plater, der avstanden fra armeringen til overflaten er stor sammenlignet med høyden av strekksonen. I JRCs regneeksempler gir 2004-utgaven w_k = 0,20 mm for en plate med φ12 og c = 29 mm, mens 2023-utgaven gir w_k,cal = 0,36 mm for en søylestripe i et flatdekke med φ25 + φ16 og c = 35 mm. Eksemplene gjelder ulike konstruksjoner og kan ikke sammenlignes direkte.",
+    "kilder": [
+      {
+        "tittel": "fib structuralcodes: rissviddeformlene i EN 1992-1-1:2023 (dokumentasjon)",
+        "url": "https://fib-international.github.io/structuralcodes/api/codes/ec2_2023/cracks.html"
+      },
+      {
+        "tittel": "Pérez Caldentey mfl.: om rissviddeformlene i FprEN 1992-1-1:2023 (Hormigón y Acero, 2023)",
+        "url": "https://hormigonyacero.com/index.php/ache/article/download/3104/281"
+      },
+      {
+        "tittel": "JRC: 2G Eurocodes workshop, EN 1992 (juni 2025), endringer og regneeksempel",
+        "url": "https://eurocodes.jrc.ec.europa.eu/sites/default/files/2025-08/2025_2G-Eurocodes-Workshop_EN1992_Final_website.pdf"
+      },
+      {
+        "tittel": "Blueprints: formel 7.8–7.14 etter EN 1992-1-1:2004 (kildekode)",
+        "url": "https://github.com/Blueprints-org/blueprints/tree/main/blueprints/codes/eurocode/en_1992_1_1_2004/chapter_7_serviceability_limit_state"
+      }
+    ],
+    "kontrollert_mot_standard": null,
+    "sammenligning": null,
+    "testverdier": null
   }
 ]

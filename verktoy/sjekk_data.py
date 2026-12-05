@@ -145,8 +145,9 @@ def main() -> int:
                     feil.append(f"{hvor}: testverdier.verdier skal være en ikke-tom liste")
                 else:
                     for j, v in enumerate(vs):
-                        if not isinstance(v.get("inn"), dict) or not all(isinstance(v.get(x), (int, float)) for x in ("gammel", "ny")):
-                            feil.append(f"{hvor}: testverdi {j + 1} skal ha inn (objekt), gammel og ny (tall)")
+                        sider = [x for x in ("gammel", "ny") if x in v]
+                        if not isinstance(v.get("inn"), dict) or not sider or not all(isinstance(v[x], (int, float)) for x in sider):
+                            feil.append(f"{hvor}: testverdi {j + 1} skal ha inn (objekt) og gammel og/eller ny (tall)")
     except Exception as e:  # noqa: BLE001
         feil.append(f"formler.json: kan ikke leses ({e})")
 

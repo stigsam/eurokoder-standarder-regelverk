@@ -9,8 +9,8 @@
     },
     "endringer": {
       "tittel": "Hovedendringer i 2. generasjon",
-      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026.",
-      "oppdatert": "2026-11-05"
+      "beskrivelse": "De viktigste faglige endringene per eurokode, sammenstilt og kontrollert mot JRC, Standard Norge og fagartikler 05.11.2026. Punktene om forankring og rissvidde er lagt til og kontrollert mot JRC og fagartikler 05.12.2026.",
+      "oppdatert": "2026-12-05"
     },
     "endringsblad": {
       "tittel": "Kommende endringsblad (A1)",
@@ -54,6 +54,10 @@
     {
       "dato": "2026-12-05",
       "endring": "Formelendringer: hver formel er koblet til sin hovedendring under «Hva endres» (lenken «Se formel»), formlene vises som sammenfoldbare kort, og sammenligningen for skjær har fått kontrollverdier. Ingen formler er endret."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Formelendringer, bølge 1 (betong): nye formler for skjær med skjærarmering, gjennomlokking, forankringslengde og rissvidde, med sammenligninger for alle unntatt rissvidde. To nye punkter under «Hva endres»: forankring (e24) og rissvidde (e25)."
     }
   ]
 }

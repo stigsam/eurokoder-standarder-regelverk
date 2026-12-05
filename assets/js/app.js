@@ -425,7 +425,7 @@ const mathFra = (str) => {
   return [...doc.body.querySelectorAll('math')].map((m) => document.importNode(m, true));
 };
 // «C_Rd,c» og «d_dg» skal ha senket skrift. Tolker ikke HTML.
-const SUB = /([A-Za-zγρτσ])_([A-Za-z0-9]+(?:,[A-Za-z0-9]+)?)/g;
+const SUB = /([A-Za-zαβγδεηλμνρστφχ])_([A-Za-z0-9σ]+(?:,[A-Za-z0-9]+)?)/g;
 const medSub = (tekst) => {
   const ut = []; let i = 0, m;
   SUB.lastIndex = 0;
@@ -598,6 +598,7 @@ const kodeValg = () => ek.verdi('.ek-fkode');
 document.querySelectorAll('.ek-fkode').forEach((s) => s.addEventListener('change', () => { dash.draw('formler'); dash.draw('f-antall'); }));
 
 let bygget = null;   // datasettet kortene sist ble bygget fra
+let ankerBehandlet = false;
 dash.draw('formler', (el) => {
   const r = dash.data('formler');
   const en = dash.data('endringer');
@@ -608,12 +609,6 @@ dash.draw('formler', (el) => {
     const apne = new Set([...el.querySelectorAll('details.ek-formel[open]')].map((d) => d.id));
     el.replaceChildren(...r.data.map((f) => byggKort(f, en.status === 'ok' ? en.data : [])));
     apne.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
-    // Lenke rett til en formel (#formel-id) da siden ble lastet: kortet fantes ikke før nå.
-    if (!bygget) {
-      let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ugyldig anker */ }
-      const maal = h && r.data.some((f) => f.id === h) && document.getElementById(h);
-      if (maal) { if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView()); }
-    }
     bygget = r.data; el.dataset.nokkel = nokkel;
     // Filteret viser bare eurokoder som har formler, og skjules når det bare er én.
     const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
@@ -624,6 +619,14 @@ dash.draw('formler', (el) => {
       s.value = koder.includes(v) ? v : '';
       s.closest('.ek-ctrl').hidden = koder.length < 2;
     });
+  }
+  // Lenke rett til en formel (#formel-id) da siden ble lastet: kortet fantes ikke da menyen
+  // behandlet ankeret. Vent til alle datafilene er lastet, så høyden over kortet ikke endres etterpå.
+  if (!ankerBehandlet && Object.keys(dash.datasets).every((id) => dash.data(id).status !== 'loading')) {
+    ankerBehandlet = true;
+    let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* ugyldig anker */ }
+    const maal = h && r.data.some((f) => f.id === h) && document.getElementById(h);
+    if (maal) { if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView()); }
   }
   const kode = kodeValg();
   el.querySelectorAll('details.ek-formel').forEach((d) => { d.hidden = !!kode && d.dataset.eurokode !== kode; });
