@@ -16,23 +16,6 @@ dash.calc('nokkeltall', {
     {maal: 'na', verdi: deler.filter((d) => d.nasjonalt_tillegg === 'Publisert').length}
   ]
 });
-dash.calc('per_eurokode', {
-  title: 'Deler per eurokode og status',
-  description: 'Antall deler i hver eurokode fordelt på status.',
-  inputs: ['deler'],
-  fn: (deler) => {
-    const koder = [...new Set(deler.map((d) => d.eurokode))];
-    return koder.map((k) => {
-      const r = deler.filter((d) => d.eurokode === k);
-      return {
-        eurokode: k,
-        sn: r.filter((d) => d.status === 'SN-EN førstandard').length,
-        cen: r.filter((d) => d.status === 'Publisert av CEN').length,
-        vedtatt: r.filter((d) => d.status === 'Vedtatt i CEN').length
-      };
-    });
-  }
-});
 dash.calc('frister', {
   title: 'Milepæler med norsk dato',
   description: 'Milepælenes datoer skrevet som dd.mm.åååå.',
@@ -48,27 +31,6 @@ dash.calc('endring_oppsummering', {
     {maal: 'nydel', verdi: endringer.filter((e) => e.type === 'Ny del').length}
   ]
 });
-dash.calc('regelverk_tall', {
-  title: 'Nøkkeltall for annet regelverk',
-  description: 'Teller forskrifter og standarder totalt og etter status.',
-  inputs: ['regelverk'],
-  fn: (regelverk) => [
-    {maal: 'totalt', verdi: regelverk.length},
-    {maal: 'ny', verdi: regelverk.filter((r) => r.status === 'Ny utgave').length},
-    {maal: 'endring', verdi: regelverk.filter((r) => ['Høring avsluttet', 'Varslet høring', 'Under revisjon'].includes(r.status)).length},
-    {maal: 'tilbake', verdi: regelverk.filter((r) => r.status === 'Tilbaketrukket').length}
-  ]
-});
-dash.calc('regelverk_matrise', {
-  title: 'Regelverk etter område og status',
-  description: 'Antall forskrifter og standarder for hvert område og hver status.',
-  inputs: ['regelverk'],
-  fn: (regelverk) => {
-    const omr = ['TEK17 og forskrifter', 'NS-standarder', 'Kartverket / SOSI'];
-    const st = ['Ny utgave', 'Høring avsluttet', 'Varslet høring', 'Under revisjon', 'Gjeldende', 'Tilbaketrukket'];
-    return omr.flatMap((o) => st.map((s) => ({omraade: o, status: s, antall: regelverk.filter((r) => r.omraade === o && r.status === s).length})));
-  }
-});
 
 window.ek = {
   fmt: d3.format(','),
@@ -79,6 +41,14 @@ window.ek = {
   naNavn: {'Under utarbeiding': 'SN-EN, nasjonalt tillegg under utarbeiding', 'Publisert': 'Nasjonalt tillegg publisert'},
   omrFarge: (o) => ({'TEK17 og forskrifter': dash.colors[0], 'NS-standarder': dash.colors[1], 'Kartverket / SOSI': dash.colors[2]})[o] || 'var(--cds-chart-muted)',
   verdi: (sel) => { const el = document.querySelector(sel); return el ? el.value : ''; },
+  // Radene som hører til valgt fagområde (fag.js). Felles rader er alltid med.
+  fag: (rows) => (window.ekFag ? rows.filter((d) => ekFag.treff(d)) : rows),
+  tomTekst: (hva) => 'Ingen ' + hva + ' for ' + (window.ekFag ? ekFag.navn() : '') + ' ennå.',
+  tomRad: (tbody, hva) => {
+    const tr = document.createElement('tr'); tr.className = 'ek-tom';
+    const td = document.createElement('td'); td.colSpan = tbody.closest('table').querySelectorAll('thead th').length;
+    td.textContent = ek.tomTekst(hva); tr.append(td); tbody.append(tr);
+  },
   tip: (el, ev, lines) => {
     let tip = el.querySelector('.ek-tip');
     if (!tip) { tip = document.createElement('div'); tip.className = 'ek-tip'; el.append(tip); }
@@ -126,10 +96,16 @@ dash.draw('k-dager', (el) => {
 });
 dash.draw('e-tot', kpi('endring_oppsummering', 'totalt'));
 dash.draw('e-nydel', kpi('endring_oppsummering', 'nydel'));
-dash.draw('r-tot', kpi('regelverk_tall', 'totalt'));
-dash.draw('r-ny', kpi('regelverk_tall', 'ny'));
-dash.draw('r-endring', kpi('regelverk_tall', 'endring'));
-dash.draw('r-tilbake', kpi('regelverk_tall', 'tilbake'));
+// Regelverkstallene følger fagområdet, så de regnes her og ikke i regelverk_tall.
+const rKpi = (test) => (el) => {
+  const r = dash.data('regelverk');
+  el.classList.toggle('dash-skeleton', r.status === 'loading');
+  el.textContent = r.status === 'ok' ? ek.fmt(ek.fag(r.data).filter(test).length) : '—';
+};
+dash.draw('r-tot', rKpi(() => true));
+dash.draw('r-ny', rKpi((d) => d.status === 'Ny utgave'));
+dash.draw('r-endring', rKpi((d) => ['Høring avsluttet', 'Varslet høring', 'Under revisjon'].includes(d.status)));
+dash.draw('r-tilbake', rKpi((d) => d.status === 'Tilbaketrukket'));
 }
 
 /* ---------- Eurokodene: prikkdiagram og milepæler ---------- */
@@ -141,13 +117,17 @@ dash.draw('na-legend', (el) => {
 
 dash.draw('utrulling', (el) => {
   const r = dash.data('deler');
-  const p = dash.data('per_eurokode');
   el.classList.toggle('dash-skeleton', r.status === 'loading');
   el.replaceChildren();
-  if (r.status !== 'ok' || p.status !== 'ok') return;
-  const rader = r.data.filter((d) => d.sn_aar != null);
-  const koder = p.data.map((d) => d.eurokode);
-  const aar = d3.range(d3.min(rader, (d) => d.sn_aar), d3.max(rader, (d) => d.sn_aar) + 1);
+  if (r.status !== 'ok') return;
+  const alleRader = r.data.filter((d) => d.sn_aar != null);
+  const deler = ek.fag(r.data);
+  if (!deler.length) { const p = document.createElement('p'); p.className = 'ek-count'; p.textContent = ek.tomTekst('eurokodedeler'); el.append(p); return; }
+  const rader = deler.filter((d) => d.sn_aar != null);
+  const koder = [...new Set(deler.map((d) => d.eurokode))];
+  const perKode = koder.map((k) => ({eurokode: k, n: deler.filter((d) => d.eurokode === k).length}));
+  // Samme årsakse uansett fagområde, så diagrammene kan sammenlignes.
+  const aar = d3.range(d3.min(alleRader, (d) => d.sn_aar), d3.max(alleRader, (d) => d.sn_aar) + 1);
   const W = Math.max(280, el.clientWidth);
   const rowH = 30, top = 4, bottom = 26, right = 34;
   const H = top + bottom + koder.length * rowH;
@@ -167,9 +147,8 @@ dash.draw('utrulling', (el) => {
     .attr('x', (a) => x(a) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((a) => a);
   svg.append('g').selectAll('text').data(koder).join('text')
     .attr('x', left - 12).attr('y', (k) => y(k) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('font-size', 12).attr('fill', 'var(--color-fg)').text((k) => k);
-  const tot = (d) => d.sn + d.cen + d.vedtatt;
-  svg.append('g').selectAll('text').data(p.data).join('text')
-    .attr('x', W - right + 10).attr('y', (d) => y(d.eurokode) + y.bandwidth() / 2).attr('dy', '0.35em').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => ek.fmt(tot(d)));
+  svg.append('g').selectAll('text').data(perKode).join('text')
+    .attr('x', W - right + 10).attr('y', (d) => y(d.eurokode) + y.bandwidth() / 2).attr('dy', '0.35em').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => ek.fmt(d.n));
   const grupper = d3.flatRollup(rader, (v) => v, (d) => d.eurokode, (d) => d.sn_aar);
   const rad = Math.min(5, y.bandwidth() / 2 - 1);
   const g = svg.append('g');
@@ -214,13 +193,13 @@ dash.draw('tidslinje', (el) => {
 
 /* ---------- Hva endres, endringsblad og nye eurokoder ---------- */
 {
-document.querySelectorAll('.ek-etype, .ek-ekode').forEach((s) => s.addEventListener('change', () => { dash.draw('endringstabell'); dash.draw('e-antall'); }));
+document.querySelectorAll('.ek-etype').forEach((s) => s.addEventListener('change', () => { dash.draw('endringstabell'); dash.draw('e-antall'); }));
 
 const ekEndringer = () => {
   const r = dash.data('endringer');
   if (r.status !== 'ok') return null;
-  const type = ek.verdi('.ek-etype'), kode = ek.verdi('.ek-ekode');
-  return r.data.filter((e) => (!type || e.type === type) && (!kode || e.eurokode === kode));
+  const type = ek.verdi('.ek-etype');
+  return ek.fag(r.data).filter((e) => !type || e.type === type);
 };
 dash.draw('e-antall', (el) => {
   const rows = ekEndringer();
@@ -230,6 +209,7 @@ dash.draw('endringstabell', (el) => {
   const rows = ekEndringer();
   el.replaceChildren();
   if (!rows) return;
+  if (!rows.length) { ek.tomRad(el, 'endringspunkter'); return; }
   const farge = ek.typeFarge();
   const fr = dash.data('formler');
   const formler = fr.status === 'ok' ? fr.data : [];
@@ -254,7 +234,9 @@ dash.draw('blad', (el) => {
   el.replaceChildren();
   if (r.status !== 'ok') return;
   const farge = {'Vedtatt': dash.colors[0], 'Høring': dash.colors[1], 'Under utarbeiding': 'var(--cds-chart-muted)'};
-  r.data.forEach((d) => {
+  const rows = ek.fag(r.data);
+  if (!rows.length) ek.tomRad(el, 'endringsblad');
+  rows.forEach((d) => {
     const tr = document.createElement('tr');
     ek.rad(tr, d.endringsblad);
     ek.pill(ek.rad(tr, ''), d.status, farge[d.status]);
@@ -267,7 +249,9 @@ dash.draw('nye', (el) => {
   const r = dash.data('nye_eurokoder');
   el.replaceChildren();
   if (r.status !== 'ok') return;
-  r.data.forEach((d) => {
+  const rows = ek.fag(r.data);
+  if (!rows.length) ek.tomRad(el, 'nye eurokoder');
+  rows.forEach((d) => {
     const tr = document.createElement('tr');
     ek.rad(tr, d.dokument); ek.rad(tr, d.tittel); ek.rad(tr, d.status);
     ek.rad(tr, d.grunnlag, d.grunnlag === 'Bekreftet i kilde' ? 'ek-hide' : 'ek-hide ek-warn');
@@ -287,12 +271,16 @@ dash.draw('r-legend', (el) => {
 });
 
 dash.draw('r-matrise', (el) => {
-  const r = dash.data('regelverk_matrise');
-  el.classList.toggle('dash-skeleton', r.status === 'loading');
+  const kilde = dash.data('regelverk');
+  el.classList.toggle('dash-skeleton', kilde.status === 'loading');
   el.replaceChildren();
-  if (r.status !== 'ok') return;
+  if (kilde.status !== 'ok') return;
   const farge = ek.statusFarge();
-  const omr = [...new Set(r.data.map((d) => d.omraade))];
+  // Telles her og ikke i regelverk_matrise, fordi tallene følger fagområdet.
+  const regel = ek.fag(kilde.data);
+  if (!regel.length) { const p = document.createElement('p'); p.className = 'ek-count'; p.textContent = ek.tomTekst('forskrifter eller standarder'); el.append(p); return; }
+  const omr = ['TEK17 og forskrifter', 'NS-standarder', 'Kartverket / SOSI'].filter((o) => regel.some((d) => d.omraade === o));
+  const r = {data: omr.flatMap((o) => Object.keys(farge).map((s) => ({omraade: o, status: s, antall: regel.filter((d) => d.omraade === o && d.status === s).length})))};
   const valgtO = ek.verdi('.ek-romr'), valgtS = ek.verdi('.ek-rstatus');
   const W = Math.max(280, el.clientWidth);
   const rowH = 34, H = omr.length * rowH;
@@ -338,7 +326,7 @@ dash.draw('r-tidslinje', (el) => {
   if (r.status !== 'ok') return;
   const now = new Date();
   const fra = new Date(now.getTime() - 365 * 864e5);
-  const rows = r.data.filter((d) => d.dato && new Date(d.dato) >= fra).sort((a, b) => a.dato.localeCompare(b.dato));
+  const rows = ek.fag(r.data).filter((d) => d.dato && new Date(d.dato) >= fra).sort((a, b) => a.dato.localeCompare(b.dato));
   const nextIdx = rows.findIndex((d) => new Date(d.dato) > now);
   rows.forEach((d, i) => {
     if (i === nextIdx) el.append(ek.naaRad(now));
@@ -359,7 +347,7 @@ const ekRegelverk = () => {
   const r = dash.data('regelverk');
   if (r.status !== 'ok') return null;
   const omr = ek.verdi('.ek-romr'), st = ek.verdi('.ek-rstatus'), q = ek.verdi('.ek-rsok').trim().toLowerCase();
-  return r.data.filter((d) => (!omr || d.omraade === omr) && (!st || d.status === st) && (!q || (d.dokument + ' ' + d.tittel + ' ' + d.neste).toLowerCase().includes(q)));
+  return ek.fag(r.data).filter((d) => (!omr || d.omraade === omr) && (!st || d.status === st) && (!q || (d.dokument + ' ' + d.tittel + ' ' + d.neste).toLowerCase().includes(q)));
 };
 dash.draw('r-antall', (el) => {
   const rows = ekRegelverk();
@@ -387,27 +375,26 @@ dash.draw('r-tabell', (el) => {
 
 /* ---------- Alle deler ---------- */
 {
-document.querySelectorAll('.ek-filter').forEach((s) => s.addEventListener('change', () => dash.draw('tabell')));
 document.querySelectorAll('.ek-search').forEach((s) => s.addEventListener('input', () => dash.draw('tabell')));
 
 dash.draw('tabell', (el) => {
   const r = dash.data('deler');
   el.replaceChildren();
   if (r.status !== 'ok') return;
-  const kode = ek.verdi('.ek-filter'), q = ek.verdi('.ek-search').trim().toLowerCase();
+  const q = ek.verdi('.ek-search').trim().toLowerCase();
   const farge = {'SN-EN førstandard': dash.colors[0], 'Publisert av CEN': dash.colors[1], 'Vedtatt i CEN': 'var(--cds-chart-muted)'};
-  r.data
-    .filter((d) => (!kode || d.eurokode === kode) && (!q || (d.del + ' ' + d.tittel).toLowerCase().includes(q)))
-    .forEach((d) => {
-      const tr = document.createElement('tr');
-      ek.rad(tr, d.del); ek.rad(tr, d.tittel);
-      ek.pill(ek.rad(tr, ''), d.status, farge[d.status]);
-      ek.rad(tr, d.cen_aar == null ? '–' : String(d.cen_aar), 'ek-hide');
-      ek.rad(tr, d.sn_aar == null ? '–' : String(d.sn_aar), 'ek-hide');
-      ek.rad(tr, d.nasjonalt_tillegg, 'ek-hide');
-      ek.rad(tr, d.kilde, d.kilde === 'Standard Norge' ? 'ek-hide' : 'ek-hide ek-warn');
-      el.append(tr);
-    });
+  const rows = ek.fag(r.data).filter((d) => !q || (d.del + ' ' + d.tittel).toLowerCase().includes(q));
+  if (!rows.length && !q) ek.tomRad(el, 'eurokodedeler');
+  rows.forEach((d) => {
+    const tr = document.createElement('tr');
+    ek.rad(tr, d.del); ek.rad(tr, d.tittel);
+    ek.pill(ek.rad(tr, ''), d.status, farge[d.status]);
+    ek.rad(tr, d.cen_aar == null ? '–' : String(d.cen_aar), 'ek-hide');
+    ek.rad(tr, d.sn_aar == null ? '–' : String(d.sn_aar), 'ek-hide');
+    ek.rad(tr, d.nasjonalt_tillegg, 'ek-hide');
+    ek.rad(tr, d.kilde, d.kilde === 'Standard Norge' ? 'ek-hide' : 'ek-hide ek-warn');
+    el.append(tr);
+  });
 });
 }
 
@@ -571,8 +558,9 @@ const byggKort = (f, endringer) => {
     const a = nyttElement('a', '', e.tema + ' (' + e.del + ')');
     a.href = '#endring-' + e.id;
     a.addEventListener('click', () => {
-      // Raden kan være skjult av filtrene i «Hva endres».
-      document.querySelectorAll('.ek-etype, .ek-ekode').forEach((s) => { s.value = ''; });
+      // Raden kan være skjult av typefilteret i «Hva endres» eller av fagområdet.
+      document.querySelectorAll('.ek-etype').forEach((s) => { s.value = ''; });
+      visTil(e);
       dash.draw('endringstabell'); dash.draw('e-antall');
     });
     p.append('Hører til hovedendringen ', a, ' under «Hva endres».');
@@ -598,36 +586,34 @@ const byggKort = (f, endringer) => {
   return art;
 };
 
-/* Velger for eurokode: én knapp per eurokode som har formler, med antall. Valget huskes.
- * I «Alle» grupperes kortene under en overskrift per eurokode. */
-const KODE_NOKKEL = 'ek-fkode-v1';
-let kode = '';
-try { kode = localStorage.getItem(KODE_NOKKEL) || ''; } catch (e) { /* lagring ikke tilgjengelig */ }
-// Samme navn som i de andre eurokode-filtrene på siden (tas fra «Alle deler»): «EN 1992 Betong».
-const kodeNavn = () => Object.fromEntries([...document.querySelectorAll('.ek-filter option[value]')].filter((o) => o.value).map((o) => [o.value, o.textContent]));
-const visKode = () => {
+/* Formlene følger fagområdevelgeren (fag.js) og grupperes under en overskrift per eurokode.
+ * Kort utenfor fagområdet får hidden="until-found", så søk i nettleseren (Ctrl+F) finner dem likevel. */
+const vises = (f) => !window.ekFag || ekFag.treff(f);
+// Bytt til fagområdet raden hører til, hvis den er skjult av valget.
+const visTil = (rad) => { if (window.ekFag && !ekFag.treff(rad)) ekFag.sett(ekFag.fagFor(rad)[0] || ''); };
+const visKort = () => {
   const el = document.querySelector('[data-draw="formler"]');
-  if (!el) return;
-  el.querySelectorAll('details.ek-formel').forEach((d) => {
-    if (!kode || d.dataset.eurokode === kode) d.removeAttribute('hidden');
-    else d.setAttribute('hidden', 'until-found');      // Ctrl+F finner likevel skjulte formler
+  const r = dash.data('formler');
+  if (!el || r.status !== 'ok') return;
+  r.data.forEach((f) => {
+    const d = document.getElementById(f.id);
+    if (!d) return;
+    if (vises(f)) d.removeAttribute('hidden');
+    else d.setAttribute('hidden', 'until-found');
   });
-  el.querySelectorAll('.ek-fgruppe').forEach((h) => { h.hidden = !!kode; });
-  document.querySelectorAll('.ek-fvelger button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kode === kode)));
+  el.querySelectorAll('.ek-fgruppe').forEach((h) => {
+    h.hidden = ![...el.querySelectorAll('details.ek-formel')].some((d) => d.dataset.eurokode === h.dataset.eurokode && !d.hidden);
+  });
 };
-const velgKode = (k) => {
-  kode = k;
-  try { if (k) localStorage.setItem(KODE_NOKKEL, k); else localStorage.removeItem(KODE_NOKKEL); } catch (e) { /* ignorer */ }
-  visKode(); dash.draw('f-antall');
-};
-// En lenke til en formel som er skjult av velgeren (for eksempel «Se formel»), viser eurokoden først.
+// En lenke til et formelkort som er skjult av fagområdet, bytter fagområde først.
 // Kjøres før menyen (nav.js) åpner kortet og blar til det.
 document.addEventListener('click', (ev) => {
   const a = ev.target.closest && ev.target.closest('a[href^="#"]');
   if (!a) return;
   let id = ''; try { id = decodeURIComponent(a.getAttribute('href').slice(1)); } catch (e) { return; }
-  const d = id && document.getElementById(id);
-  if (d && d.matches('details.ek-formel') && kode && d.dataset.eurokode !== kode) velgKode(d.dataset.eurokode);
+  const r = dash.data('formler');
+  const f = id && r.status === 'ok' && r.data.find((x) => x.id === id);
+  if (f) visTil(f);
 }, true);
 
 let bygget = null;   // datasettet kortene sist ble bygget fra
@@ -640,36 +626,21 @@ dash.draw('formler', (el) => {
   const nokkel = r.data.length + '|' + (en.status === 'ok' ? en.data.length : 0);
   if (bygget !== r.data || el.dataset.nokkel !== nokkel) {
     const apne = new Set([...el.querySelectorAll('details.ek-formel[open]')].map((d) => d.id));
-    const navn = kodeNavn();
     const koder = [...new Set(r.data.map((f) => f.eurokode))].sort();
     // Kortene sorteres etter eurokode (stabilt, så rekkefølgen i datafilen gjelder innenfor hver eurokode).
     const barn = [];
     koder.forEach((k) => {
-      const h = nyttElement('h3', 'ek-fgruppe', navn[k] || k);
+      const h = nyttElement('h3', 'ek-fgruppe', window.ekFag ? ekFag.ekNavn(k) : k);
       h.dataset.eurokode = k;
       barn.push(h, ...r.data.filter((f) => f.eurokode === k).map((f) => {
         const d = byggKort(f, en.status === 'ok' ? en.data : []);
-        d.addEventListener('beforematch', () => velgKode(''));
+        d.addEventListener('beforematch', () => visTil(f));
         return d;
       }));
     });
     el.replaceChildren(...barn);
     apne.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
     bygget = r.data; el.dataset.nokkel = nokkel;
-    if (kode && !koder.includes(kode)) kode = '';
-    document.querySelectorAll('.ek-fvelger').forEach((v) => {
-      const knapp = (k, tekst, n, tittel) => {
-        const b = nyttElement('button', 'ek-fknapp');
-        b.type = 'button'; b.dataset.kode = k;
-        if (tittel) b.title = tittel;
-        b.append(tekst, nyttElement('span', 'ek-fant', String(n)));
-        b.addEventListener('click', () => velgKode(k));
-        return b;
-      };
-      v.replaceChildren(knapp('', 'Alle', r.data.length),
-        ...koder.map((k) => knapp(k, (navn[k] || k).replace(/^EN \d+\s*/, '') || k, r.data.filter((f) => f.eurokode === k).length, k)));
-      v.hidden = koder.length < 2;
-    });
   }
   // Lenke rett til en formel (#formel-id) da siden ble lastet: kortet fantes ikke da menyen
   // behandlet ankeret. Vent til alle datafilene er lastet, så høyden over kortet ikke endres etterpå.
@@ -679,19 +650,20 @@ dash.draw('formler', (el) => {
     const f = h && r.data.find((x) => x.id === h);
     const maal = f && document.getElementById(h);
     if (maal) {
-      if (kode && f.eurokode !== kode) kode = f.eurokode;
-      visKode();
+      visTil(f);
+      visKort();
       if (window.ekApne) ekApne(h); maal.open = true; requestAnimationFrame(() => maal.scrollIntoView());
     }
   }
-  visKode();
+  visKort();
   r.data.forEach(tegnSammenligning);
 });
 dash.draw('f-antall', (el) => {
   const r = dash.data('formler');
   if (r.status !== 'ok') { el.textContent = ''; return; }
-  const vist = r.data.filter((f) => !kode || f.eurokode === kode);
+  const vist = r.data.filter(vises);
   const n = vist.length, ok = vist.filter((f) => f.kontrollert_mot_standard).length;
+  if (!n) { el.textContent = ek.tomTekst('formler'); return; }
   el.textContent = (n === r.data.length ? ek.fmt(n) + (n === 1 ? ' formel' : ' formler') : 'Viser ' + ek.fmt(n) + ' av ' + ek.fmt(r.data.length) + ' formler') +
     ', hvorav ' + ek.fmt(ok) + ' kontrollert mot standarden. Klikk på en formel for å åpne den.';
 });

@@ -66,6 +66,10 @@
     {
       "dato": "2026-12-05",
       "endring": "Formelendringer, bølge 3 (laster, stål og tre): nye formler for vindkasthastighetstrykk (EN 1991-1-4), knekking av høyfast stål og vipping (EN 1993-1-1), trykk vinkelrett på fibrene og svingninger i tregolv (EN 1995-1-1), alle unntatt svingninger med sammenligning og kontrollverdier. Nytt punkt under «Hva endres»: vipping (e27). Formlene kan nå velges per eurokode med knapper, og de er gruppert etter eurokode."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Fagområder: menyen har fått en fagområdevelger (konstruksjonsteknikk, bygningsfysikk, teknisk samfunnsplanlegging og digitalisering, med underområder) som filtrerer hele siden. Valget står i adressen (?fag=…) og huskes. Eurokodefiltrene i «Hva endres», «Formelendringer» og «Alle deler» er erstattet av velgeren. Radene i regelverk.json og nye_eurokoder.json har fått feltet fag. Ny overskrift: Standarder og regelverk for bygg og anlegg."
     }
   ]
 }

@@ -100,6 +100,8 @@
   }, { passive: false });
 
   nav.append(liste, alleKnapp);
+  // Fagområdevelgeren (fag.js) er en egen rad i menyen.
+  if (window.ekFag) ekFag.byggVelger(nav);
   const head = root.querySelector('.ek-head');
   if (head) head.after(nav); else root.prepend(nav);
 

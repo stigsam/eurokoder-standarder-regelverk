@@ -23,6 +23,7 @@ assets/
   js/dash.js               Laster data/*.json og tegner seksjonene (dash.data/calc/draw)
   js/app.js                Beregninger, diagrammer, tabeller og filtre
   js/nav.js                Innholdsliste og sammenfoldbare kort
+  js/fag.js                Fagområdevelgeren
   js/formler-beregning.js  Formlene bak sammenligningsdiagrammene
   js/vendor/d3.min.js      d3 v7.9.2 (lokal kopi, ISC-lisens i d3-LICENSE.txt)
   favicon.svg
@@ -53,6 +54,31 @@ Menyen øverst lages av `assets/js/nav.js` ut fra selve siden, så den trenger i
 
 Et nytt kort trenger altså bare `id` og `data-nav`.
 
+## Fagområder
+
+Velgeren under menyen filtrerer hele siden på fagområde. Inndelingen står i `OMRAADER` øverst i `assets/js/fag.js`:
+
+| Hovedområde | Underområder (verdi i `fag`) |
+|---|---|
+| Konstruksjonsteknikk (`konstruksjon`) | `grunnlag` (EN 1990/1991), `betong` (1992), `stal` (1993/1994/1999), `tre` (1995), `mur` (1996), `geoteknikk` (1997), `jordskjelv` (1998) |
+| Bygningsfysikk (`bygfys`) | `energi`, `fukt`, `lyd`, `brann` |
+| Teknisk samfunnsplanlegging (`samfunn`) | `plan`, `veg`, `va` |
+| Digitalisering (`digital`) | `bim`, `ki`, `geomatikk` |
+
+Hvilke fagområder en rad hører til:
+
+- Rader med `eurokode` får fagområdet fra eurokoden (for eksempel `EN 1995` → `konstruksjon/tre`). `Alle` gir alle underområdene i konstruksjon. I endringsbladene leses eurokoden fra `del`.
+- Branntekniske deler (`EN 199x-1-2`) hører i tillegg til `bygfys/brann`.
+- Feltet `fag` legger til flere, for eksempel `"fag": ["konstruksjon/betong"]` eller `"fag": ["digital/geomatikk", "samfunn/va"]`. Feltet kan brukes i alle datafilene og er påkrevd i praksis for rader uten eurokode (`regelverk.json`, `nye_eurokoder.json`).
+- `"fag": []` betyr felles for alle, og raden vises uansett valg (for eksempel kontraktsstandardene).
+- En rad merket bare med hovedområdet (`"bygfys"`) vises når hovedområdet er valgt, men ikke under hvert underområde.
+
+Kortene Milepæler og Overgang er felles og filtreres ikke. De får merket «Felles for alle fagområder» når et fagområde er valgt (`<span class="ek-felles">`).
+
+Valget står i adressen (`?fag=konstruksjon/tre`), så lenken kan deles, og huskes i nettleseren. Underområder uten innhold vises grået ut med «kommer» og kan ikke velges. De blir valgbare av seg selv når den første raden med det fagområdet legges inn. Lenker til en formel eller en rad i «Hva endres» som er skjult av valget, bytter fagområde først, og Ctrl+F finner også skjulte formler.
+
+Nytt fagområde: legg det inn i `OMRAADER` i `fag.js` og i `FAG` i `verktoy/sjekk_data.py`.
+
 ## Oppdatere data
 
 All oppdatering av innholdet skjer i `data/`:
@@ -74,7 +100,7 @@ Statusverdiene må være nøyaktig de samme som filtrene og fargene på siden br
 | Felt | Innhold |
 |---|---|
 | `id` | Unik id, brukes også som anker (`#id`) |
-| `eurokode`, `tema` | Overskrift, gruppe og knapp i eurokodevelgeren. `eurokode` må skrives som i «Alle deler» (for eksempel `EN 1995`), så knappen får riktig navn |
+| `eurokode`, `tema` | Overskrift og gruppe. `eurokode` skrives som `EN 1995` og bestemmer fagområdet (se Fagområder); `fag` kan legge til flere |
 | `endring_id` | Id-en til hovedendringen i `endringer.json` (for eksempel `"e08"`), eller `null`. Gir lenken «Se formel» i tabellen «Hva endres» og en lenke tilbake fra kortet. |
 | `gammel`, `ny` | `ref`, `mathml` og `merknad` for 1. og 2. generasjon |
 | `hva_er_nytt`, `konsekvens` | Tekst. Første setning i `hva_er_nytt` vises når kortet er lukket. |
@@ -91,7 +117,7 @@ En sammenligning er en oppføring i `assets/js/formler-beregning.js` med nedtrek
 
 `testverdier` er utregnede verdier for noen kombinasjoner av inndata. Kjør testen etter hver endring i en formel: start webtjeneren og åpne <http://localhost:8000/verktoy/test_formler.html>. Siden viser «Alle … testverdier stemmer» eller hvilke verdier som avviker. Testverdiene viser at koden regner som formlene, ikke at formlene er riktig gjengitt fra standarden. Bruk helst et regneeksempel fra en åpen kilde, og skriv i `kilde` hvor verdiene kommer fra.
 
-`verktoy/sjekk_data.py` kontrollerer at `endring_id` finnes, at `sammenligning` finnes i `formler-beregning.js` og at `testverdier` har riktig form.
+`verktoy/sjekk_data.py` kontrollerer at `fag` har kjente verdier, at `endring_id` finnes, at `sammenligning` finnes i `formler-beregning.js` og at `testverdier` har riktig form.
 
 ### Ny formel, steg for steg
 

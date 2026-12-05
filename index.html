@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eurokoder, standarder og regelverk</title>
-  <meta name="description" content="Oversikt over 2. generasjon eurokoder, endringsblad, milepæler, TEK17, sentrale NS-standarder og Kartverkets standarder.">
-  <meta property="og:title" content="Eurokoder, standarder og regelverk">
-  <meta property="og:description" content="Status for 2. generasjon eurokoder, norsk innføring og annet regelverk for byggingeniører.">
+  <title>Standarder og regelverk for bygg og anlegg</title>
+  <meta name="description" content="Oversikt over 2. generasjon eurokoder, formelendringer, TEK17, sentrale NS-standarder og Kartverkets standarder, sortert etter fagområde.">
+  <meta property="og:title" content="Standarder og regelverk for bygg og anlegg">
+  <meta property="og:description" content="Status for 2. generasjon eurokoder, norsk innføring og annet regelverk for bygg og anlegg.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -15,7 +15,7 @@
 <main id="dash-root">
 <div class="ek">
   <header class="ek-head">
-    <h1>Eurokoder, standarder og regelverk</h1>
+    <h1>Standarder og regelverk for bygg og anlegg</h1>
     <p><b data-draw="k-sn" data-source="nokkeltall" data-field="verdi" data-where="maal=sn">—</b> av <b data-draw="k-tot" data-source="nokkeltall" data-field="verdi" data-where="maal=totalt">—</b> deler i oversikten er allerede utgitt som norsk førstandard (SN-EN). De nasjonale tilleggene kommer først når hele 2. generasjon publiseres samlet som NS-EN tidlig i 2028, rett før 1. generasjon trekkes tilbake.</p>
     <p class="ek-checked" data-draw="sist-kontrollert" aria-live="polite"></p>
   </header>
@@ -55,12 +55,12 @@
       <h2>Når delene kom som SN-EN</h2>
       <p class="ek-note">Hver prikk er én del, plassert etter året i SN-EN-betegnelsen og farget etter om det nasjonale tillegget er publisert. Tallet til høyre er antall deler i eurokoden. Pek på en prikk for å se delene.</p>
       <div class="ek-legend" data-draw="na-legend"></div>
-      <div class="ek-chart" data-draw="utrulling" data-source="deler per_eurokode" style="min-height: 0"></div>
+      <div class="ek-chart" data-draw="utrulling" data-source="deler" style="min-height: 0"></div>
     </section>
 
     <section class="ek-card" id="milepaeler" data-nav="Milepæler">
       <h2>Milepæler</h2>
-      <p class="ek-note">Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
+      <p class="ek-note"><span class="ek-felles">Felles for alle fagområder</span> Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="tidslinje" data-source="milepaeler"></ul>
     </section>
   </div>
@@ -77,18 +77,6 @@
         <option value="Omstrukturering">Omstrukturering</option>
         <option value="Revisjon">Revisjon</option>
         <option value="Forenkling">Forenkling</option>
-      </select>
-      <select class="dash-select ek-ekode" aria-label="Eurokode for endringer">
-        <option value="">Alle eurokoder</option>
-        <option value="Alle">Gjelder alle</option>
-        <option value="EN 1990">EN 1990 Grunnlag</option>
-        <option value="EN 1991">EN 1991 Laster</option>
-        <option value="EN 1992">EN 1992 Betong</option>
-        <option value="EN 1993">EN 1993 Stål</option>
-        <option value="EN 1995">EN 1995 Tre</option>
-        <option value="EN 1997">EN 1997 Geoteknikk</option>
-        <option value="EN 1998">EN 1998 Jordskjelv</option>
-        <option value="EN 1999">EN 1999 Aluminium</option>
       </select>
     </div>
     <p class="ek-count" data-draw="e-antall"></p>
@@ -108,12 +96,11 @@
 
   <section class="ek-card" id="formelendringer" data-nav="Formler">
     <h2>Formelendringer</h2>
-    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Der det er nyttig, kan du sammenligne formlene i et diagram. Fra tabellen «Hva endres» kommer du hit med lenken «Se formel». Velg eurokode med knappene for å se bare formlene for ett materiale eller én standard. Utvalget dekker foreløpig de viktigste endringene i grunnlag, laster, betong, stål, tre, geoteknikk og jordskjelv.</p>
+    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Der det er nyttig, kan du sammenligne formlene i et diagram. Fra tabellen «Hva endres» kommer du hit med lenken «Se formel». Velg fagområde i menyen øverst for å se bare formlene for ett materiale eller én standard. Utvalget dekker foreløpig de viktigste endringene i grunnlag, laster, betong, stål, tre, geoteknikk og jordskjelv.</p>
     <div class="ek-advarsel" role="note">
       <b>Kontroller formlene mot standarden før bruk.</b>
       Formlene er gjengitt fra åpne kilder for orientering og undervisning, og de kan inneholde feil. De må alltid kontrolleres mot gjeldende utgave av standarden, og mot det nasjonale tillegget når det kommer, før de brukes i prosjektering eller beregninger. Verdier som γ<sub>V</sub> og C<sub>Rd,c</sub> er CENs anbefalte verdier, og Norge kan fastsette andre.
     </div>
-    <div class="ek-ctrl ek-fvelger" role="group" aria-label="Vis formler for eurokode" hidden></div>
     <p class="ek-count" data-draw="f-antall"></p>
     <div class="ek-formler" data-draw="formler"></div>
   </section>
@@ -154,7 +141,7 @@
 
   <section class="ek-card" id="norsk-regelverk" data-nav="Overgang">
     <h2>Norsk regelverk og overgang</h2>
-    <p class="ek-note">Hva som gjelder i prosjekteringen før og etter overgangen.</p>
+    <p class="ek-note"><span class="ek-felles">Felles for alle fagområder</span> Hva som gjelder i prosjekteringen før og etter overgangen.</p>
     <ul class="ek-list">
       <li><b>TEK17 § 10-2:</b> Ifølge veiledningen er kravene til konstruksjonssikkerhet oppfylt når prosjekteringen følger eurokodene som Norsk Standard (NS-EN) med nasjonale tillegg. Andre metoder må dokumentere at de gir samme sikkerhet.</li>
       <li><b>Det som gjelder nå:</b> 1. generasjon NS-EN med nasjonale tillegg. SN-EN-førstandardene er til orientering og erstatter dem ikke.</li>
@@ -173,27 +160,27 @@
       <div class="ek-mini">
         <div class="ek-tile">
           <div class="lbl">Fulgt i alt</div>
-          <span class="num" data-draw="r-tot" data-source="regelverk_tall" data-field="verdi" data-where="maal=totalt">—</span>
+          <span class="num" data-draw="r-tot" data-source="regelverk">—</span>
           <div class="sub">Forskrifter og standarder</div>
         </div>
         <div class="ek-tile">
           <div class="lbl">Ny utgave</div>
-          <span class="num" data-draw="r-ny" data-source="regelverk_tall" data-field="verdi" data-where="maal=ny">—</span>
+          <span class="num" data-draw="r-ny" data-source="regelverk">—</span>
           <div class="sub">Utgitt eller vedtatt i 2026</div>
         </div>
         <div class="ek-tile">
           <div class="lbl">Endring på vei</div>
-          <span class="num" data-draw="r-endring" data-source="regelverk_tall" data-field="verdi" data-where="maal=endring">—</span>
+          <span class="num" data-draw="r-endring" data-source="regelverk">—</span>
           <div class="sub">På høring, varslet eller under revisjon</div>
         </div>
         <div class="ek-tile">
           <div class="lbl">Tilbaketrukket</div>
-          <span class="num" data-draw="r-tilbake" data-source="regelverk_tall" data-field="verdi" data-where="maal=tilbake">—</span>
+          <span class="num" data-draw="r-tilbake" data-source="regelverk">—</span>
           <div class="sub">Står fortsatt i oversikten</div>
         </div>
       </div>
       <div class="ek-legend" data-draw="r-legend"></div>
-      <div class="ek-chart" data-draw="r-matrise" data-source="regelverk_matrise" style="min-height: 0"></div>
+      <div class="ek-chart" data-draw="r-matrise" data-source="regelverk" style="min-height: 0"></div>
     </section>
 
     <section class="ek-card" id="regelverk-tidslinje" data-nav="Tidslinje">
@@ -248,19 +235,6 @@
     <h2>Alle deler</h2>
     <p class="ek-note">Alle deler er kontrollert mot Standard Norges katalog (online.standard.no) 05.11.2026. CEN-år er satt lik året i SN-EN-betegnelsen.</p>
     <div class="ek-ctrl">
-      <select class="dash-select ek-filter" aria-label="Eurokode">
-        <option value="">Alle eurokoder</option>
-        <option value="EN 1990">EN 1990 Grunnlag</option>
-        <option value="EN 1991">EN 1991 Laster</option>
-        <option value="EN 1992">EN 1992 Betong</option>
-        <option value="EN 1993">EN 1993 Stål</option>
-        <option value="EN 1994">EN 1994 Samvirke</option>
-        <option value="EN 1995">EN 1995 Tre</option>
-        <option value="EN 1996">EN 1996 Mur</option>
-        <option value="EN 1997">EN 1997 Geoteknikk</option>
-        <option value="EN 1998">EN 1998 Jordskjelv</option>
-        <option value="EN 1999">EN 1999 Aluminium</option>
-      </select>
       <input class="ek-search" type="search" placeholder="Søk i del eller tittel" aria-label="Søk">
     </div>
     <div class="ek-tbox">
@@ -293,6 +267,7 @@
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/dash.js"></script>
 <script src="assets/js/formler-beregning.js"></script>
+<script src="assets/js/fag.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/nav.js"></script>
 </body>

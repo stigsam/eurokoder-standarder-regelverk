@@ -16,6 +16,24 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 DATO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
+# Fagområdene, samme som OMRAADER i assets/js/fag.js. Feltet fag (valgfritt i alle
+# datafilene) er en liste med slike verdier; tom liste betyr felles for alle.
+FAG = {
+    "konstruksjon": ["grunnlag", "betong", "stal", "tre", "mur", "geoteknikk", "jordskjelv"],
+    "bygfys": ["energi", "fukt", "lyd", "brann"],
+    "samfunn": ["plan", "veg", "va"],
+    "digital": ["bim", "ki", "geomatikk"],
+}
+GYLDIGE_FAG = set(FAG) | {f"{h}/{u}" for h, under in FAG.items() for u in under}
+
+
+def sjekk_fag(r: dict, hvor: str, feil: list) -> None:
+    if "fag" not in r:
+        return
+    fag = r["fag"]
+    if not isinstance(fag, list) or any(f not in GYLDIGE_FAG for f in fag):
+        feil.append(f"{hvor}: fag = {fag!r} skal være en liste med kjente fagområder, for eksempel ['bygfys/energi']")
+
 SKJEMA = {
     "deler": {
         "felt": ["del", "eurokode", "tittel", "cen_aar", "sn_aar", "status", "nasjonalt_tillegg", "kilde"],
@@ -95,6 +113,7 @@ def main() -> int:
             for felt in s.get("paakrevd_dato", []):
                 if not r.get(felt):
                     feil.append(f"{hvor}: {felt} må ha en dato")
+            sjekk_fag(r, hvor, feil)
             nokkel = r.get(s["unik"])
             if nokkel in sett:
                 feil.append(f"{hvor}: {s['unik']} = {nokkel!r} finnes flere ganger")
@@ -102,6 +121,13 @@ def main() -> int:
         for m in s.get("maa_ha_id", []):
             if m not in sett:
                 feil.append(f"{fil.name}: mangler rad med id {m!r} (brukes av nøkkeltallet)")
+
+    # Fagområdene her må stemme med fag.js.
+    fag_js = (DATA.parent / "assets" / "js" / "fag.js").read_text(encoding="utf-8")
+    for h, under in FAG.items():
+        for i in [h, *under]:
+            if f"id: '{i}'" not in fag_js:
+                feil.append(f"sjekk_data.py: fagområdet {i!r} finnes ikke i assets/js/fag.js")
 
     try:
         endring_ider = {e.get("id") for e in json.loads((DATA / "endringer.json").read_text(encoding="utf-8"))}
@@ -117,6 +143,7 @@ def main() -> int:
             for felt in ("id", "eurokode", "tema", "gammel", "ny", "hva_er_nytt", "konsekvens", "kilder", "kontrollert_mot_standard"):
                 if felt not in f:
                     feil.append(f"{hvor}: mangler felt {felt!r}")
+            sjekk_fag(f, hvor, feil)
             for side in ("gammel", "ny"):
                 x = f.get(side) or {}
                 if not x.get("ref") or "<math" not in x.get("mathml", ""):
