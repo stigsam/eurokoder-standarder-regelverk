@@ -315,6 +315,7 @@ dash.draw('r-matrise', (el) => {
           document.querySelectorAll('.ek-romr').forEach((s) => { s.value = valgt ? '' : o; });
           document.querySelectorAll('.ek-rstatus').forEach((s) => { s.value = valgt ? '' : d.status; });
           dash.draw('r-tabell'); dash.draw('r-antall'); dash.draw('r-matrise');
+          if (!valgt && window.ekApne) ekApne('regelverk-oversikt');   // tabellen kan være sammenfoldet
         });
       acc += d.antall;
     });

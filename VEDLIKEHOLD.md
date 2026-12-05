@@ -22,6 +22,7 @@ assets/
   css/style.css            Designtokens, grunnoppsett og sidens stiler
   js/dash.js               Laster data/*.json og tegner seksjonene (dash.data/calc/draw)
   js/app.js                Beregninger, diagrammer, tabeller og filtre
+  js/nav.js                Innholdsliste og sammenfoldbare kort
   js/vendor/d3.min.js      d3 v7.9.2 (lokal kopi, ISC-lisens i d3-LICENSE.txt)
   favicon.svg
 data/
@@ -37,6 +38,18 @@ verktoy/
   sjekk_data.py            Kontrollerer datafilene før publisering
 .nojekyll                  Ber GitHub Pages servere filene som de er
 ```
+
+## Innholdsliste og sammenfoldbare kort
+
+Menyen øverst lages av `assets/js/nav.js` ut fra selve siden, så den trenger ikke vedlikeholdes for seg:
+
+- Et kort (`<section class="ek-card" id="…">`) kommer med i menyen når det har `data-nav="Kort navn"`. Kort med en `<h2>` kan da også foldes sammen ved å klikke på overskriften.
+- `data-lukket="ja"` gjør at kortet er lukket første gang siden åpnes. Brukes for lange oppslagstabeller, ikke for oversiktsdiagrammene.
+- Gruppeoverskriftene (`<h2 class="ek-sec">`) vises som grupper i menyen, med `data-nav` som kort navn.
+- Hva den enkelte bruker har åpnet og lukket, huskes i nettleseren. Lenker til et anker, søk med Ctrl+F og «Åpne alle» åpner lukkede kort, og diagrammene tegnes på nytt når et kort åpnes.
+- Kode som viser noe i et kort som kan være lukket, kan kalle `ekApne('id')` først (slik matrisen gjør med tabellen under).
+
+Et nytt kort trenger altså bare `id` og `data-nav`.
 
 ## Oppdatere data
 

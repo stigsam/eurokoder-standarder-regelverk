@@ -51,21 +51,21 @@
   <h2 class="ek-sec" id="eurokodene">Eurokodene</h2>
 
   <div class="ek-grid-wide">
-    <section class="ek-card" id="utrulling">
+    <section class="ek-card" id="utrulling" data-nav="SN-EN">
       <h2>Når delene kom som SN-EN</h2>
       <p class="ek-note">Hver prikk er én del, plassert etter året i SN-EN-betegnelsen og farget etter om det nasjonale tillegget er publisert. Tallet til høyre er antall deler i eurokoden. Pek på en prikk for å se delene.</p>
       <div class="ek-legend" data-draw="na-legend"></div>
       <div class="ek-chart" data-draw="utrulling" data-source="deler per_eurokode" style="min-height: 0"></div>
     </section>
 
-    <section class="ek-card" id="milepaeler">
+    <section class="ek-card" id="milepaeler" data-nav="Milepæler">
       <h2>Milepæler</h2>
       <p class="ek-note">Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="tidslinje" data-source="milepaeler"></ul>
     </section>
   </div>
 
-  <section class="ek-card" id="endringer">
+  <section class="ek-card" id="endringer" data-nav="Hva endres">
     <h2>Hva endres</h2>
     <p class="ek-note">De viktigste faglige endringene i 2. generasjon: <b data-draw="e-tot" data-source="endring_oppsummering" data-field="verdi" data-where="maal=totalt">—</b> punkter, hvorav <b data-draw="e-nydel" data-source="endring_oppsummering" data-field="verdi" data-where="maal=nydel">—</b> gjelder nye deler. Alle punktene er kontrollert mot kilder (JRC, Standard Norge og fagartikler) 05.11.2026.</p>
     <div class="ek-ctrl">
@@ -106,7 +106,7 @@
     </div>
   </section>
 
-  <section class="ek-card" id="formelendringer">
+  <section class="ek-card" id="formelendringer" data-nav="Formler">
     <h2>Formelendringer</h2>
     <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Foreløpig er bare skjær uten skjærarmering i betong med.</p>
     <div class="ek-advarsel" role="note">
@@ -152,7 +152,7 @@
   </section>
 
   <div class="ek-grid">
-    <section class="ek-card" id="endringsblad">
+    <section class="ek-card" id="endringsblad" data-nav="Endringsblad">
       <h2>Kommende endringsblad</h2>
       <p class="ek-note">Rettelser (A1) som allerede er vedtatt eller er på høring. Førstandarden du har, er altså ikke nødvendigvis siste versjon.</p>
       <div class="ek-tbox">
@@ -168,7 +168,7 @@
       </div>
     </section>
 
-    <section class="ek-card" id="nye-eurokoder">
+    <section class="ek-card" id="nye-eurokoder" data-nav="Nye eurokoder">
       <h2>Nye eurokoder utover EN 1999</h2>
       <p class="ek-note">Nye materialer på vei inn i eurokodesystemet. En teknisk spesifikasjon (CEN/TS) er et forstadium til en eurokode.</p>
       <div class="ek-tbox">
@@ -185,7 +185,7 @@
     </section>
   </div>
 
-  <section class="ek-card" id="norsk-regelverk">
+  <section class="ek-card" id="norsk-regelverk" data-nav="Overgang">
     <h2>Norsk regelverk og overgang</h2>
     <p class="ek-note">Hva som gjelder i prosjekteringen før og etter overgangen.</p>
     <ul class="ek-list">
@@ -197,10 +197,10 @@
     </ul>
   </section>
 
-  <h2 class="ek-sec" id="annet-regelverk">Andre standarder og regelverk</h2>
+  <h2 class="ek-sec" id="annet-regelverk" data-nav="Andre standarder">Andre standarder og regelverk</h2>
 
   <div class="ek-grid-wide">
-    <section class="ek-card" id="andre-standarder">
+    <section class="ek-card" id="andre-standarder" data-nav="Status">
       <h2>Status etter område</h2>
       <p class="ek-note">TEK17 og andre forskrifter, sentrale NS-standarder og Kartverkets standarder for geografisk informasjon. Sammenstilt fra DiBK, KDD, Standard Norge og Geonorge 05.11.2026. Klikk på et felt for å filtrere tabellen under.</p>
       <div class="ek-mini">
@@ -229,14 +229,14 @@
       <div class="ek-chart" data-draw="r-matrise" data-source="regelverk_matrise" style="min-height: 0"></div>
     </section>
 
-    <section class="ek-card" id="regelverk-tidslinje">
+    <section class="ek-card" id="regelverk-tidslinje" data-nav="Tidslinje">
       <h2>Siste og neste endringer</h2>
       <p class="ek-note">Endringer det siste året og varslede frister fremover. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="r-tidslinje" data-source="regelverk"></ul>
     </section>
   </div>
 
-  <section class="ek-card" id="regelverk-oversikt">
+  <section class="ek-card" id="regelverk-oversikt" data-nav="Oversikt" data-lukket="ja">
     <h2>Alt som følges utenom eurokodene</h2>
     <p class="ek-note">Grunnlag i varselfarge betyr at kilden er eldre enn 2026, så statusen bør sjekkes.</p>
     <div class="ek-ctrl">
@@ -275,7 +275,9 @@
     </div>
   </section>
 
-  <section class="ek-card" id="alle-deler">
+  <h2 class="ek-sec" id="oppslag" data-nav="Oppslag">Oppslag og kilder</h2>
+
+  <section class="ek-card" id="alle-deler" data-nav="Alle deler" data-lukket="ja">
     <h2>Alle deler</h2>
     <p class="ek-note">Alle deler er kontrollert mot Standard Norges katalog (online.standard.no) 05.11.2026. CEN-år er satt lik året i SN-EN-betegnelsen.</p>
     <div class="ek-ctrl">
@@ -310,7 +312,7 @@
     </div>
   </section>
   <!-- Kilder og datagrunnlag, fra data/meta.json -->
-  <section class="ek-card ek-kilder" id="kilder">
+  <section class="ek-card ek-kilder" id="kilder" data-nav="Kilder">
     <details>
       <summary>Kilder og datagrunnlag</summary>
       <ul class="ek-list" data-draw="kilder"></ul>
@@ -324,5 +326,6 @@
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/dash.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/nav.js"></script>
 </body>
 </html>

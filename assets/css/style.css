@@ -221,7 +221,55 @@ span.dash-skeleton, b.dash-skeleton { display: inline-block; min-width: 2ch; }
 .ek-head p.ek-checked { margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); min-height: 1.2em; }
 .ek-head p.ek-checked.ek-stale { color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
 
+/* ---------- Del 5: innholdsliste og sammenfoldbare kort (nav.js) ---------- */
+.ek-nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: var(--cds-gap-sm);
+  padding: var(--cds-pad-xs) 0;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-line);
+  /* Bakgrunnen går ut i margen uten å gi sidelengs rulling. */
+  box-shadow: 0 0 0 100vmax var(--color-bg);
+  clip-path: inset(0 -100vmax);
+}
+.ek-nav-liste { display: flex; align-items: center; gap: 2px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.ek-nav-liste::-webkit-scrollbar { display: none; }
+.ek-nav a { white-space: nowrap; text-decoration: none; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: 3px 9px; border-radius: 999px; }
+.ek-nav a:hover { color: var(--color-fg); background: var(--color-border-line); }
+.ek-nav a[aria-current] { color: var(--color-fg); background: var(--color-panel); box-shadow: inset 0 0 0 1px var(--color-border-line); font-weight: var(--cds-font-weight-medium); }
+.ek-nav a.ek-nav-grp { color: var(--color-fg); font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-body); padding-left: 0; }
+.ek-nav a.ek-nav-grp:hover { background: none; text-decoration: underline; }
+.ek-nav a.ek-nav-grp:not(:first-child) { margin-left: var(--cds-gap-md); }
+.ek-nav-knapp { flex: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.ek-nav-knapp:hover { border-color: var(--color-fg-muted); }
+.ek-nav a:focus-visible, .ek-nav-knapp:focus-visible, .ek-toggle:focus-visible { outline: 2px solid var(--dash-c0); outline-offset: 2px; }
+.ek-card, .ek-sec, .ek-h3 { scroll-margin-top: calc(var(--ek-nav-h, 2.5rem) + var(--cds-gap-sm)); }
+
+.ek-toggle {
+  all: unset; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm);
+  width: 100%; cursor: pointer; border-radius: 4px;
+}
+.ek-toggle::after {
+  content: ""; flex: none; width: .45rem; height: .45rem; margin-right: 4px;
+  border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+.ek-toggle[aria-expanded="false"]::after { transform: rotate(-45deg); }
+.ek-toggle:hover::after { border-color: var(--color-fg); }
+@media (prefers-reduced-motion: no-preference) { .ek-toggle::after { transition: transform var(--cds-dur-slow) var(--cds-ease-out); } }
+.ek-grid > .ek-lukket, .ek-grid-wide > .ek-lukket { align-self: start; }
+/* Kildelisten er en <details>; samme pil som de andre kortene. */
+.ek-kilder summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); }
+.ek-kilder summary::-webkit-details-marker { display: none; }
+.ek-kilder summary::after { content: ""; flex: none; width: .45rem; height: .45rem; margin-right: 4px; border-right: 2px solid var(--color-fg-muted); border-bottom: 2px solid var(--color-fg-muted); transform: rotate(-45deg); }
+.ek-kilder details[open] > summary::after { transform: translateY(-2px) rotate(45deg); }
+.ek-card.ek-lukket > h2 { margin: 0; }
+
 @media print {
+  .ek-nav { display: none; }
+  .ek-body[hidden] { display: block !important; content-visibility: visible !important; }
+  .ek-toggle::after { display: none; }
   body { background: #fff; }
   .ek-tbox { max-height: none; overflow: visible; }
   .ek-ctrl { display: none; }
