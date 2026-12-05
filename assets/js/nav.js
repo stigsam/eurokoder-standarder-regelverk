@@ -11,6 +11,8 @@
  * måles etter bredden og ikke kan måles mens kortet er lukket.
  *
  * window.ekApne(id) åpner kortet som inneholder elementet med id-en.
+ * window.ekNavOppdater() skjuler lenkene til kort som ikke vises i valgt
+ * fagområde (klassen ek-av, satt av fag.js).
  */
 (function () {
   'use strict';
@@ -73,11 +75,13 @@
   const liste = document.createElement('div');
   liste.className = 'ek-nav-liste';
   const lenker = new Map();   // seksjon -> lenke
+  const alleLenker = [];      // [mål, lenke], også gruppeoverskriftene
   root.querySelectorAll('h2.ek-sec[id], section.ek-card[data-nav][id]').forEach((el) => {
     const a = document.createElement('a');
     a.href = '#' + el.id;
     if (el.matches('h2.ek-sec')) { a.className = 'ek-nav-grp'; a.textContent = el.dataset.nav || el.textContent.trim(); }
     else { a.textContent = el.dataset.nav; lenker.set(el, a); }
+    alleLenker.push([el, a]);
     liste.append(a);
   });
 
@@ -100,7 +104,7 @@
   }, { passive: false });
 
   nav.append(liste, alleKnapp);
-  // Fagområdevelgeren (fag.js) er en egen rad i menyen.
+  // Fanene for fagområdene (fag.js) står øverst i menyen.
   if (window.ekFag) ekFag.byggVelger(nav);
   const head = root.querySelector('.ek-head');
   if (head) head.after(nav); else root.prepend(nav);
@@ -145,6 +149,13 @@
   const startMaal = apneFor(fraHash());
   if (startMaal) requestAnimationFrame(() => startMaal.scrollIntoView());
 
+  /* ---------- Kort som ikke vises i fagområdet ---------- */
+  const skjult = (el) => !!el.closest('.ek-av');
+  window.ekNavOppdater = () => {
+    alleLenker.forEach(([el, a]) => { a.hidden = skjult(el); });
+    planlegg();
+  };
+
   /* ---------- Marker seksjonen man er i ---------- */
   const seksjoner = [...lenker.keys()];
   let aktiv = null, ko = false;
@@ -152,9 +163,10 @@
     ko = false;
     const grense = nav.offsetHeight + 48;
     let funnet = null;
-    for (const s of seksjoner) { if (s.getBoundingClientRect().top <= grense) funnet = s; }
+    const synlige = seksjoner.filter((s) => !skjult(s));
+    for (const s of synlige) { if (s.getBoundingClientRect().top <= grense) funnet = s; }
     // Helt nederst på siden: siste kort er aktivt selv om det er kort.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) funnet = seksjoner[seksjoner.length - 1];
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) funnet = synlige[synlige.length - 1] || null;
     if (funnet === aktiv) return;
     if (aktiv) lenker.get(aktiv).removeAttribute('aria-current');
     aktiv = funnet;
@@ -169,7 +181,7 @@
       }
     }
   };
-  const planlegg = () => { if (!ko) { ko = true; requestAnimationFrame(markerAktiv); } };
+  function planlegg() { if (!ko) { ko = true; requestAnimationFrame(markerAktiv); } }
   window.addEventListener('scroll', planlegg, { passive: true });
   window.addEventListener('resize', planlegg);
   markerAktiv();

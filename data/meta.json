@@ -70,6 +70,10 @@
     {
       "dato": "2026-12-05",
       "endring": "Fagområder: menyen har fått en fagområdevelger (konstruksjonsteknikk, bygningsfysikk, teknisk samfunnsplanlegging og digitalisering, med underområder) som filtrerer hele siden. Valget står i adressen (?fag=…) og huskes. Eurokodefiltrene i «Hva endres», «Formelendringer» og «Alle deler» er erstattet av velgeren. Radene i regelverk.json og nye_eurokoder.json har fått feltet fag. Ny overskrift: Standarder og regelverk for bygg og anlegg."
+    },
+    {
+      "dato": "2026-12-05",
+      "endring": "Fagområdene er skilt fra hverandre: hvert fagområde viser bare sine egne kort, og eurokodestoffet ligger under Konstruksjonsteknikk. Ny forside med ett kort per fagområde, nytt fagområde Prosjektgjennomføring (kontraktsstandarder og NS 3420) og et kort om brann i eurokodene under Bygningsfysikk."
     }
   ]
 }

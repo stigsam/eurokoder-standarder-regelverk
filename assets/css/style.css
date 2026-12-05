@@ -272,7 +272,7 @@ details.ek-formel[open] > .ek-fpar { margin-top: var(--cds-gap-md); }
 .ek-nav-knapp:hover { border-color: var(--color-fg-muted); }
 
 /* Fagområdevelgeren (fag.js): egen rad i menyen, underområdene på raden under. */
-.ek-fag { flex: 1 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: var(--cds-pad-xs); border-top: 1px solid var(--color-border-line); }
+.ek-fag { flex: 1 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-bottom: var(--cds-pad-xs); border-bottom: 1px solid var(--color-border-line); }
 .ek-fag-hoved, .ek-fag-under { display: flex; min-width: 0; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .ek-fag-hoved::-webkit-scrollbar, .ek-fag-under::-webkit-scrollbar { display: none; }
 .ek-fag-under[hidden] { display: none; }
@@ -287,10 +287,30 @@ details.ek-formel[open] > .ek-fpar { margin-top: var(--cds-gap-md); }
 .ek-fag-ant { font-variant-numeric: tabular-nums; opacity: .65; }
 .ek-fag-kommer { color: var(--color-fg-muted); opacity: .6; cursor: default; }
 .ek-fag-merke { font-size: 0.85em; font-style: italic; }
-/* «Felles for alle»-merket vises bare når et fagområde er valgt. */
-.ek-felles { display: none; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 8px; margin-right: 6px; }
-.ek[data-fag] .ek-felles { display: inline-block; }
-.ek-table tr.ek-tom td { color: var(--color-fg-muted); font-style: italic; }
+.ek-nav a[hidden] { display: none; }
+/* Kort som ikke hører til valgt fagområde (fag.js). En rutenettrad med ett synlig kort får full bredde. */
+.ek-av { display: none !important; }
+.ek-grid:has(> .ek-av), .ek-grid-wide:has(> .ek-av) { grid-template-columns: minmax(0, 1fr); }
+.ek-head .ek-ingress { font-size: var(--cds-font-size-body); color: var(--color-fg); margin-bottom: var(--cds-gap-xs); }
+/* Oversikten: ett kort per fagområde. */
+.ek-fagkort { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: var(--cds-gap-sm); }
+.ek-fk { display: flex; flex-direction: column; gap: 6px; padding: var(--cds-pad-sm) var(--cds-pad-md); border: 1px solid var(--color-border-line); border-radius: 10px; text-decoration: none; color: var(--color-fg); background: var(--color-bg); }
+.ek-fk:hover { border-color: var(--color-fg-muted); }
+.ek-fk:focus-visible { outline: 2px solid var(--dash-c0); outline-offset: 2px; }
+.ek-fk h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.ek-fk p { margin: 0; font-size: var(--cds-font-size-caption); }
+.ek-fk-ingress { color: var(--color-fg-muted); }
+.ek-fk-tall { font-variant-numeric: tabular-nums; }
+.ek-fk-neste b { font-weight: var(--cds-font-weight-medium); }
+.ek-fk-under { list-style: none; margin: auto 0 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; border-top: 1px solid var(--color-border-line); }
+.ek-fk-under li { font-size: var(--cds-font-size-caption); padding: 0 8px; border: 1px dashed var(--color-border-line); border-radius: 999px; }
+.ek-fk-under li.kommer { color: var(--color-fg-muted); }
+.ek-fk-under li span { font-style: italic; }
+.ek-fraek .ek-h4 { margin-top: var(--cds-gap-md); }
+.ek-fraek .ek-h4:first-child { margin-top: 0; }
+.ek-fraek > .ek-nav-knapp { margin-top: var(--cds-gap-md); }
+.ek-table tr.ek-tom td, .ek-tl li.ek-tom { color: var(--color-fg-muted); font-style: italic; }
+.ek-tl li.ek-tom { display: block; }
 .ek-nav a:focus-visible, .ek-nav-knapp:focus-visible, .ek-toggle:focus-visible { outline: 2px solid var(--dash-c0); outline-offset: 2px; }
 .ek-card, .ek-sec, .ek-h3 { scroll-margin-top: calc(var(--ek-nav-h, 2.5rem) + var(--cds-gap-sm)); }
 

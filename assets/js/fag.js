@@ -1,55 +1,78 @@
 /*
- * fag.js – fagområdevelgeren.
+ * fag.js – fagområdene.
  *
- * Siden deles i fire hovedområder med underområder (OMRAADER under). Valget
- * gjelder hele siden: tabeller, diagrammer og formler viser bare rader som hører
- * til fagområdet. Rader uten fagområde er felles og vises alltid.
+ * Siden deles i hovedområder med underområder (OMRAADER under). Fanene øverst i
+ * menyen velger ett fagområde, og siden viser da bare kortene som hører til det.
+ * «Oversikt» (ingen valgt) viser fagområdekortene og alle forskrifter og standarder.
  *
- * Valget står i adressen som ?fag=konstruksjon/tre, slik at lenken kan deles,
- * og huskes i nettleseren (localStorage) til neste besøk.
+ * Kortene: data-vis="…" på et kort (eller en gruppeoverskrift) sier hvor det vises:
+ *   - et fagområde («konstruksjon», «bygfys/brann») vises når det fagområdet,
+ *     hovedområdet eller et av underområdene er valgt
+ *   - «fag» vises i alle fagområdene, «oversikt» vises på oversikten
+ *   - kort uten data-vis vises alltid
+ * data-vis-data="regelverk" skjuler i tillegg kortet når datasettet ikke har
+ * rader for fagområdet.
  *
- * En rad hører til fagområder slik (se fagFor):
+ * Radene: hvilke fagområder en rad hører til (se fagFor):
  *   - eurokode «EN 1992» gir konstruksjon/betong, «Alle» gir alle underområdene i konstruksjon
  *   - del som «EN 1993-1-2» (brannteknisk del) gir i tillegg bygfys/brann
  *   - feltet fag i datafilen (liste) legger til fagområder, f.eks. ["bygfys/energi"]
- *   - fag: [] betyr felles for alle
  * Valgt hovedområde viser radene i alle underområdene. En rad merket bare med
- * hovedområdet («konstruksjon») vises når hovedområdet er valgt, men ikke under
- * hvert underområde.
+ * hovedområdet («bygfys») vises når hovedområdet er valgt, men ikke under hvert
+ * underområde.
  *
- * window.ekFag: valgt(), sett(v), treff(rad), fagFor(rad), navn(v), ekNavn(kode),
- *               OMRAADER, byggVelger(forelder).
+ * Valget står i adressen som ?fag=konstruksjon/tre, slik at lenken kan deles,
+ * og huskes i nettleseren (localStorage) til neste besøk. En lenke til noe i et
+ * kort som ikke vises, bytter til fagområdet kortet hører til.
+ *
+ * window.ekFag: valgt(), sett(v), treff(rad, v), egen(rad, v), fagFor(rad), navn(v),
+ *               ekNavn(kode), OMRAADER, byggVelger(forelder).
  */
 (function () {
   'use strict';
 
   const OMRAADER = [
-    {id: 'konstruksjon', navn: 'Konstruksjonsteknikk', kort: 'Konstruksjon', under: [
-      {id: 'grunnlag', navn: 'Grunnlag og laster', koder: ['EN 1990', 'EN 1991']},
-      {id: 'betong', navn: 'Betong', koder: ['EN 1992']},
-      {id: 'stal', navn: 'Stål, samvirke og aluminium', kort: 'Stål og aluminium', koder: ['EN 1993', 'EN 1994', 'EN 1999']},
-      {id: 'tre', navn: 'Tre', koder: ['EN 1995']},
-      {id: 'mur', navn: 'Mur', koder: ['EN 1996']},
-      {id: 'geoteknikk', navn: 'Geoteknikk', koder: ['EN 1997']},
-      {id: 'jordskjelv', navn: 'Jordskjelv', koder: ['EN 1998']}
-    ]},
-    {id: 'bygfys', navn: 'Bygningsfysikk', under: [
-      {id: 'energi', navn: 'Energi'},
-      {id: 'fukt', navn: 'Fukt'},
-      {id: 'lyd', navn: 'Lyd'},
-      {id: 'brann', navn: 'Brann'}
-    ]},
-    {id: 'samfunn', navn: 'Teknisk samfunnsplanlegging', kort: 'Samfunnsplanlegging', under: [
-      {id: 'plan', navn: 'Planlegging'},
-      {id: 'veg', navn: 'Vegbygging'},
-      {id: 'va', navn: 'Vann og avløp'}
-    ]},
-    {id: 'digital', navn: 'Digitalisering', under: [
-      {id: 'bim', navn: 'BIM'},
-      {id: 'ki', navn: 'KI'},
-      {id: 'geomatikk', navn: 'Geomatikk'}
-    ]}
+    {id: 'konstruksjon', navn: 'Konstruksjonsteknikk', kort: 'Konstruksjon',
+      ingress: '2. generasjon eurokoder, formelendringer og standarder for prosjektering av bærende konstruksjoner.',
+      under: [
+        {id: 'grunnlag', navn: 'Grunnlag og laster', koder: ['EN 1990', 'EN 1991']},
+        {id: 'betong', navn: 'Betong', koder: ['EN 1992']},
+        {id: 'stal', navn: 'Stål, samvirke og aluminium', kort: 'Stål og aluminium', koder: ['EN 1993', 'EN 1994', 'EN 1999']},
+        {id: 'tre', navn: 'Tre', koder: ['EN 1995']},
+        {id: 'mur', navn: 'Mur', koder: ['EN 1996']},
+        {id: 'geoteknikk', navn: 'Geoteknikk', koder: ['EN 1997']},
+        {id: 'jordskjelv', navn: 'Jordskjelv', koder: ['EN 1998']}
+      ]},
+    {id: 'bygfys', navn: 'Bygningsfysikk',
+      ingress: 'Energi, fukt, lyd og brann: krav i TEK17 og standarder som er under endring.',
+      under: [
+        {id: 'energi', navn: 'Energi'},
+        {id: 'fukt', navn: 'Fukt'},
+        {id: 'lyd', navn: 'Lyd'},
+        {id: 'brann', navn: 'Brann'}
+      ]},
+    {id: 'samfunn', navn: 'Teknisk samfunnsplanlegging', kort: 'Samfunnsplanlegging',
+      ingress: 'Planlegging, vegbygging og vann og avløp: forskrifter og standarder som er under endring.',
+      under: [
+        {id: 'plan', navn: 'Planlegging'},
+        {id: 'veg', navn: 'Vegbygging'},
+        {id: 'va', navn: 'Vann og avløp'}
+      ]},
+    {id: 'digital', navn: 'Digitalisering',
+      ingress: 'BIM, KI og geomatikk. Foreløpig Kartverkets standarder for geografisk informasjon.',
+      under: [
+        {id: 'bim', navn: 'BIM'},
+        {id: 'ki', navn: 'KI'},
+        {id: 'geomatikk', navn: 'Geomatikk'}
+      ]},
+    {id: 'prosjekt', navn: 'Prosjektgjennomføring',
+      ingress: 'Kontraktsstandarder og beskrivelsessystemer som brukes på tvers av fagene.',
+      under: [
+        {id: 'kontrakter', navn: 'Kontrakter'},
+        {id: 'beskrivelse', navn: 'Beskrivelse'}
+      ]}
   ];
+  const OVERSIKT_INGRESS = 'Status for eurokoder, forskrifter og standarder for bygg og anlegg. Velg et fagområde for å se det som gjelder der.';
 
   // Eurokodenes korte navn, brukt i overskrifter og diagrammer.
   const EK_NAVN = {
@@ -58,7 +81,7 @@
   };
 
   const KODE_TIL_FAG = {};
-  const NAVN = {'': 'Alle fagområder'};
+  const NAVN = {'': 'Oversikt'};
   OMRAADER.forEach((o) => {
     NAVN[o.id] = o.navn;
     o.under.forEach((u) => {
@@ -80,11 +103,16 @@
     if (Array.isArray(rad.fag)) rad.fag.forEach((f) => ut.add(f));
     return [...ut];
   };
-  // Treffer fagområdet v (eller det valgte)? Felles rader treffer alltid.
-  const treffFag = (fag, v) => !v || fag.length === 0 || fag.some((f) => f === v || f.startsWith(v + '/'));
-  const treff = (rad, v) => treffFag(fagFor(rad), v === undefined ? valgt : v);
-  // Hører raden selv til fagområdet (ikke bare som felles)?
+  // Hører raden til fagområdet v (v selv eller et underområde av v)?
   const egen = (rad, v) => fagFor(rad).some((f) => f === v || f.startsWith(v + '/'));
+  // Skal raden vises når v (eller det valgte) er valgt? På oversikten vises alt.
+  // En rad uten fagområde (fag: []) vises overalt.
+  const treff = (rad, v) => {
+    if (v === undefined) v = valgt;
+    if (!v) return true;
+    const fag = fagFor(rad);
+    return fag.length === 0 || fag.some((f) => f === v || f.startsWith(v + '/'));
+  };
 
   /* ---------- Valget: adresse, så lagret valg ---------- */
   const LAGER = 'ek-fag-v1';
@@ -101,10 +129,44 @@
     const url = location.pathname + (q ? '?' + q : '') + location.hash;
     try { history.replaceState(history.state, '', url); } catch (e) { /* file:// i enkelte nettlesere */ }
   };
-  const merkSiden = () => {
+
+  /* ---------- Kortene som vises ---------- */
+  const merker = (el) => (el.dataset.vis || '').split(/\s+/).filter(Boolean);
+  const merkeTreff = (t, v) => {
+    if (t === 'oversikt') return !v;
+    if (t === 'fag') return !!v;
+    return !!v && (t === v || t.startsWith(v + '/') || v.startsWith(t + '/'));
+  };
+  // Har datasettet rader for fagområdet? null mens det lastes.
+  const harData = (id, v) => {
+    if (!window.dash) return null;
+    const r = dash.data(id);
+    if (r.status !== 'ok') return r.status === 'loading' ? null : false;
+    return r.data.some((d) => treff(d, v));
+  };
+  const vises = (el, v) => {
+    const m = merker(el);
+    if (m.length && !m.some((t) => merkeTreff(t, v))) return false;
+    const ds = el.dataset.visData;
+    return !ds || harData(ds, v) !== false;
+  };
+  const oppdaterKort = () => {
+    document.querySelectorAll('[data-vis]').forEach((el) => el.classList.toggle('ek-av', !vises(el, valgt)));
     const root = document.querySelector('.ek');
-    if (!root) return;
-    if (valgt) root.dataset.fag = valgt; else delete root.dataset.fag;
+    if (root) { if (valgt) root.dataset.fag = valgt; else delete root.dataset.fag; }
+    const hoved = OMRAADER.find((o) => o.id === valgt.split('/')[0]);
+    document.querySelectorAll('.ek-ingress').forEach((p) => {
+      p.textContent = hoved ? (valgt.includes('/') ? hoved.navn + ' · ' + NAVN[valgt] + '. ' : '') + hoved.ingress : OVERSIKT_INGRESS;
+    });
+    if (window.ekNavOppdater) ekNavOppdater();
+  };
+  // Fagområdet som viser et element: det valgte hvis mulig, ellers kortets eget.
+  const fagSomViser = (el) => {
+    const kort = [];
+    for (let k = el.closest('[data-vis]'); k; k = k.parentElement && k.parentElement.closest('[data-vis]')) kort.push(k);
+    if (kort.every((k) => vises(k, valgt))) return valgt;
+    const kandidater = [valgt.split('/')[0], ...kort.flatMap(merker).filter((t) => t !== 'fag' && t !== 'oversikt'), ''];
+    return kandidater.find((v) => gyldig(v) && kort.every((k) => vises(k, v))) ?? valgt;
   };
 
   const tegnAlt = () => {
@@ -116,10 +178,22 @@
     if (v === valgt) return;
     valgt = v;
     try { if (v) localStorage.setItem(LAGER, v); else localStorage.removeItem(LAGER); } catch (e) { /* ignorer */ }
-    oppdaterAdresse(); merkSiden(); oppdaterVelger(); tegnAlt();
+    oppdaterAdresse(); oppdaterVelger(); tegnAlt(); oppdaterKort();
   };
 
-  /* ---------- Velgeren i menyen ---------- */
+  // Lenker på siden: bytt fagområde før menyen (nav.js) åpner og blar til målet.
+  const visMaal = (id) => {
+    const el = id && document.getElementById(id);
+    if (el) sett(fagSomViser(el));
+  };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    try { visMaal(decodeURIComponent(a.getAttribute('href').slice(1))); } catch (e) { /* ugyldig anker */ }
+  }, true);
+  try { visMaal(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* ugyldig anker */ }
+
+  /* ---------- Fanene i menyen ---------- */
   // Datasettene som teller med når vi avgjør om et underområde har innhold.
   const TELLES = ['endringer', 'formler', 'deler', 'endringsblad', 'nye_eurokoder', 'regelverk'];
   const antallFor = (v) => {
@@ -139,7 +213,12 @@
     b.type = 'button'; b.className = cls; b.dataset.fag = v;
     b.textContent = tekst;
     if (NAVN[v] !== tekst) b.title = NAVN[v];
-    b.addEventListener('click', () => sett(v));
+    b.addEventListener('click', () => {
+      const bytte = v.split('/')[0] !== valgt.split('/')[0];
+      sett(v);
+      // Nytt hovedområde er som en ny side: begynn øverst, der ingressen står.
+      if (bytte && cls === 'ek-fag-knapp') window.scrollTo(0, 0);
+    });
     return b;
   };
   const byggVelger = (forelder) => {
@@ -150,8 +229,7 @@
     velger.dataset.draw = 'fagvelger';
     const hoved = document.createElement('div');
     hoved.className = 'ek-fag-hoved';
-    const lbl = document.createElement('span'); lbl.className = 'ek-fag-lbl'; lbl.textContent = 'Fagområde';
-    hoved.append(lbl, knapp('', 'Alle', 'ek-fag-knapp'), ...OMRAADER.map((o) => knapp(o.id, o.kort || o.navn, 'ek-fag-knapp')));
+    hoved.append(knapp('', 'Oversikt', 'ek-fag-knapp'), ...OMRAADER.map((o) => knapp(o.id, o.kort || o.navn, 'ek-fag-knapp')));
     const under = document.createElement('div');
     under.className = 'ek-fag-under';
     velger.append(hoved, under);
@@ -161,17 +239,16 @@
       rad.scrollLeft += ev.deltaY;
       ev.preventDefault();
     }, {passive: false}));
-    forelder.append(velger);
+    forelder.prepend(velger);
     oppdaterVelger();
-    if (window.dash) dash.draw('fagvelger', oppdaterVelger);
+    oppdaterKort();
+    // Tegnes på nytt hver gang et datasett er lastet (antall og tomme kort).
+    if (window.dash) dash.draw('fagvelger', () => { oppdaterVelger(); oppdaterKort(); });
   };
   function oppdaterVelger() {
     if (!velger) return;
     const hovedId = valgt.split('/')[0];
-    velger.querySelectorAll('.ek-fag-hoved .ek-fag-knapp').forEach((b) => {
-      const v = b.dataset.fag;
-      b.setAttribute('aria-pressed', String(v === hovedId));
-    });
+    velger.querySelectorAll('.ek-fag-hoved .ek-fag-knapp').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fag === hovedId)));
     const under = velger.querySelector('.ek-fag-under');
     const o = OMRAADER.find((x) => x.id === hovedId);
     under.hidden = !o;
@@ -199,16 +276,18 @@
   }
 
   oppdaterAdresse();
-  merkSiden();
+  oppdaterKort();
 
   window.ekFag = {
     OMRAADER,
     valgt: () => valgt,
     sett,
     treff,
+    egen,
     fagFor,
     navn: (v) => NAVN[v === undefined ? valgt : v] || '',
     ekNavn: (k) => (EK_NAVN[k] ? k + ' ' + EK_NAVN[k] : k),
+    antall: antallFor,
     byggVelger
   };
 })();

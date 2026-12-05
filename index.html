@@ -16,11 +16,12 @@
 <div class="ek">
   <header class="ek-head">
     <h1>Standarder og regelverk for bygg og anlegg</h1>
-    <p><b data-draw="k-sn" data-source="nokkeltall" data-field="verdi" data-where="maal=sn">—</b> av <b data-draw="k-tot" data-source="nokkeltall" data-field="verdi" data-where="maal=totalt">—</b> deler i oversikten er allerede utgitt som norsk førstandard (SN-EN). De nasjonale tilleggene kommer først når hele 2. generasjon publiseres samlet som NS-EN tidlig i 2028, rett før 1. generasjon trekkes tilbake.</p>
+    <p class="ek-ingress"></p>
+    <p data-vis="konstruksjon"><b data-draw="k-sn" data-source="nokkeltall" data-field="verdi" data-where="maal=sn">—</b> av <b data-draw="k-tot" data-source="nokkeltall" data-field="verdi" data-where="maal=totalt">—</b> deler i oversikten er allerede utgitt som norsk førstandard (SN-EN). De nasjonale tilleggene kommer først når hele 2. generasjon publiseres samlet som NS-EN tidlig i 2028, rett før 1. generasjon trekkes tilbake.</p>
     <p class="ek-checked" data-draw="sist-kontrollert" aria-live="polite"></p>
   </header>
 
-  <section class="ek-tiles" aria-label="Nøkkeltall">
+  <section class="ek-tiles" aria-label="Nøkkeltall" data-vis="konstruksjon">
     <div class="ek-card ek-tile">
       <div class="lbl">Deler i oversikten</div>
       <span class="num" data-draw="k-tot" data-source="nokkeltall" data-field="verdi" data-where="maal=totalt">—</span>
@@ -48,24 +49,30 @@
     </div>
   </section>
 
-  <h2 class="ek-sec" id="eurokodene">Eurokodene</h2>
+  <section class="ek-card" id="fagomrader" data-nav="Fagområder" data-vis="oversikt">
+    <h2>Fagområder</h2>
+    <p class="ek-note">Velg et fagområde for å se eurokoder, forskrifter og standarder som gjelder der. Tallene er antall rader i oversikten, og neste frist er den første kjente datoen fremover.</p>
+    <div class="ek-fagkort" data-draw="fagkort" data-source="deler endringer formler regelverk milepaeler endringsblad"></div>
+  </section>
+
+  <h2 class="ek-sec" id="eurokodene" data-vis="konstruksjon">Eurokodene</h2>
 
   <div class="ek-grid-wide">
-    <section class="ek-card" id="utrulling" data-nav="SN-EN">
+    <section class="ek-card" id="utrulling" data-nav="SN-EN" data-vis="konstruksjon" data-vis-data="deler">
       <h2>Når delene kom som SN-EN</h2>
       <p class="ek-note">Hver prikk er én del, plassert etter året i SN-EN-betegnelsen og farget etter om det nasjonale tillegget er publisert. Tallet til høyre er antall deler i eurokoden. Pek på en prikk for å se delene.</p>
       <div class="ek-legend" data-draw="na-legend"></div>
       <div class="ek-chart" data-draw="utrulling" data-source="deler" style="min-height: 0"></div>
     </section>
 
-    <section class="ek-card" id="milepaeler" data-nav="Milepæler">
+    <section class="ek-card" id="milepaeler" data-nav="Milepæler" data-vis="konstruksjon">
       <h2>Milepæler</h2>
-      <p class="ek-note"><span class="ek-felles">Felles for alle fagområder</span> Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
+      <p class="ek-note">Felles europeisk tidsplan og norsk innføring. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="tidslinje" data-source="milepaeler"></ul>
     </section>
   </div>
 
-  <section class="ek-card" id="endringer" data-nav="Hva endres">
+  <section class="ek-card" id="endringer" data-nav="Hva endres" data-vis="konstruksjon" data-vis-data="endringer">
     <h2>Hva endres</h2>
     <p class="ek-note">De viktigste faglige endringene i 2. generasjon: <b data-draw="e-tot" data-source="endring_oppsummering" data-field="verdi" data-where="maal=totalt">—</b> punkter, hvorav <b data-draw="e-nydel" data-source="endring_oppsummering" data-field="verdi" data-where="maal=nydel">—</b> gjelder nye deler. Alle punktene er kontrollert mot kilder (JRC, Standard Norge og fagartikler) 05.11.2026, og punktene om forankring, rissvidde, partialfaktorer i geoteknikk og vipping 05.12.2026.</p>
     <div class="ek-ctrl">
@@ -94,9 +101,9 @@
     </div>
   </section>
 
-  <section class="ek-card" id="formelendringer" data-nav="Formler">
+  <section class="ek-card" id="formelendringer" data-nav="Formler" data-vis="konstruksjon" data-vis-data="formler">
     <h2>Formelendringer</h2>
-    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Der det er nyttig, kan du sammenligne formlene i et diagram. Fra tabellen «Hva endres» kommer du hit med lenken «Se formel». Velg fagområde i menyen øverst for å se bare formlene for ett materiale eller én standard. Utvalget dekker foreløpig de viktigste endringene i grunnlag, laster, betong, stål, tre, geoteknikk og jordskjelv.</p>
+    <p class="ek-note">Utvalgte formler der 2. generasjon regner annerledes enn 1. generasjon, med gammel og ny formel side ved side og hva endringen betyr i praksis. Der det er nyttig, kan du sammenligne formlene i et diagram. Fra tabellen «Hva endres» kommer du hit med lenken «Se formel». Velg et underområde i menyen øverst, for eksempel Betong eller Tre, for å se bare formlene for det. Utvalget dekker foreløpig de viktigste endringene i grunnlag, laster, betong, stål, tre, geoteknikk og jordskjelv.</p>
     <div class="ek-advarsel" role="note">
       <b>Kontroller formlene mot standarden før bruk.</b>
       Formlene er gjengitt fra åpne kilder for orientering og undervisning, og de kan inneholde feil. De må alltid kontrolleres mot gjeldende utgave av standarden, og mot det nasjonale tillegget når det kommer, før de brukes i prosjektering eller beregninger. Verdier som γ<sub>V</sub> og C<sub>Rd,c</sub> er CENs anbefalte verdier, og Norge kan fastsette andre.
@@ -106,7 +113,7 @@
   </section>
 
   <div class="ek-grid">
-    <section class="ek-card" id="endringsblad" data-nav="Endringsblad">
+    <section class="ek-card" id="endringsblad" data-nav="Endringsblad" data-vis="konstruksjon" data-vis-data="endringsblad">
       <h2>Kommende endringsblad</h2>
       <p class="ek-note">Rettelser (A1) som allerede er vedtatt eller er på høring. Førstandarden du har, er altså ikke nødvendigvis siste versjon.</p>
       <div class="ek-tbox">
@@ -122,7 +129,7 @@
       </div>
     </section>
 
-    <section class="ek-card" id="nye-eurokoder" data-nav="Nye eurokoder">
+    <section class="ek-card" id="nye-eurokoder" data-nav="Nye eurokoder" data-vis="konstruksjon" data-vis-data="nye_eurokoder">
       <h2>Nye eurokoder utover EN 1999</h2>
       <p class="ek-note">Nye materialer på vei inn i eurokodesystemet. En teknisk spesifikasjon (CEN/TS) er et forstadium til en eurokode.</p>
       <div class="ek-tbox">
@@ -139,9 +146,9 @@
     </section>
   </div>
 
-  <section class="ek-card" id="norsk-regelverk" data-nav="Overgang">
+  <section class="ek-card" id="norsk-regelverk" data-nav="Overgang" data-vis="konstruksjon">
     <h2>Norsk regelverk og overgang</h2>
-    <p class="ek-note"><span class="ek-felles">Felles for alle fagområder</span> Hva som gjelder i prosjekteringen før og etter overgangen.</p>
+    <p class="ek-note">Hva som gjelder i prosjekteringen før og etter overgangen.</p>
     <ul class="ek-list">
       <li><b>TEK17 § 10-2:</b> Ifølge veiledningen er kravene til konstruksjonssikkerhet oppfylt når prosjekteringen følger eurokodene som Norsk Standard (NS-EN) med nasjonale tillegg. Andre metoder må dokumentere at de gir samme sikkerhet.</li>
       <li><b>Det som gjelder nå:</b> 1. generasjon NS-EN med nasjonale tillegg. SN-EN-førstandardene er til orientering og erstatter dem ikke.</li>
@@ -151,10 +158,10 @@
     </ul>
   </section>
 
-  <h2 class="ek-sec" id="annet-regelverk" data-nav="Andre standarder">Andre standarder og regelverk</h2>
+  <h2 class="ek-sec" id="annet-regelverk" data-nav="Forskrifter og standarder" data-vis="oversikt fag" data-vis-data="regelverk">Forskrifter og standarder</h2>
 
   <div class="ek-grid-wide">
-    <section class="ek-card" id="andre-standarder" data-nav="Status">
+    <section class="ek-card" id="andre-standarder" data-nav="Status" data-vis="oversikt fag" data-vis-data="regelverk">
       <h2>Status etter område</h2>
       <p class="ek-note">TEK17 og andre forskrifter, sentrale NS-standarder og Kartverkets standarder for geografisk informasjon. Sammenstilt fra DiBK, KDD, Standard Norge og Geonorge 05.11.2026. Klikk på et felt for å filtrere tabellen under.</p>
       <div class="ek-mini">
@@ -183,15 +190,15 @@
       <div class="ek-chart" data-draw="r-matrise" data-source="regelverk" style="min-height: 0"></div>
     </section>
 
-    <section class="ek-card" id="regelverk-tidslinje" data-nav="Tidslinje">
+    <section class="ek-card" id="regelverk-tidslinje" data-nav="Tidslinje" data-vis="oversikt fag" data-vis-data="regelverk">
       <h2>Siste og neste endringer</h2>
       <p class="ek-note">Endringer det siste året og varslede frister fremover. Streken viser hvor vi er i dag.</p>
       <ul class="ek-tl" data-draw="r-tidslinje" data-source="regelverk"></ul>
     </section>
   </div>
 
-  <section class="ek-card" id="regelverk-oversikt" data-nav="Oversikt" data-lukket="ja">
-    <h2>Alt som følges utenom eurokodene</h2>
+  <section class="ek-card" id="regelverk-oversikt" data-nav="Liste" data-vis="oversikt fag" data-vis-data="regelverk">
+    <h2>Forskrifter og standarder som følges</h2>
     <p class="ek-note">Grunnlag i varselfarge betyr at kilden er eldre enn 2026, så statusen bør sjekkes.</p>
     <div class="ek-ctrl">
       <select class="dash-select ek-romr" aria-label="Område">
@@ -229,9 +236,15 @@
     </div>
   </section>
 
+  <section class="ek-card" id="fra-eurokodene" data-nav="Fra eurokodene" data-vis="bygfys/brann">
+    <h2>Brann i eurokodene</h2>
+    <p class="ek-note">De branntekniske delene av eurokodene (EN 199x-1-2) hører til konstruksjonsteknikk, men er tatt med her fordi de gjelder brannsikkerhet. Lenkene går til det fullstendige innholdet under Konstruksjon.</p>
+    <div class="ek-fraek" data-draw="fra-ek" data-source="deler endringer endringsblad"></div>
+  </section>
+
   <h2 class="ek-sec" id="oppslag" data-nav="Oppslag">Oppslag og kilder</h2>
 
-  <section class="ek-card" id="alle-deler" data-nav="Alle deler" data-lukket="ja">
+  <section class="ek-card" id="alle-deler" data-nav="Alle deler" data-lukket="ja" data-vis="konstruksjon" data-vis-data="deler">
     <h2>Alle deler</h2>
     <p class="ek-note">Alle deler er kontrollert mot Standard Norges katalog (online.standard.no) 05.11.2026. CEN-år er satt lik året i SN-EN-betegnelsen.</p>
     <div class="ek-ctrl">

@@ -33,7 +33,7 @@ data/
   endringsblad.json        Kommende endringsblad (A1)
   milepaeler.json          Milepæler for innføring
   nye_eurokoder.json       Nye eurokoder og CEN/TS
-  regelverk.json           Andre standarder og regelverk
+  regelverk.json           Forskrifter og standarder (fag gir fagområdet)
   formler.json             Formelendringer (gammel og ny formel i MathML)
   meta.json                Dato for siste kontroll, kildebeskrivelser og endringslogg
 verktoy/
@@ -56,7 +56,7 @@ Et nytt kort trenger altså bare `id` og `data-nav`.
 
 ## Fagområder
 
-Velgeren under menyen filtrerer hele siden på fagområde. Inndelingen står i `OMRAADER` øverst i `assets/js/fag.js`:
+Siden er delt i fagområder. Fanene øverst i menyen velger ett fagområde, og siden viser da bare kortene som hører til det. «Oversikt» viser ett kort per fagområde (antall rader, neste frist og underområdene) og alle forskrifter og standarder samlet. Inndelingen og ingressene står i `OMRAADER` øverst i `assets/js/fag.js`:
 
 | Hovedområde | Underområder (verdi i `fag`) |
 |---|---|
@@ -64,20 +64,32 @@ Velgeren under menyen filtrerer hele siden på fagområde. Inndelingen står i `
 | Bygningsfysikk (`bygfys`) | `energi`, `fukt`, `lyd`, `brann` |
 | Teknisk samfunnsplanlegging (`samfunn`) | `plan`, `veg`, `va` |
 | Digitalisering (`digital`) | `bim`, `ki`, `geomatikk` |
+| Prosjektgjennomføring (`prosjekt`) | `kontrakter`, `beskrivelse` |
 
-Hvilke fagområder en rad hører til:
+### Hvilke kort som vises
+
+Kortene i `index.html` har `data-vis`:
+
+- `data-vis="konstruksjon"`: vises i konstruksjon og alle underområdene. Alt eurokodestoffet (SN-EN, milepæler, Hva endres, formler, endringsblad, nye eurokoder, overgang og alle deler) er merket slik.
+- `data-vis="bygfys/brann"`: vises under Brann og under «Alt i bygningsfysikk» (kortet «Brann i eurokodene»).
+- `data-vis="oversikt fag"`: vises på oversikten og i alle fagområdene (forskrifter og standarder).
+- `data-vis="oversikt"`: bare på oversikten (fagområdekortene).
+- Uten `data-vis` vises kortet alltid (kildene).
+- `data-vis-data="regelverk"` (eller et annet datasett) skjuler kortet når datasettet ikke har rader for fagområdet. Slik forsvinner for eksempel «Endringsblad» under Tre.
+
+Menyen viser bare lenker til kortene som vises. En lenke til noe i et kort som ikke vises (for eksempel «Se formel» eller en lenke i brannkortet), bytter til fagområdet der det vises.
+
+### Hvilke fagområder en rad hører til
 
 - Rader med `eurokode` får fagområdet fra eurokoden (for eksempel `EN 1995` → `konstruksjon/tre`). `Alle` gir alle underområdene i konstruksjon. I endringsbladene leses eurokoden fra `del`.
 - Branntekniske deler (`EN 199x-1-2`) hører i tillegg til `bygfys/brann`.
-- Feltet `fag` legger til flere, for eksempel `"fag": ["konstruksjon/betong"]` eller `"fag": ["digital/geomatikk", "samfunn/va"]`. Feltet kan brukes i alle datafilene og er påkrevd i praksis for rader uten eurokode (`regelverk.json`, `nye_eurokoder.json`).
-- `"fag": []` betyr felles for alle, og raden vises uansett valg (for eksempel kontraktsstandardene).
+- Feltet `fag` legger til flere, for eksempel `"fag": ["konstruksjon/betong"]` eller `"fag": ["digital/geomatikk", "samfunn/va"]`. Feltet kan brukes i alle datafilene og trengs for rader uten eurokode (`regelverk.json`, `nye_eurokoder.json`).
 - En rad merket bare med hovedområdet (`"bygfys"`) vises når hovedområdet er valgt, men ikke under hvert underområde.
+- `"fag": []` betyr at raden vises i alle fagområdene. Brukes ikke nå; felles stoff hører heller hjemme i Prosjektgjennomføring.
 
-Kortene Milepæler og Overgang er felles og filtreres ikke. De får merket «Felles for alle fagområder» når et fagområde er valgt (`<span class="ek-felles">`).
+Valget står i adressen (`?fag=konstruksjon/tre`), så lenken kan deles, og huskes i nettleseren. Underområder uten innhold vises grået ut med «kommer» og blir valgbare av seg selv når den første raden med det fagområdet legges inn.
 
-Valget står i adressen (`?fag=konstruksjon/tre`), så lenken kan deles, og huskes i nettleseren. Underområder uten innhold vises grået ut med «kommer» og kan ikke velges. De blir valgbare av seg selv når den første raden med det fagområdet legges inn. Lenker til en formel eller en rad i «Hva endres» som er skjult av valget, bytter fagområde først, og Ctrl+F finner også skjulte formler.
-
-Nytt fagområde: legg det inn i `OMRAADER` i `fag.js` og i `FAG` i `verktoy/sjekk_data.py`.
+Nytt fagområde: legg det inn i `OMRAADER` i `fag.js` (med `ingress`) og i `FAG` i `verktoy/sjekk_data.py`.
 
 ## Oppdatere data
 

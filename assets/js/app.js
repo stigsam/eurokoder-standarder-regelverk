@@ -260,7 +260,7 @@ dash.draw('nye', (el) => {
 });
 }
 
-/* ---------- Andre standarder og regelverk ---------- */
+/* ---------- Forskrifter og standarder ---------- */
 {
 document.querySelectorAll('.ek-romr, .ek-rstatus').forEach((s) => s.addEventListener('change', () => { dash.draw('r-tabell'); dash.draw('r-antall'); dash.draw('r-matrise'); }));
 document.querySelectorAll('.ek-rsok').forEach((s) => s.addEventListener('input', () => { dash.draw('r-tabell'); dash.draw('r-antall'); }));
@@ -327,6 +327,7 @@ dash.draw('r-tidslinje', (el) => {
   const now = new Date();
   const fra = new Date(now.getTime() - 365 * 864e5);
   const rows = ek.fag(r.data).filter((d) => d.dato && new Date(d.dato) >= fra).sort((a, b) => a.dato.localeCompare(b.dato));
+  if (!rows.length) { const li = document.createElement('li'); li.className = 'ek-tom'; li.textContent = 'Ingen endringer det siste året og ingen varslede frister for ' + (window.ekFag ? ekFag.navn() : '') + '.'; el.append(li); return; }
   const nextIdx = rows.findIndex((d) => new Date(d.dato) > now);
   rows.forEach((d, i) => {
     if (i === nextIdx) el.append(ek.naaRad(now));
@@ -337,7 +338,9 @@ dash.draw('r-tidslinje', (el) => {
     const dd = document.createElement('div'); dd.className = 'd'; dd.textContent = (d.presisjon === 'Omtrentlig' ? 'ca. ' : '') + ek.dato(d.dato);
     const t = document.createElement('div');
     const h = document.createElement('div'); h.textContent = d.dokument + ' – ' + d.tittel;
-    const a = document.createElement('div'); a.className = 'a'; a.textContent = d.status + ' · ' + d.omraade + (i === nextIdx ? ' · neste frist' : '');
+    // På oversikten står fagområdet med, siden alle fagområdene vises samlet.
+    const fag = window.ekFag && !ekFag.valgt() ? [...new Set(ekFag.fagFor(d).map((f) => ekFag.navn(f.split('/')[0])))].join(', ') : '';
+    const a = document.createElement('div'); a.className = 'a'; a.textContent = d.status + ' · ' + d.omraade + (fag ? ' · ' + fag : '') + (i === nextIdx ? ' · neste frist' : '');
     t.append(h, a); li.append(dd, t); el.append(li);
   });
   if (nextIdx === -1) el.append(ek.naaRad(now));
@@ -666,6 +669,84 @@ dash.draw('f-antall', (el) => {
   if (!n) { el.textContent = ek.tomTekst('formler'); return; }
   el.textContent = (n === r.data.length ? ek.fmt(n) + (n === 1 ? ' formel' : ' formler') : 'Viser ' + ek.fmt(n) + ' av ' + ek.fmt(r.data.length) + ' formler') +
     ', hvorav ' + ek.fmt(ok) + ' kontrollert mot standarden. Klikk på en formel for å åpne den.';
+});
+}
+
+/* ---------- Oversikten: ett kort per fagområde ----------
+ * Antall rader og neste kjente dato for hvert fagområde. Klikk åpner fagområdet. */
+{
+const TELL = [['deler', 'eurokodedeler', 'eurokodedel'], ['formler', 'formler', 'formel'], ['endringer', 'endringspunkter', 'endringspunkt'], ['regelverk', 'forskrifter og standarder', 'forskrift eller standard']];
+const el_ = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+dash.draw('fagkort', (el) => {
+  el.replaceChildren();
+  if (!window.ekFag) return;
+  const lastet = TELL.every(([id]) => dash.data(id).status !== 'loading');
+  el.classList.toggle('dash-skeleton', !lastet);
+  if (!lastet) return;
+  const idag = new Date().toISOString().slice(0, 10);
+  const rader = (id) => { const r = dash.data(id); return r.status === 'ok' ? r.data : []; };
+  ekFag.OMRAADER.forEach((o) => {
+    const a = el_('a', 'ek-fk');
+    a.href = '?fag=' + o.id;
+    a.addEventListener('click', (ev) => { ev.preventDefault(); ekFag.sett(o.id); window.scrollTo(0, 0); });
+    a.append(el_('h3', '', o.navn), el_('p', 'ek-fk-ingress', o.ingress));
+    const tall = TELL.map(([id, flertall, entall]) => [rader(id).filter((d) => ekFag.egen(d, o.id)).length, flertall, entall])
+      .filter(([n]) => n > 0).map(([n, fl, en]) => ek.fmt(n) + ' ' + (n === 1 ? en : fl));
+    a.append(el_('p', 'ek-fk-tall', tall.length ? tall.join(' · ') : 'Innhold kommer'));
+    // Neste kjente dato: frister i regelverket, og for konstruksjon også milepæler og høringer på endringsblad.
+    const datoer = rader('regelverk').filter((d) => ekFag.egen(d, o.id) && d.dato && d.dato >= idag)
+      .map((d) => ({dato: d.dato, ca: d.presisjon === 'Omtrentlig', tekst: d.dokument + ': ' + d.status.toLowerCase()}));
+    if (o.id === 'konstruksjon') {
+      rader('milepaeler').filter((m) => m.dato >= idag).forEach((m) => datoer.push({dato: m.dato, ca: m.presisjon === 'Omtrentlig', tekst: m.hendelse}));
+      rader('endringsblad').filter((b) => b.frist && b.frist >= idag).forEach((b) => datoer.push({dato: b.frist, tekst: 'Høringsfrist ' + b.endringsblad}));
+    }
+    const neste = datoer.sort((x, y) => x.dato.localeCompare(y.dato))[0];
+    if (neste) {
+      const p = el_('p', 'ek-fk-neste');
+      p.append(el_('b', '', 'Neste: ' + (neste.ca ? 'ca. ' : '') + ek.dato(neste.dato)), ' ' + neste.tekst);
+      a.append(p);
+    }
+    const ul = el_('ul', 'ek-fk-under');
+    o.under.forEach((u) => {
+      const n = ekFag.antall(o.id + '/' + u.id);
+      const li = el_('li', n === 0 ? 'kommer' : '', u.kort || u.navn);
+      if (n === 0) li.append(el_('span', '', ' kommer'));
+      ul.append(li);
+    });
+    a.append(ul);
+    el.append(a);
+  });
+});
+
+/* Brann i eurokodene: de branntekniske delene, endringspunktene og endringsbladene, vist under Bygningsfysikk. */
+dash.draw('fra-ek', (el) => {
+  el.replaceChildren();
+  if (!window.ekFag) return;
+  const brann = (id) => { const r = dash.data(id); return r.status === 'ok' ? r.data.filter((d) => ekFag.egen(d, 'bygfys/brann')) : null; };
+  const deler = brann('deler'), endr = brann('endringer'), blad = brann('endringsblad');
+  if (!deler || !endr || !blad) return;
+  const liste = (tittel, rader, lag) => {
+    if (!rader.length) return;
+    el.append(el_('h3', 'ek-h4', tittel));
+    const ul = el_('ul', 'ek-list');
+    rader.forEach((d) => { const li = el_('li'); lag(li, d); ul.append(li); });
+    el.append(ul);
+  };
+  liste('Deler', deler, (li, d) => {
+    li.append(el_('b', '', d.del), ' ' + d.tittel + '. ' + d.status + (d.sn_aar ? ' (' + d.sn_aar + ')' : '') + '.');
+  });
+  liste('Hva endres', endr, (li, e) => {
+    const a = el_('a', '', e.del + ': ' + e.tema); a.href = '#endring-' + e.id;
+    li.append(a, '. ' + e.endring);
+  });
+  liste('Kommende endringsblad', blad, (li, b) => {
+    li.append(el_('b', '', b.endringsblad), ' ' + b.status.toLowerCase() + (b.frist ? ', høringsfrist ' + ek.dato(b.frist) : '') + '. ' + b.innhold);
+  });
+  const knapp = el_('button', 'ek-nav-knapp', 'Se alt i konstruksjonsteknikk');
+  knapp.type = 'button';
+  knapp.addEventListener('click', () => { ekFag.sett('konstruksjon'); window.scrollTo(0, 0); });
+  el.append(knapp);
 });
 }
 

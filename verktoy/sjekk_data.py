@@ -23,6 +23,7 @@ FAG = {
     "bygfys": ["energi", "fukt", "lyd", "brann"],
     "samfunn": ["plan", "veg", "va"],
     "digital": ["bim", "ki", "geomatikk"],
+    "prosjekt": ["kontrakter", "beskrivelse"],
 }
 GYLDIGE_FAG = set(FAG) | {f"{h}/{u}" for h, under in FAG.items() for u in under}
 
